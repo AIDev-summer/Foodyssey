@@ -1146,6 +1146,35 @@
   "catName": "베이커리",
   "firstSeen": "2026-10-31"
  },
+ "롯데리아-k-준-포테이토": {
+  "kind": "limited",
+  "brand": "롯데리아",
+  "cat": "burger",
+  "name": "K-준 포테이토",
+  "tag": "한정 메뉴",
+  "price": "",
+  "img": "",
+  "imgFrom": "",
+  "start": "2026-11-26",
+  "end": "",
+  "endLate": "",
+  "open": "30만 개 한정 · 소진 시 종료",
+  "period": "11.26 출시 · 종료일 미정 · 30만 개 한정",
+  "desc": "청년농부 3명이 키운 국산 감자로 만든 사이드 메뉴입니다. 케이준 시즈닝으로 매콤하고 짭짤한 맛을 냈습니다. 30만 개 한정으로 판매합니다. 가격은 기사에 나오지 않았습니다.",
+  "specs": null,
+  "priceNote": "",
+  "lines": null,
+  "cups": null,
+  "src": {
+   "label": "파이낸셜뉴스",
+   "url": "https://www.fnnews.com/news/202611260950577512"
+  },
+  "season": "",
+  "slugKey": "",
+  "slug": "롯데리아-k-준-포테이토",
+  "catName": "버거",
+  "firstSeen": "2026-11-29"
+ },
  "롯데리아-리아-스낵-타임": {
   "kind": "event",
   "brand": "롯데리아",
@@ -2084,6 +2113,35 @@
   "slug": "버거킹-블랙-트러플치즈-버거",
   "catName": "버거",
   "firstSeen": "2026-10-31"
+ },
+ "버거킹-오리지널스-브리티쉬-체다-에그": {
+  "kind": "limited",
+  "brand": "버거킹",
+  "cat": "burger",
+  "name": "오리지널스 브리티쉬 체다 에그",
+  "tag": "한정 메뉴",
+  "price": "",
+  "img": "",
+  "imgFrom": "",
+  "start": "2026-11-25",
+  "end": "",
+  "endLate": "",
+  "open": "한정 판매 · 종료일 미정",
+  "period": "11.25 발표 · 한정 판매 · 종료일 미정",
+  "desc": "영국식 브런치에서 영감을 받은 버거입니다. 150g 직화 패티에 오버이지 달걀, 베이컨, 체다 치즈를 더했습니다. 가격과 판매 기간은 기사에 나오지 않았습니다.",
+  "specs": null,
+  "priceNote": "",
+  "lines": null,
+  "cups": null,
+  "src": {
+   "label": "뉴스1",
+   "url": "https://www.news1.kr/industry/distribution/6364978"
+  },
+  "season": "",
+  "slugKey": "",
+  "slug": "버거킹-오리지널스-브리티쉬-체다-에그",
+  "catName": "버거",
+  "firstSeen": "2026-11-29"
  },
  "버거킹-초콜릿-와퍼": {
   "kind": "limited",
@@ -5322,6 +5380,31 @@
   "slug": "파리바게뜨-모짜렐라-치즈봉",
   "catName": "베이커리",
   "firstSeen": "2026-10-31"
+ },
+ "파리바게뜨-미국에서-온-블랙초코-케이크": {
+  "kind": "new",
+  "brand": "파리바게뜨",
+  "cat": "bakery",
+  "name": "미국에서 온 블랙초코 케이크",
+  "tag": "케이크",
+  "price": "",
+  "img": "",
+  "imgFrom": "",
+  "date": "2026-11-27",
+  "when": "11.27 출시",
+  "note": "가격과 판매 기간은 기사에 나오지 않았습니다",
+  "season": "",
+  "desc": "미국 파리바게뜨에서 선보인 핼러윈 초코 케이크를 국내에 맞게 다시 만든 제품입니다.",
+  "specs": null,
+  "priceNote": "",
+  "group": null,
+  "src": {
+   "label": "머니투데이",
+   "url": "https://www.mt.co.kr/amp/living/2026/11/27/2026112716193361439"
+  },
+  "slug": "파리바게뜨-미국에서-온-블랙초코-케이크",
+  "catName": "베이커리",
+  "firstSeen": "2026-11-29"
  },
  "파리바게뜨-베리밤-딥초코": {
   "kind": "new",

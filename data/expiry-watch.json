@@ -57,6 +57,14 @@
  "noEnd": [
   {
    "brand": "롯데리아",
+   "name": "K-준 포테이토",
+   "url": "/menu/롯데리아-k-준-포테이토",
+   "end": "",
+   "endLate": "",
+   "startedDaysAgo": 3
+  },
+  {
+   "brand": "롯데리아",
    "name": "무신사 무진장 버거",
    "url": "/menu/롯데리아-무신사-무진장-버거",
    "end": "",
@@ -78,6 +86,14 @@
    "end": "",
    "endLate": "",
    "startedDaysAgo": null
+  },
+  {
+   "brand": "버거킹",
+   "name": "오리지널스 브리티쉬 체다 에그",
+   "url": "/menu/버거킹-오리지널스-브리티쉬-체다-에그",
+   "end": "",
+   "endLate": "",
+   "startedDaysAgo": 4
   },
   {
    "brand": "버거킹",
