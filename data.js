@@ -9,8 +9,8 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-11-28",
-  weekLabel: "2026년 11월 넷째 주",
+  updated: "2026-11-29",
+  weekLabel: "2026년 11월 다섯째 주",
 
   cats: [
     { id: "burger", name: "버거" },
@@ -115,6 +115,10 @@ window.FOODYSSEY = {
     { cat: "bakery", brand: "파리바게뜨", when: "11.17 출시 · 베리밤 신제품", date: "2026-11-17", season: "christmas",
       items: [{ name: "베리밤 딥초코", tag: "케이크", desc: "스위스산 초콜릿으로 만든 초코무스에 벨기에산 초코칩을 더하고 생딸기를 올린 케이크입니다. 딸기 시그니처 케이크 베리밤 시리즈 6종 중 하나입니다." }],
       src: { label: "위키트리", url: "https://www.wikitree.co.kr/articles/1175207" },
+      note: "가격과 판매 기간은 기사에 나오지 않았습니다" },
+    { cat: "bakery", brand: "파리바게뜨", when: "11.27 출시", date: "2026-11-27",
+      items: [{ name: "미국에서 온 블랙초코 케이크", tag: "케이크", desc: "미국 파리바게뜨에서 선보인 핼러윈 초코 케이크를 국내에 맞게 다시 만든 제품입니다." }],
+      src: { label: "머니투데이", url: "https://www.mt.co.kr/amp/living/2026/11/27/2026112716193361439" },
       note: "가격과 판매 기간은 기사에 나오지 않았습니다" },
     { cat: "burger", brand: "맥도날드", when: "11.26 출시", date: "2026-11-26",
       items: [{ name: "크리스마스 트러플 치즈 버거", img: "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%B2%84%EA%B1%B0_EVM.png", imgFrom: "맥도날드 공식 홈페이지 (세트 사진)", tag: "시즌 한정" }, { name: "크리스마스 핫 트러플 치즈 버거", img: "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%95%AB%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%B2%84%EA%B1%B0_EVM.png", imgFrom: "맥도날드 공식 홈페이지 (세트 사진)", tag: "시즌 한정" }, { name: "크리스마스 트러플 치즈 머핀", img: "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%A8%B8%ED%95%80_EVB.png", imgFrom: "맥도날드 공식 홈페이지 (세트 사진)", tag: "맥모닝" }, { name: "트러플 후라이", img: "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_view772x530_%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%8B%9C%EC%A6%88%EB%8B%9D_FFM.png", imgFrom: "맥도날드 공식 홈페이지 (세트 사진)", tag: "사이드" }],
@@ -338,6 +342,12 @@ window.FOODYSSEY = {
     { kind: "이벤트", brand: "투썸플레이스", title: "홀리데이 케이크 사전예약 할인", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", start: "2026-11-19", end: "2026-12-20", period: "11.19 ~ 12.20 · 투썸하트 앱", season: "christmas",
       desc: "12종을 대상으로 모든 회원에게 10~15% 할인 쿠폰을 줍니다. 제휴 카드 할인과 기프트카드 페이백도 있습니다. 예약한 홀케이크는 12월 18일부터 31일까지 지정한 매장에서 찾아갑니다.",
       src: { label: "스포츠월드", url: "https://www.sportsworldi.com/newsView/20261120507372" } },
+    { kind: "메뉴", brand: "롯데리아", title: "K-준 포테이토", start: "2026-11-26", open: "30만 개 한정 · 소진 시 종료", period: "11.26 출시 · 종료일 미정 · 30만 개 한정",
+      desc: "청년농부 3명이 키운 국산 감자로 만든 사이드 메뉴입니다. 케이준 시즈닝으로 매콤하고 짭짤한 맛을 냈습니다. 30만 개 한정으로 판매합니다. 가격은 기사에 나오지 않았습니다.",
+      src: { label: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202611260950577512" } },
+    { kind: "메뉴", brand: "버거킹", title: "오리지널스 브리티쉬 체다 에그", start: "2026-11-25", open: "한정 판매 · 종료일 미정", period: "11.25 발표 · 한정 판매 · 종료일 미정",
+      desc: "영국식 브런치에서 영감을 받은 버거입니다. 150g 직화 패티에 오버이지 달걀, 베이컨, 체다 치즈를 더했습니다. 가격과 판매 기간은 기사에 나오지 않았습니다.",
+      src: { label: "뉴스1", url: "https://www.news1.kr/industry/distribution/6364978" } },
     { kind: "메뉴", brand: "롯데리아", title: "무신사 무진장 버거", start: "2026-11-20", open: "15만 팩 한정 · 소진 시 종료", period: "11.20 출시 · 종료일 미정 · 15만 팩 한정",
       desc: "무신사와 협업한 한정판 버거 2종입니다. 소고기 패티 2장을 넣은 스모키 더블비프와 소고기·통다리치킨 패티를 넣은 스모키 치킨비프가 있습니다. 버거와 양념감자, 치즈스틱, 음료로 구성한 무신사 무진장 팩은 15만 개 한정입니다. 구매자 전원에게 무신사머니 포인트 교환권과 무신사 오프라인 매장 10% 할인 쿠폰을 줍니다. 11월 21일부터 22일까지 서울 성수동 무신사 메가스토어 앞에서 버거 트럭을 운영하고 수험표를 가져온 수험생 1천 명에게 쿠폰팩을 줍니다.",
       src: { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261120036600030" } },
