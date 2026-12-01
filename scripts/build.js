@@ -720,7 +720,7 @@ function menuPage(r, all, today) {
   // 검색 의도형 제목(2026-11-16 네이버 CTR 개선): 기간 정보가 있는 항목만 '언제까지?'를 붙이고, 없으면 억지로 넣지 않습니다.
   const hasPeriod = r.kind !== 'new' && !!(r.end || r.endLate || r.period || r.open);
   const priceTag = r.price || (r.lines && r.lines.length) ? '·가격' : '';
-  const title = isEvent
+  let title = isEvent
     ? (r.end ? `${r.brand} ${r.name} 언제까지? 기간·참여 방법 | 푸디세이` : `${r.brand} ${r.name} 기간·참여 방법 | 푸디세이`)
     : (r.kind === 'new' ? `${r.brand} ${r.name} 언제 나왔나? 출시일·가격 | 푸디세이`
       : (hasPeriod && st === 'ended' ? `${r.brand} ${r.name} 언제까지? 판매 종료일${priceTag || '·가격'} | 푸디세이` : hasPeriod ? `${r.brand} ${r.name} 언제까지? 판매 기간${priceTag || '·가격'} | 푸디세이` : `${r.brand} ${r.name} 가격·판매 기간 | 푸디세이`));
@@ -749,6 +749,9 @@ function menuPage(r, all, today) {
     desc = `${r.brand} ${r.name}${st === 'on' ? '' : '(' + label + ')'} ${isEvent ? '기간·참여 방법' : (hasPeriod ? '판매 기간·가격' : '정보')}: ${descBits.join(', ')}${descBits.length ? '. ' : ''}${lead}`.slice(0, 155);
   }
 
+  let TO = {};
+  try { TO = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'title-overrides.json'), 'utf8')).menu || {}; } catch (e) {}
+  if (TO[r.slug]) { if (TO[r.slug].title) title = TO[r.slug].title; if (TO[r.slug].desc) desc = TO[r.slug].desc; }
   const facts = [];
   if (r.season && SEASONS[r.season]) facts.push(['모아보기', `<a href="${href(seasonPath(r.season))}">${esc(SEASONS[r.season].name)} 메뉴 전체</a>`]);
   if (r.season === 'christmas') {
