@@ -1293,7 +1293,7 @@ function autoIsolate(extraHold) {
   const list = [];
   q.rows.filter((r) => !r.noindex).forEach((r) => {
     if (r.type === 'menu' && r.uniqueChars < 40) list.push({ rel: r.rel, url: r.url, why: '이 페이지만의 문장 ' + r.uniqueChars + '자(40자 미만)' });
-    else if ((r.type === 'brand' || r.type === 'cat') && r.hangul < qr.VALUE_MIN_HANGUL && !ex[r.rel]) list.push({ rel: r.rel, url: r.url, why: '본문 한글 ' + r.hangul + '자(' + qr.VALUE_MIN_HANGUL + '자 미만)' });
+    else if ((r.type === 'brand' || r.type === 'cat' || r.type === 'month') && r.hangul < qr.VALUE_MIN_HANGUL && (r.type === 'month' ? /^new\/\d{4}-\d{2}\.html$/.test(r.rel) : !ex[r.rel])) list.push({ rel: r.rel, url: r.url, why: '본문 한글 ' + r.hangul + '자(' + qr.VALUE_MIN_HANGUL + '자 미만)' });
   });
   (extraHold || []).forEach((h) => { if (!list.some((x) => x.rel === h.rel)) list.push(h); });
   let sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
