@@ -707,7 +707,7 @@ p, li, dd, .row .period, .row .b, .tile p, .dir-cat p { word-break: keep-all; te
     return String(s).replace(/[·•/&+,()\[\]{}'"!?.:;~]/g, ' ').replace(/[^0-9A-Za-z가-힣\s-]/g, '')
       .trim().replace(/\s+/g, '-').replace(/-+/g, '-').toLowerCase();
   }
-  function menuHref(o) { return '/menu/' + encodeURI(menuSlug(o.x.brand + ' ' + o.x.title)); }
+  function menuHref(o) { return '/menu/' + encodeURI(menuSlug(o.x.brand + ' ' + (o.x.slugKey || o.x.title))); }
 
   // 마감 임박 띠: 날짜 있는 것만, 가까운 순
   var soonRow = document.getElementById('soon-row');
