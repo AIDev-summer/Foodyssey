@@ -847,8 +847,29 @@ function cakeRows(today) {
   let d = { rows: [] };
   try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cake-compare.json'), 'utf8')); } catch (e) {}
   const rows = d.rows.map((r) => Object.assign({}, r, { st: r.status === 'ended' || (r.resEnd && r.resEnd < today) ? 'ended' : r.status }));
-  const key = (r) => (r.st === 'open' ? '0' + r.resEnd : (r.st === 'pending' ? '1' : '2' + (r.resEnd || '')));
+  const key = (r) => (r.st === 'open' ? '0' + (r.resEnd || '9999-99-99') : (r.st === 'pending' ? '1' : '2' + (r.resEnd || '')));
   return rows.sort((a, b) => key(a).localeCompare(key(b)));
+}
+function cakePendingHtml(today) {
+  const rows = cakeRows(today);
+  const pend = rows.filter((r) => r.st === 'pending').map((r) => r.name);
+  const got = rows.filter((r) => r.st === 'open' && !r.resEnd).map((r) => r.brand);
+  return `<p>${esc(fmtDate(today))} 기준으로 ${got.length ? esc(got.join('·')) + '는 이미 공식 발표가 나와 위 표에 있습니다(예약 마감일은 기사에 없습니다). ' : ''}${pend.length ? esc(pend.join(', ')) + '는 푸디세이가 기사로 확인한 이번 시즌 공식 사전예약 발표가 아직 없습니다. 발표되면 위 표에 추가하겠습니다.' : ''}</p>`;
+}
+function cakeStampHtml(today) {
+  let u = '';
+  try { u = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cake-compare.json'), 'utf8')).updated || ''; } catch (e) {}
+  const d = [u, UPDATED].filter(Boolean).sort().pop() || today;
+  return `<p class="stamp">확인일 ${esc(fmtDate(d))} · 표와 일정 그래프는 푸디세이 메뉴 기록(data/cake-compare.json)에서 자동으로 만들어집니다 · 새 발표가 나오면 갱신합니다 · <a href="/updates">업데이트 내역</a></p>`;
+}
+// 가이드와 메뉴 기록이 다른 말을 하지 않게: 기록에 있는 케이크 한정 메뉴의 브랜드가 비교표에 없으면 빌드를 멈춥니다.
+function lintCakeGuide(all, today) {
+  const rows = cakeRows(today);
+  const names = rows.map((r) => r.brand + ' ' + r.name).join(' ');
+  const miss = [];
+  all.filter((r) => r.kind !== 'new' && r.kind !== 'event' && /케이크/.test(r.name) && r.live && status(r, today) === 'on' && /홀케이크|케이크 세트|크리스마스|사전예약/.test((r.name || '') + (r.desc || '')))
+    .forEach((r) => { if (!names.includes(r.brand.replace(/커피$/, '').replace(/플레이스$/, ''))) miss.push(r.brand + ' ' + r.name); });
+  if (miss.length) throw new Error('크리스마스 케이크 비교표에 없는 케이크 한정 메뉴: ' + miss.join(', '));
 }
 function cakeTableHtml(today) {
   const rows = cakeRows(today);
@@ -860,14 +881,16 @@ function cakeTableHtml(today) {
   return `<div class="tbl"><table class="compare cake-table"><thead><tr><th>브랜드</th><th>예약 마감</th><th>할인·혜택</th><th>수령 기간</th><th>가격(기사 확인분)</th></tr></thead><tbody>\n${body}\n</tbody></table></div>`;
 }
 function cakeChartHtml(today) {
-  const rows = cakeRows(today).filter((r) => r.st === 'open' && r.resEnd);
+  const all = cakeRows(today).filter((r) => r.st === 'open');
+  const rows = all.filter((r) => r.resEnd);
+  const noEnd = all.filter((r) => !r.resEnd).map((r) => r.brand);
   const A = Date.parse('2026-11-09'), B = Date.parse('2027-01-03');
   const pct = (d) => Math.max(0, Math.min(100, ((Date.parse(d) - A) / (B - A)) * 100));
   const bar = (cls, s, e) => (s && e ? `<i class="${cls}" style="left:${pct(s).toFixed(1)}%;width:${Math.max(1.2, pct(e) - pct(s)).toFixed(1)}%"></i>` : '');
   const tod = Date.parse(today) >= A && Date.parse(today) <= B ? `<i class="cc-today" style="left:${pct(today).toFixed(1)}%"></i>` : '';
   const ticks = [['2026-11-15', '11/15'], ['2026-12-01', '12/1'], ['2026-12-15', '12/15'], ['2027-01-01', '1/1']].map(([d, l]) => `<span style="left:${pct(d).toFixed(1)}%">${l}</span>`).join('');
   const lines = rows.map((r) => `<div class="cc-row"><b>${esc(r.name)}</b><div class="cc-track">${bar('cc-res', r.resStart, r.resEnd)}${bar('cc-pick', r.pickStart, r.pickEnd)}${tod}</div><small>예약 ~${esc(short(r.resEnd).replace('.', '/'))}${r.pickStart ? ` · 수령 ${esc(short(r.pickStart).replace('.', '/'))}~${esc(short(r.pickEnd).replace('.', '/'))}` : ' · 수령 기간은 기사에 없음'}</small></div>`).join('');
-  return `<figure class="cc" aria-label="크리스마스 케이크 사전예약·수령 일정(${esc(fmtDate(today))} 기준, 예약이 남은 브랜드만)"><div class="cc-legend"><span><i class="cc-res"></i>예약 기간</span><span><i class="cc-pick"></i>수령 기간</span><span><i class="cc-today"></i>오늘</span></div><div class="cc-axis"><span class="cc-spacer"></span><div class="cc-ticks">${ticks}</div></div>${lines}<figcaption>예약이 남은 ${rows.length}곳만 보여 줍니다. 날짜는 브랜드 공식 발표와 언론 보도에서 확인한 값이며 아래 표와 같은 데이터입니다. 예약 시작일을 알 수 없는 곳은 가장 이른 확인일부터 그렸습니다.</figcaption></figure>`;
+  return `<figure class="cc" aria-label="크리스마스 케이크 사전예약·수령 일정(${esc(fmtDate(today))} 기준, 예약이 남은 브랜드만)"><div class="cc-legend"><span><i class="cc-res"></i>예약 기간</span><span><i class="cc-pick"></i>수령 기간</span><span><i class="cc-today"></i>오늘</span></div><div class="cc-axis"><span class="cc-spacer"></span><div class="cc-ticks">${ticks}</div></div>${lines}<figcaption>예약이 남은 ${rows.length}곳만 보여 줍니다.${noEnd.length ? ` 예약 마감일이 기사에 없는 ${esc(noEnd.join('·'))}은 그래프에서 뺐고 아래 표에 적었습니다.` : ''} 날짜는 브랜드 공식 발표와 언론 보도에서 확인한 값이며 아래 표와 같은 데이터입니다. 예약 시작일을 알 수 없는 곳은 가장 이른 확인일부터 그렸습니다.</figcaption></figure>`;
 }
 function christmasCompareTable(list, today) {
   const cc = cakeRows(today || new Date().toISOString().slice(0, 10)).filter((r) => r.st === 'open');
@@ -1191,11 +1214,14 @@ function main() {
   ensureGuideLd();
   try {
     const gp = path.join(ROOT, 'guide', 'christmas-cake-preorder.html');
+    lintCakeGuide(all, today);
     let gh = replaceBlock(fs.readFileSync(gp, 'utf8'), 'cake-urgent', cakeUrgentHtml(today));
+    gh = replaceBlock(gh, 'cake-pending', cakePendingHtml(today));
+    gh = replaceBlock(gh, 'cake-stamp', cakeStampHtml(today));
     gh = replaceBlock(gh, 'cake-chart', cakeChartHtml(today));
     gh = replaceBlock(gh, 'cake-table', cakeTableHtml(today));
     fs.writeFileSync(gp, gh);
-  } catch (e) { console.warn('케이크 가이드 답 상자 갱신 건너뜀: ' + e.message); }
+  } catch (e) { if (/비교표에 없는/.test(e.message)) throw e; console.warn('케이크 가이드 답 상자 갱신 건너뜀: ' + e.message); }
   idx = replaceBlock(idx, 'reads', `      <ul class="reads-list">\n        ${readsLinks.join('\n        ')}\n      </ul>`);
   const idxLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: '푸디세이', alternateName: 'Foodyssey', url: SITE + '/' },
