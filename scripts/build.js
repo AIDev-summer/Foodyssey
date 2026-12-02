@@ -284,7 +284,7 @@ function storeFind(brand, pageType) {
   return `<p class="store-find"><a href="https://map.naver.com/p/search/${encodeURIComponent(brand)}" target="_blank" rel="noopener" data-store-find="${esc(brand)}" data-page-type="${esc(pageType)}">${pin}<span>${label}</span></a><small>네이버 지도가 새 창으로 열립니다</small></p>`;
 }
 function foot() {
-  return `<footer><div class="wrap"><p>메뉴와 가격은 매장마다 다를 수 있습니다. 주문 전에 브랜드 공식 앱이나 매장에서 한 번 더 확인해 주세요. 푸디세이는 각 브랜드와 관계없는 독립 사이트입니다.</p><p class="links"><a href="/">홈</a><a href="/about">소개</a><a href="/guide/">가이드</a><a href="/updates">업데이트 내역</a><a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a><a href="/contact">문의</a><a href="/rss.xml">RSS</a></p></div></footer>
+  return `<footer><div class="wrap"><p>메뉴와 가격은 매장마다 다를 수 있습니다. 주문 전에 브랜드 공식 앱이나 매장에서 한 번 더 확인해 주세요. 푸디세이는 각 브랜드와 관계없는 독립 사이트입니다.</p><p class="links"><a href="/">홈</a><a href="/about">소개</a><a href="/guide/">가이드</a><a href="/updates">업데이트 내역</a><a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a><a href="/contact">문의</a><a href="/rss.xml">RSS</a></p><p>운영: Pulse · 문의 <a href="mailto:aidev.summer@gmail.com">aidev.summer@gmail.com</a></p></div></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[data-store-find]');
@@ -536,7 +536,7 @@ function priceGuide(all, today) {
     + `<h2>가격대별 개수</h2><div class="tbl"><table class="compare"><thead><tr><th>가격대</th><th>개수</th><th>비중</th><th>메뉴(싼 순)</th></tr></thead><tbody>${bRows}</tbody></table></div><p class="table-note">비중은 가격이 확인된 ${priced.length}개를 100%로 계산했습니다.</p>`
     + (cRows ? `<h2>업종별 가격 범위</h2><div class="tbl"><table class="compare"><thead><tr><th>업종</th><th>개수</th><th>최저</th><th>중앙값</th><th>최고</th></tr></thead><tbody>${cRows}</tbody></table></div><p class="table-note">업종마다 단품·세트·한 마리 구성이 달라 업종끼리 가격을 직접 견주기는 어렵습니다. 같은 업종 안에서 범위를 보는 용도입니다.</p>` : '')
     + (mRows ? `<h2>출시월별 현황</h2><div class="tbl"><table class="compare"><thead><tr><th>월</th><th>신메뉴</th><th>가격 확인</th><th>가격 중앙값</th></tr></thead><tbody>${mRows}</tbody></table></div>` : '')
-    + `<h2>계산 방법과 한계</h2><ul><li>가격대 경계는 4,000·5,000·7,000·10,000원입니다(근거 자료 없음, 운영자 기준값. 카페 음료 한 잔과 버거 단품이 갈리는 가격대에서 나눴습니다). 구간을 바꾸면 개수가 달라질 수 있습니다.</li><li>중앙값은 가격을 싼 순으로 늘어놓았을 때 가운데 값입니다(짝수 개면 가운데 두 값의 평균).</li><li>출시일 기준 월은 기사에 나온 출시·발표일입니다. 날짜가 “10월 출시”처럼 일까지 안 나오면 그달 1일로 적습니다.</li><li>가격은 매장·지역·배달 여부에 따라 다를 수 있습니다. 주문 전에 브랜드 공식 앱에서 확인해 주세요.</li></ul>`;
+    + `<h2>계산 방법과 한계</h2><ul><li>가격대 경계는 4,000·5,000·7,000·10,000원입니다(근거 자료 없음, Pulse 기준값. 카페 음료 한 잔과 버거 단품이 갈리는 가격대에서 나눴습니다). 구간을 바꾸면 개수가 달라질 수 있습니다.</li><li>중앙값은 가격을 싼 순으로 늘어놓았을 때 가운데 값입니다(짝수 개면 가운데 두 값의 평균).</li><li>출시일 기준 월은 기사에 나온 출시·발표일입니다. 날짜가 “10월 출시”처럼 일까지 안 나오면 그달 1일로 적습니다.</li><li>가격은 매장·지역·배달 여부에 따라 다를 수 있습니다. 주문 전에 브랜드 공식 앱에서 확인해 주세요.</li></ul>`;
   return pageShell({ title: `프랜차이즈 신메뉴 가격대 분포 (${priced.length}개, ${monthLabel(today.slice(0, 7))} 기준) | 푸디세이`, desc: `기사에 가격이 확인된 신메뉴 ${priced.length}개를 가격대별로 나눠 셌습니다. ${lead}`.slice(0, 155), canonical: '/guide/price-distribution', crumbList: [{ name: '홈', path: '/' }, { name: '가이드', path: '/guide/' }, { name: '신메뉴 가격대 분포', path: '/guide/price-distribution' }], kicker: '가이드 · 자체 계산', h1: GUIDES.find((g) => g.slug === 'price-distribution').title, body });
 }
 
