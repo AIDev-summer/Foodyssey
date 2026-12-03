@@ -9,7 +9,7 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-12-02",
+  updated: "2026-12-03",
   weekLabel: "2026년 12월 첫째 주",
 
   cats: [
@@ -43,6 +43,28 @@ window.FOODYSSEY = {
   },
 
   newItems: [
+    { cat: "cafe", brand: "빽다방", when: "12.3 발표 · 미니언즈 초코바나나 3종", date: "2026-12-03",
+      items: [{ name: "미니언즈 초코바나나라떼", tag: "음료" }, { name: "미니언즈 초코바나나쉐이크", tag: "음료" }, { name: "미니언즈 초코바나나 아이스크림", tag: "디저트" }],
+      src: { label: "비욘드포스트", url: "https://www.beyondpost.co.kr/view.php?ud=2026120307574231046a9e4dd7f_30" },
+      note: "초코볼 시리얼, 마시멜로, 바나나젤리를 올렸고 초코 드리즐로 벌집 모양을 냈습니다. 2027년 1월 31일까지 신메뉴와 굿즈를 같이 사면 1,000원을 깎아 줍니다. 12월 10일에는 미니 텀블러와 키링 등 한정 굿즈가 나옵니다. 가격은 기사에 나오지 않았습니다." },
+    { cat: "cafe", brand: "컴포즈커피", when: "12.3 발표 · 대추쌍화차", date: "2026-12-03",
+      items: [{ name: "대추쌍화차", tag: "음료", desc: "대추의 단맛에 쌍화의 쌉싸름한 풍미를 더한 따뜻한 음료입니다. 대추칩과 견과류를 올렸습니다." }],
+      src: { label: "비욘드포스트", url: "https://www.beyondpost.co.kr/view.php?ud=20261203084653747246a9e4dd7f_30" },
+      note: "겨울에만 파는 메뉴가 아니라 전국 매장에서 계속 팝니다. 가격은 기사에 나오지 않았습니다." },
+    { cat: "cafe", brand: "메가MGC커피", when: "11.26 직영점 출시 · 겨울 신메뉴 5종", date: "2026-11-26",
+      items: [
+        { name: "엠지씨네 컵어묵탕", tag: "간식", price: "3,300원", desc: "어묵 5종과 물떡을 칼칼한 국물에 담았습니다. 가맹점은 12월 3일부터 팝니다." },
+        { name: "MGC X 정관장 꿀홍삼차", tag: "음료", price: "3,900원", desc: "홍삼의 진한 맛에 꿀홍삼진액의 단맛을 더한 전통차입니다. 가맹점은 12월 10일부터 팝니다." },
+        { name: "아몬드크림 하우스밀크 라떼", tag: "음료", price: "4,000원", desc: "아몬드 크림, 하우스밀크, 에스프레소를 섞은 아이스 음료입니다." },
+        { name: "딸기라떼 밀크프라페", tag: "음료", price: "4,000원", desc: "딸기 티와 프라페에 딸기 과육을 더했습니다." },
+        { name: "호떡모찌 베이글", tag: "베이커리", price: "2,500원", desc: "시나몬 슈가를 입힌 베이글에 모찌와 달콤한 필링을 넣었습니다." }
+      ],
+      src: { label: "금강일보", url: "https://www.ggilbo.com/news/articleView.html?idxno=1195974" },
+      note: "직영점은 11월 26일, 가맹점은 컵어묵탕이 12월 3일, 나머지 4종이 12월 10일부터 판매합니다. 판매 종료일은 기사에 나오지 않았습니다." },
+    { cat: "cafe", brand: "이디야커피", when: "11.26 판매 시작 · 겨울 음료 2종", date: "2026-11-26",
+      items: [{ name: "바닐라빈 딥라떼", tag: "음료", desc: "진한 커피에 바닐라빈과 크림을 더한 커피 음료입니다." }, { name: "대추 수정과", tag: "음료", desc: "계피와 생강으로 만든 수정과에 대추 풍미를 더한 논커피 음료입니다." }],
+      src: { label: "핀포인트뉴스", url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=508034" },
+      note: "전국 가맹점과 배달 앱(이디야 멤버스, 배달의민족, 쿠팡이츠, 요기요)에서 팝니다. 가격과 판매 종료일은 기사에 나오지 않았습니다." },
     { cat: "chicken", brand: "BBQ", when: "12.2 출시 · 리니지2M 7주년 세트 4종", date: "2026-12-02",
       items: [{ name: "황금 세트", tag: "한정 세트", desc: "황금올리브치킨에 소떡소떡을 묶은 세트입니다." }, { name: "핫크리스피 세트", tag: "한정 세트", desc: "황금올리브핫크리스피에 감자튀김과 BBQ볼 2개를 더했습니다." }, { name: "황양반 세트", tag: "한정 세트", desc: "황금올리브치킨 양념 반반에 떡볶이를 더한 세트입니다." }, { name: "자메이카 세트", tag: "한정 세트", desc: "자메이카통다리구이에 소떡소떡과 BBQ볼 3개를 더했습니다." }],
       src: { label: "푸드투데이", url: "https://www.foodtoday.or.kr/news/article.html?no=210267" },
@@ -118,10 +140,6 @@ window.FOODYSSEY = {
       items: [{ name: "콰삭모짜킹", img: "https://home-img.bhc.co.kr/bhc/event/20260921_165637_7e8bb9bf.jpg", imgFrom: "bhc 공식 홈페이지 (이벤트 포스터)", tag: "신메뉴", desc: "이탈리안 요리사 샘킴과 만든 치킨입니다. 크리스피 크럼블 튀김옷 안에 순살치킨과 모짜렐라 치즈를 넣었고, 아라비아따딥과 그린올리브딥 중 소스 2종이 함께 나옵니다. 출시 한 달 만에 25만 개 넘게 팔렸다고 bhc가 밝혔습니다." }],
       src: { label: "비즈트리뷴", url: "https://www.biztribune.co.kr/news/articleView.html?idxno=361661" },
       note: "9월 24일 앱·쿠팡이츠 전용으로 나왔다가 10월 22일부터 전국 매장에서도 팝니다" },
-    { cat: "chicken", brand: "푸라닭", when: "10.21 출시", date: "2026-10-21",
-      items: [{ name: "홍고추마요", tag: "신메뉴", desc: "푸라닭의 인기 메뉴 고추마요 치킨에 이어 마요 소스 제품군을 넓힌 신메뉴입니다. 10월 21일에 나왔습니다." }],
-      src: { label: "세계일보", url: "https://www.segye.com/newsView/20261024502967" },
-      note: "전국 푸라닭 가맹점에서 팝니다" },
     { cat: "chicken", brand: "교촌치킨", when: "10.22 출시", date: "2026-10-22",
       items: [
         { name: "허니윙콤비", img: "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Wing%20Combo.png", tag: "신메뉴", price: "24,000원" },
@@ -337,6 +355,12 @@ window.FOODYSSEY = {
   ],
 
   limited: [
+    { kind: "메뉴", brand: "피자헛", title: "컴투스 제우스: 오만의 신 협업 세트 2종", price: "32,900원", start: "2026-12-02", open: "연말까지", period: "12.2 ~ 연말 · 소진 시 조기 종료",
+      desc: "제우스 x 안창 스테이크 세트(안창 스테이크 슈프림 라지 피자, 리치 치즈 파스타, 코카콜라 1.25ℓ)와 제우스 x 콰트로 치즈 세트(콰트로 치즈 슈프림 라지 피자, 더블 미트치즈 감자, 코카콜라 1.25ℓ)입니다. 세트마다 게임 아이템 지류 쿠폰이 1장 들어 있고, 내년 1월 13일까지 등록합니다. 홈페이지, 앱, 배달의민족, 쿠팡이츠, 요기요에서 판매합니다. 두 세트 모두 32,900원입니다.",
+      src: { label: "슬리스트", url: "https://www.slist.kr/news/articleView.html?idxno=786490" } },
+    { kind: "메뉴", brand: "굽네", title: "서울엄마 파기름떡볶이 치킨", end: "2026-12-09", period: "~ 12.9",
+      desc: "국내산 닭고기를 오븐에 구운 치킨에 고춧가루, 마늘, 참깨로 볶은 양념과 대파를 더하고 쌀떡을 곁들였습니다. 9월에 나와 두 달 만에 30만 개가 팔렸고, 12월 9일까지 판매합니다. 쿠팡이츠, 굽네앱, 굽네 매장에서 팝니다. 가격은 기사에 나오지 않았습니다.",
+      src: { label: "청년일보", url: "https://www.youthdaily.co.kr/news/article.html?no=230394" } },
     { kind: "메뉴", brand: "맘스터치", title: "블루 아카이브 4차 협업 세트 3종", start: "2026-12-01", end: "2026-12-27", period: "12.1 ~ 12.27 · 재고 소진 시 조기 종료",
       desc: "산타의 파티세트(후라이드 빅싸이순살, 싸이버거, 콜라, 아크릴 스탠드), 루돌프의 선물세트(후덕죽 XO쉬림프싸이플렉스버거 세트, 바삭크림치즈볼 2조각, 아크릴 LED 무드등), 선도부의 특별 알바 세트(불고기 대파크림치즈엣지 M 피자, 흔들 글리터 코롯토)입니다. 모든 세트에 포토카드 4종 중 1장과 게임 쿠폰 코드가 들어갑니다. 피자 세트는 피자를 파는 280여 곳에서만 팝니다. 가격은 기사에 나오지 않았습니다.",
       src: { label: "인더스트리뉴스", url: "https://www.industrynews.co.kr/news/articleView.html?idxno=90548" } },
@@ -367,9 +391,6 @@ window.FOODYSSEY = {
     { kind: "메뉴", brand: "컴포즈커피", title: "스노우 민트초코 프라페", start: "2026-11-17", price: "4,500원", open: "수량 소진 시 종료", period: "11.17 출시 · 겨울 한정 · 수량 소진 시 종료",
       desc: "민트와 초콜릿에 휘핑크림을 더한 프라페입니다. 지난해 민트초코 메뉴가 단종된 뒤 이어진 재출시 요청을 반영했고, 준비한 수량이 소진되면 판매가 끝날 수 있습니다.",
       src: { label: "금강일보", url: "https://www.ggilbo.com/news/articleView.html?idxno=1193823" } },
-    { kind: "이벤트", brand: "맘스터치", title: "스낵박스 할인 쿠폰", end: "2026-11-25", period: "~ 11.25",
-      desc: "맘스터치 앱에서 스낵박스를 사는 고객에게 할인 쿠폰을 줍니다. 11월 25일까지입니다.",
-      src: { label: "지피코리아", url: "https://www.gpkorea.com/news/articleView.html?idxno=148071" } },
     { kind: "이벤트", brand: "60계치킨", title: "크크크 골드 리뷰 이벤트", start: "2026-11-11", end: "2026-12-31", period: "11.11 ~ 12.31",
       desc: "신메뉴를 맛본 뒤 SNS나 블로그에 리뷰를 쓰면 응모됩니다. 추첨으로 20명에게 50만 원씩 현금을 줍니다.",
       src: { label: "서플(머니투데이)", url: "https://supple.kr/news/cmwbwrki7fcnnal9pli3atxh8" } },
@@ -394,9 +415,6 @@ window.FOODYSSEY = {
 
     { kind: "이벤트", brand: "뚜레쥬르", title: "홀리데이 상품 앱 예약 최대 30% 혜택", start: "2026-11-11", end: "2026-12-22", season: "christmas", period: "~ 12.22(화)",
       desc: "공식 앱으로 홀리데이 상품 35종을 미리 주문하면 최대 30% 혜택을 줍니다. 11월 17일까지 예약한 사람에게는 추첨으로 한정판 굿즈를 줬습니다(마감).",
-      src: { label: "한국경제", url: "https://www.hankyung.com/article/202611123157g" } },
-    { kind: "이벤트", brand: "스타벅스", title: "케이크 예약 10% 할인 쿠폰", start: "2026-11-13", end: "2026-11-26", season: "christmas", period: "11.13 ~ 11.26",
-      desc: "13일부터 매장 픽업 케이크 예약을 받습니다(12월 11일까지). 리워드 회원에게 10% 할인 쿠폰을 줍니다. '조선델리 노엘 트리 케이크'는 할인에서 빠집니다.",
       src: { label: "한국경제", url: "https://www.hankyung.com/article/202611123157g" } },
     { kind: "이벤트", brand: "파파존스", title: "KT 멤버십 방문 포장 50% 할인", start: "2026-11-02", end: "2026-11-30", period: "11.2 ~ 11.30",
       desc: "KT 멤버십 앱에서 쿠폰을 받고 파파존스 공식 홈페이지나 앱에서 주문해 매장에서 받으면 50% 할인해 줍니다. 피자, 사이드, 음료에 똑같이 적용됩니다. 월 1회만 쓸 수 있습니다.",
