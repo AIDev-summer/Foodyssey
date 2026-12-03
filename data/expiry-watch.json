@@ -52,6 +52,14 @@
    "end": "2026-12-07",
    "endLate": "",
    "daysLeft": 4
+  },
+  {
+   "brand": "굽네",
+   "name": "서울엄마 파기름떡볶이 치킨",
+   "url": "/menu/굽네-서울엄마-파기름떡볶이-치킨",
+   "end": "2026-12-09",
+   "endLate": "",
+   "daysLeft": 6
   }
  ],
  "noEnd": [
@@ -182,6 +190,14 @@
    "end": "",
    "endLate": "",
    "startedDaysAgo": 16
+  },
+  {
+   "brand": "피자헛",
+   "name": "컴투스 제우스: 오만의 신 협업 세트 2종",
+   "url": "/menu/피자헛-컴투스-제우스-오만의-신-협업-세트-2종",
+   "end": "",
+   "endLate": "",
+   "startedDaysAgo": 1
   }
  ]
 }
