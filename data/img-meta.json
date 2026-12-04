@@ -76,41 +76,6 @@
   "host": "paikdabang.com",
   "official": "빽다방"
  },
- "https://home-img.bhc.co.kr/bhc/event/20260921_165637_7e8bb9bf.jpg": {
-  "w": 780,
-  "h": 360,
-  "bytes": 255014,
-  "host": "home-img.bhc.co.kr",
-  "official": "bhc치킨"
- },
- "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Wing%20Combo.png": {
-  "w": 300,
-  "h": 250,
-  "bytes": 21364,
-  "host": "kyochon.com",
-  "official": "교촌치킨"
- },
- "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Wing%20Combo.png": {
-  "w": 300,
-  "h": 250,
-  "bytes": 20919,
-  "host": "kyochon.com",
-  "official": "교촌치킨"
- },
- "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Wing%20Box_20pcs.png": {
-  "w": 300,
-  "h": 250,
-  "bytes": 21122,
-  "host": "kyochon.com",
-  "official": "교촌치킨"
- },
- "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Single.png": {
-  "w": 300,
-  "h": 250,
-  "bytes": 19825,
-  "host": "kyochon.com",
-  "official": "교촌치킨"
- },
  "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%B2%84%EA%B1%B0_EVM.png": {
   "w": 772,
   "h": 530,
@@ -164,48 +129,6 @@
   "w": 328,
   "h": 328,
   "bytes": 77518,
-  "host": "ediya.com",
-  "official": "이디야커피"
- },
- "https://www.ediya.com/files/menu/IMG_1792465407166.png": {
-  "w": 328,
-  "h": 328,
-  "bytes": 72681,
-  "host": "ediya.com",
-  "official": "이디야커피"
- },
- "https://www.ediya.com/files/menu/IMG_1792465705645.png": {
-  "w": 328,
-  "h": 328,
-  "bytes": 88066,
-  "host": "ediya.com",
-  "official": "이디야커피"
- },
- "https://www.ediya.com/files/menu/IMG_1792466041370.png": {
-  "w": 328,
-  "h": 328,
-  "bytes": 51898,
-  "host": "ediya.com",
-  "official": "이디야커피"
- },
- "https://www.ediya.com/files/menu/IMG_1792466490538.png": {
-  "w": 328,
-  "h": 328,
-  "bytes": 88401,
-  "host": "ediya.com",
-  "official": "이디야커피"
- },
- "https://www.ediya.com/files/menu/IMG_1792466629165.png": {
-  "w": 328,
-  "h": 328,
-  "bytes": 79365,
-  "host": "ediya.com",
-  "official": "이디야커피"
- },
- "https://www.ediya.com/files/menu/IMG_1792466815753.png": {
-  "w": 328,
-  "h": 328,
-  "bytes": 97435,
   "host": "ediya.com",
   "official": "이디야커피"
  },
@@ -269,48 +192,6 @@
   "w": 300,
   "h": 313,
   "bytes": 8010,
-  "host": "image.istarbucks.co.kr",
-  "official": "스타벅스"
- },
- "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B128198%5D_20261118090620732.jpg": {
-  "w": 300,
-  "h": 313,
-  "bytes": 5496,
-  "host": "image.istarbucks.co.kr",
-  "official": "스타벅스"
- },
- "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9200000006514%5D_20261118100737495.jpg": {
-  "w": 300,
-  "h": 313,
-  "bytes": 4843,
-  "host": "image.istarbucks.co.kr",
-  "official": "스타벅스"
- },
- "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9200000006555%5D_20261118101535282.jpg": {
-  "w": 300,
-  "h": 313,
-  "bytes": 5144,
-  "host": "image.istarbucks.co.kr",
-  "official": "스타벅스"
- },
- "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006895%5D_20261118084047398.jpg": {
-  "w": 300,
-  "h": 313,
-  "bytes": 12130,
-  "host": "image.istarbucks.co.kr",
-  "official": "스타벅스"
- },
- "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006893%5D_20261118083845290.jpg": {
-  "w": 300,
-  "h": 313,
-  "bytes": 9552,
-  "host": "image.istarbucks.co.kr",
-  "official": "스타벅스"
- },
- "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006885%5D_20261118084457001.jpg": {
-  "w": 300,
-  "h": 313,
-  "bytes": 7219,
   "host": "image.istarbucks.co.kr",
   "official": "스타벅스"
  },
@@ -412,12 +293,131 @@
   "host": "mob-prd.burgerking.co.kr",
   "official": "버거킹"
  },
+ "https://home-img.bhc.co.kr/bhc/event/20260921_165637_7e8bb9bf.jpg": {
+  "w": 780,
+  "h": 360,
+  "bytes": 255014,
+  "host": "home-img.bhc.co.kr",
+  "official": "bhc치킨"
+ },
+ "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Single.png": {
+  "w": 300,
+  "h": 250,
+  "bytes": 19825,
+  "host": "kyochon.com",
+  "official": "교촌치킨"
+ },
+ "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Wing%20Box_20pcs.png": {
+  "w": 300,
+  "h": 250,
+  "bytes": 21122,
+  "host": "kyochon.com",
+  "official": "교촌치킨"
+ },
+ "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Wing%20Combo.png": {
+  "w": 300,
+  "h": 250,
+  "bytes": 20919,
+  "host": "kyochon.com",
+  "official": "교촌치킨"
+ },
+ "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Wing%20Combo.png": {
+  "w": 300,
+  "h": 250,
+  "bytes": 21364,
+  "host": "kyochon.com",
+  "official": "교촌치킨"
+ },
  "https://www.mcdonalds.co.kr/upload/2026/10/Corp_PC_VIEW_772x530_%EB%B9%85%EC%95%84%EC%B9%98_EVM.png": {
   "w": 772,
   "h": 530,
   "bytes": 387092,
   "host": "mcdonalds.co.kr",
   "official": "맥도날드"
+ },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006895%5D_20261118084047398.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 12130,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006893%5D_20261118083845290.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 9552,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006885%5D_20261118084457001.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 7219,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9200000006514%5D_20261118100737495.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 4843,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9200000006555%5D_20261118101535282.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 5144,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B128198%5D_20261118090620732.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 5496,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
+ "https://www.ediya.com/files/menu/IMG_1792465705645.png": {
+  "w": 328,
+  "h": 328,
+  "bytes": 88066,
+  "host": "ediya.com",
+  "official": "이디야커피"
+ },
+ "https://www.ediya.com/files/menu/IMG_1792465407166.png": {
+  "w": 328,
+  "h": 328,
+  "bytes": 72681,
+  "host": "ediya.com",
+  "official": "이디야커피"
+ },
+ "https://www.ediya.com/files/menu/IMG_1792466815753.png": {
+  "w": 328,
+  "h": 328,
+  "bytes": 97435,
+  "host": "ediya.com",
+  "official": "이디야커피"
+ },
+ "https://www.ediya.com/files/menu/IMG_1792466041370.png": {
+  "w": 328,
+  "h": 328,
+  "bytes": 51898,
+  "host": "ediya.com",
+  "official": "이디야커피"
+ },
+ "https://www.ediya.com/files/menu/IMG_1792466629165.png": {
+  "w": 328,
+  "h": 328,
+  "bytes": 79365,
+  "host": "ediya.com",
+  "official": "이디야커피"
+ },
+ "https://www.ediya.com/files/menu/IMG_1792466490538.png": {
+  "w": 328,
+  "h": 328,
+  "bytes": 88401,
+  "host": "ediya.com",
+  "official": "이디야커피"
  },
  "https://d2afncas1tel3t.cloudfront.net/wp-content/uploads/2026/09/%EA%B3%A0%EB%8B%A4%EC%B9%98%EC%A6%88-%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%8B%9D%EB%B9%B5-Whole.png": {
   "w": 1000,
