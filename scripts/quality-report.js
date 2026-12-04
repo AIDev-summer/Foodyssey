@@ -250,13 +250,15 @@ function write(out, res) {
 // - 템플릿 문구만으로 된 페이지(그 페이지만의 문장이 40자 미만)와 같은 유형 문장 유사도 상한(메뉴 90%, 브랜드 70%)을 넘으면 실패해요.
 const VALUE_MIN_HANGUL = 800;
 const SIMILARITY_MAX = { menu: 90, brand: 70 };
+// 브랜드 페이지는 메뉴 표가 있으면 글자 수 기준을 적용하지 않습니다(2026-12-05 PULSE 지시).
+const brandHasTable = (root, rel) => { try { return /<table class="compare"/.test(fs.readFileSync(path.join(root, rel), 'utf8')); } catch (e) { return false; } };
 function valueGate(rows, root) {
   let ex = {};
   try { ex = JSON.parse(fs.readFileSync(path.join(root, 'data', 'value-exceptions.json'), 'utf8')); } catch (e) {}
   const errs = [], warns = [], stale = [];
   rows.filter((r) => !r.noindex).forEach((r) => {
-    const low = r.hangul < VALUE_MIN_HANGUL;
-    if (r.uniqueChars < 40 && !ex[r.rel] && r.type !== 'menu') errs.push(r.url + ': 이 페이지만의 문장이 ' + r.uniqueChars + '자뿐이에요(템플릿 문구만으로 구성)');
+    const low = r.hangul < VALUE_MIN_HANGUL && !(r.type === 'brand' && brandHasTable(root, r.rel));
+    if (r.uniqueChars < 40 && !ex[r.rel] && r.type !== 'menu' && !(r.type === 'brand' && brandHasTable(root, r.rel))) errs.push(r.url + ': 이 페이지만의 문장이 ' + r.uniqueChars + '자뿐이에요(템플릿 문구만으로 구성)');
     if (SIMILARITY_MAX[r.type] && r.nearDup >= SIMILARITY_MAX[r.type] && !ex[r.rel]) errs.push(r.url + ': 같은 유형 페이지와 문장 유사도 ' + r.nearDup + '%(상한 ' + SIMILARITY_MAX[r.type] + '%)');
     if (r.type === 'menu') { if (low || r.uniqueChars < 40) warns.push(r); return; }
     if (low && !ex[r.rel]) errs.push(r.url + ': 본문 한글 ' + r.hangul + '자(' + VALUE_MIN_HANGUL + '자 미만) — 사실 근거로 보강하거나 data/value-exceptions.json에 사유·기한을 적어요');
@@ -265,7 +267,7 @@ function valueGate(rows, root) {
   return { errs, warns, stale, exceptions: Object.keys(ex).length };
 }
 
-module.exports = { valueGate, VALUE_MIN_HANGUL, run, write, WEIGHTS, LABELS, FAIL_BELOW };
+module.exports = { brandHasTable, valueGate, VALUE_MIN_HANGUL, run, write, WEIGHTS, LABELS, FAIL_BELOW };
 
 if (require.main === module) {
   const a = process.argv.slice(2); const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
