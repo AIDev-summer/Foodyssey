@@ -591,6 +591,7 @@ p, li, dd, .row .period, .row .b, .tile p, .dir-cat p { word-break: keep-all; te
   <button class="close" id="photo-close" type="button" aria-label="닫기">×</button>
 </dialog>
 
+<script>window.FD_MERGED = <!-- build:merged -->{}<!-- /build:merged -->;</script>
 <script>
 /* 시즌 카드: 마감·D-n은 방문한 날(한국 시간) 기준으로 다시 계산합니다 */
 (function () {
@@ -710,7 +711,7 @@ p, li, dd, .row .period, .row .b, .tile p, .dir-cat p { word-break: keep-all; te
     return String(s).replace(/[·•/&+,()\[\]{}'"!?.:;~]/g, ' ').replace(/[^0-9A-Za-z가-힣\s-]/g, '')
       .trim().replace(/\s+/g, '-').replace(/-+/g, '-').toLowerCase();
   }
-  function menuHref(o) { return '/menu/' + encodeURI(menuSlug(o.x.brand + ' ' + (o.x.slugKey || o.x.title))); }
+  function menuHref(o) { var sl = menuSlug(o.x.brand + ' ' + (o.x.slugKey || o.x.title)); var m = (window.FD_MERGED || {})[sl]; return m || ('/menu/' + encodeURI(sl)); }
 
   // 마감 임박 띠: 날짜 있는 것만, 가까운 순
   var soonRow = document.getElementById('soon-row');

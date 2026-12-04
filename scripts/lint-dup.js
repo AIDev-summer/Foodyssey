@@ -66,7 +66,9 @@ function run(root) {
   const files = walk(root, []).filter((f) => !/[\/](node_modules|scripts)[\/]/.test(f) && path.relative(root, f).split(path.sep).join('/') !== 'index.html');
   const bad = [];
   files.forEach((f) => {
-    const e = checkHtml(fs.readFileSync(f, 'utf8'));
+    const src = fs.readFileSync(f, 'utf8');
+    if (/http-equiv="refresh"/.test(src.slice(0, 600))) return; // 옛 주소 안내(이동) 페이지는 대상 페이지 복사본이라 제외
+    const e = checkHtml(src);
     if (e.length) bad.push({ page: path.relative(root, f).replace(/\\/g, '/'), errs: e });
   });
   return { checked: files.length, bad };

@@ -43,8 +43,37 @@ function run(root) {
       if (WEAK.test(txt)) weak.push(self + ': "' + txt + '"');
     }
   });
+  // 사이트맵 URL은 모두 200·index·자기 canonical이어야 하고, 옛 주소 안내(이동) 페이지는 연쇄 이동이 없어야 하며,
+  // 사이트 안에서 링크가 걸린 noindex 메뉴 페이지가 없어야 합니다(보강 대기 목록은 기한까지 허용).
+  const sitemapBad = [], chain = [], noindexLinked = new Set();
+  const read = (u) => { const f = path.join(root, u === '/' ? 'index.html' : (u.endsWith('/') ? u.replace(/^\//, '') + 'index.html' : u.replace(/^\//, '') + '.html')); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; };
+  const isStub = (h) => /http-equiv="refresh"/.test(h.slice(0, 600));
+  [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).forEach((loc) => {
+    const h = read(norm(loc));
+    if (h === null) { sitemapBad.push(loc + ': 파일 없음'); return; }
+    if (/name="robots" content="noindex/.test(h)) sitemapBad.push(loc + ': noindex');
+    if (isStub(h)) sitemapBad.push(loc + ': 이동 안내 페이지');
+    const c = (h.match(/rel="canonical" href="([^"]+)"/) || [])[1];
+    if (norm(c || '') !== norm(loc)) sitemapBad.push(loc + ': canonical이 자기 주소가 아님(' + c + ')');
+  });
+  walk(root, []).forEach((f) => {
+    const h = fs.readFileSync(f, 'utf8');
+    if (!isStub(h)) return;
+    const t = (h.match(/content="0; url=([^"]+)"/) || [])[1];
+    const th = t && read(norm(t));
+    if (th && isStub(th)) chain.push(path.relative(root, f) + ' → ' + t + ' (연쇄 이동)');
+  });
+  walk(root, []).forEach((f) => {
+    const h = fs.readFileSync(f, 'utf8');
+    if (isStub(h)) return;
+    for (const m of h.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+      if (!/^\/menu\//.test(m[1]) && !/^https:\/\/foodyssey\.co\.kr\/menu\//.test(m[1])) continue;
+      const to = norm(m[1]); const th = read(to);
+      if (th && !isStub(th) && /name="robots" content="noindex/.test(th)) noindexLinked.add(to);
+    }
+  });
   const orphans = targets.filter((t) => t !== '/' && !(inbound[t] && inbound[t].size));
-  return { indexable: targets.length, orphans, weak };
+  return { indexable: targets.length, orphans, weak, sitemapBad, chain, noindexLinked: [...noindexLinked] };
 }
 module.exports = { run };
 if (require.main === module) {

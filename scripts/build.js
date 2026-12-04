@@ -304,7 +304,12 @@ function crumbs(list) {
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + href(c.path) })) };
   return { html, ld };
 }
-const menuPath = (r) => '/menu/' + r.slug;
+// 합침(2026-12-05): 색인 기준 미달 메뉴는 개별 페이지를 만들지 않고 브랜드 페이지 표의 한 줄(#m-슬러그)로 연결합니다.
+let MERGED = new Set();
+let BQUEUE = { slugs: [], deadline: '' };
+try { BQUEUE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'b-queue.json'), 'utf8')); } catch (e) {}
+const menuOwn = (r) => '/menu/' + r.slug;
+const menuPath = (r) => (MERGED.has(r.slug) ? brandPath(r.brand) + '#m-' + r.slug : menuOwn(r));
 const brandPath = (b) => '/brand/' + slug(b);
 const catPath = (c) => '/cat/' + c;
 const seasonPath = (s) => '/season/' + s;
@@ -357,10 +362,10 @@ const srcLabels = (list) => [...new Set(list.map((r) => r.src && r.src.label).fi
 const won = (n) => n.toLocaleString('en-US') + '원';
 
 function dataTable(list, today, caption) {
-  const live = list.filter((r) => status(r, today) === 'on');
+  const live = list.filter((r) => status(r, today) === 'on' || MERGED.has(r.slug));
   if (!live.length) return '';
   const dtHeads = ['메뉴', '구분', '출시·기간', '가격', '출처'];
-  const rows = live.map((r) => trow([`<a href="${href(menuPath(r))}">${esc(r.name)}</a>${r.brandShow ? `<small> ${esc(r.brand)}</small>` : ''}`, esc(r.kind === 'new' ? r.tag : (r.kind === 'event' ? '이벤트' : '한정 메뉴')), esc(whenOf(r) || '-'), esc(r.price || '확인 안 됨'), r.src ? `<a href="${esc(r.src.url)}" target="_blank" rel="noopener nofollow">${esc(r.src.label)}</a>` : '-'], dtHeads)).join('');
+  const rows = live.map((r) => trow([`<span id="m-${esc(r.slug)}"></span>${MERGED.has(r.slug) ? esc(r.name) : `<a href="${href(menuPath(r))}">${esc(r.name)}</a>`}${status(r, today) !== 'on' ? `<small> ${esc(statusLabel(r, status(r, today)))}</small>` : ''}${r.brandShow ? `<small> ${esc(r.brand)}</small>` : ''}`, esc(r.kind === 'new' ? r.tag : (r.kind === 'event' ? '이벤트' : '한정 메뉴')), esc(whenOf(r) || '-'), esc(r.price || '확인 안 됨'), r.src ? `<a href="${esc(r.src.url)}" target="_blank" rel="noopener nofollow">${esc(r.src.label)}</a>` : '-'], dtHeads)).join('');
   return `<h2>${esc(caption)}</h2><div class="tbl"><table class="compare"><thead><tr><th>메뉴</th><th>구분</th><th>출시·기간</th><th>가격</th><th>출처</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -624,8 +629,8 @@ function monthPage(ym, all, today, months) {
     + (stRows ? `<h2>${esc(monthLabel(ym))}에 시작한 한정 항목</h2><div class="tbl"><table class="compare"><thead><tr><th>시작일</th><th>브랜드</th><th>항목</th><th>구분</th><th>종료</th><th>출처</th></tr></thead><tbody>${stRows}</tbody></table></div>` : '')
     + `<h2>다른 달 보기</h2><p>${[prev ? `<a href="/new/${prev}">← ${esc(monthLabel(prev))}</a>` : '', next ? `<a href="/new/${next}">${esc(monthLabel(next))} →</a>` : '', '<a href="/new/">월별 모음 전체</a>'].filter(Boolean).join(' · ')}</p>`
     + `<h2>더 읽을거리</h2><p><a href="/guide/limited-menu-duration">한정 메뉴 판매 기간 계산</a> · <a href="/guide/price-distribution">신메뉴 가격대 분포</a> · <a href="${href(seasonPath('christmas'))}">크리스마스·연말 메뉴</a></p>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${monthLabel(ym)} 신메뉴`, itemListElement: news.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(r)), name: `${r.brand} ${r.name}` })) };
-  return pageShell({ title: `${monthLabel(ym)} 프랜차이즈 신메뉴·한정 메뉴 모음 (${news.length}개)${arch ? ' · 보관함' : ''} | 푸디세이`, desc: sum.join(' ').slice(0, 155), canonical: '/new/' + ym, crumbList: [{ name: '홈', path: '/' }, { name: '월별 모음', path: '/new/' }, { name: monthLabel(ym), path: '/new/' + ym }], kicker: arch ? '월별 모음 · 보관함' : '월별 모음', h1: `${monthLabel(ym)} 신메뉴·한정 메뉴`, body, jsonld: news.length ? [ld] : [] });
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${monthLabel(ym)} 신메뉴`, itemListElement: news.filter((r) => !MERGED.has(r.slug)).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(r)), name: `${r.brand} ${r.name}` })) };
+  return pageShell({ title: `${monthLabel(ym)} 프랜차이즈 신메뉴·한정 메뉴 모음 (${news.length}개)${arch ? ' · 보관함' : ''} | 푸디세이`, desc: sum.join(' ').slice(0, 155), canonical: '/new/' + ym, crumbList: [{ name: '홈', path: '/' }, { name: '월별 모음', path: '/new/' }, { name: monthLabel(ym), path: '/new/' + ym }], kicker: arch ? '월별 모음 · 보관함' : '월별 모음', h1: `${monthLabel(ym)} 신메뉴·한정 메뉴`, body, jsonld: ld.itemListElement.length ? [ld] : [] });
 }
 
 function monthHub(all, today, months) {
@@ -784,18 +789,18 @@ function menuPage(r, all, today) {
   body += compareHtml(r, all, today);
   body += relTop(REL, today, r, all);
 
-  const cr = crumbs([{ name: '홈', path: '/' }, { name: r.brand, path: brandPath(r.brand) }, { name: r.name, path: menuPath(r) }]);
+  const cr = crumbs([{ name: '홈', path: '/' }, { name: r.brand, path: brandPath(r.brand) }, { name: r.name, path: menuOwn(r) }]);
   // 푸디세이는 물건을 파는 사이트가 아니라 메뉴 정보 사이트입니다. Product/Offer/Review 같은 판매·평점 마크업은 쓰지 않고,
   // 화면에 실제 있는 내용(제목·설명·위치)만 WebPage + BreadcrumbList로 알립니다. (규칙: README '구조화된 데이터 규칙')
   const page = {
     '@context': 'https://schema.org', '@type': 'WebPage', name: `${r.brand} ${r.name}`,
-    description: desc, url: SITE + href(menuPath(r)), inLanguage: 'ko',
+    description: desc, url: SITE + href(menuOwn(r)), inLanguage: 'ko',
     isPartOf: { '@type': 'WebSite', name: '푸디세이', url: SITE + '/' },
     dateModified: UPDATED
   };
   const jsonld = [cr.ld, page];
 
-  return head({ title, desc, canonical: SITE + href(menuPath(r)), jsonld, robots: noindexReason(r, st) ? 'noindex,follow' : '' })
+  return head({ title, desc, canonical: SITE + href(menuOwn(r)), jsonld, robots: noindexReason(r, st) ? 'noindex,follow' : '' })
     + `<main><div class="wrap"><article>${cr.html}<p class="kicker">${esc(r.brand)} · ${esc(r.tag)}</p><h1>${menuH1(r, h1Suffix)}</h1>${answerCard(r, today)}${body}</article></div></main>\n`
     + ddayScript() + foot();
 }
@@ -817,10 +822,10 @@ function ddayScript() {
 function listPage({ title, h1, kicker, intro, pathName, crumbList, groups, extraHtml, extra, robots }) {
   const cr = crumbs(crumbList);
   const flat = groups.flatMap((g) => g.items);
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: flat.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(x.r)), name: `${x.r.brand} ${x.r.name}` })) };
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: flat.filter((x) => !MERGED.has(x.r.slug)).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(x.r)), name: `${x.r.brand} ${x.r.name}` })) };
   const body = groups.filter((g) => g.items.length).map((g) => `<h2>${esc(g.title)}</h2><ul class="cards">${g.items.map((x) => card(x.r, x.st)).join('')}</ul>`).join('');
   const desc = `${intro} ${flat.filter((x) => x.st === 'on').slice(0, 6).map((x) => x.r.name).join(', ')}`.slice(0, 155);
-  return head({ title, desc, canonical: SITE + href(pathName), jsonld: [cr.ld, ld], robots })
+  return head({ title, desc, canonical: SITE + href(pathName), jsonld: ld.itemListElement.length ? [cr.ld, ld] : [cr.ld], robots })
     + `<main><div class="wrap"><article>${cr.html}<p class="kicker">${esc(kicker)}</p><h1>${esc(h1)}</h1><p>${esc(intro)}</p>${stampHtml()}${extraHtml || ''}${body}${extra || ''}${exploreHtml(pathName.startsWith('/cat/') ? pathName.slice(5) : '')}<p class="more"><a href="/">오늘의 새 메뉴·한정 메뉴 전체 보기 →</a></p></article></div></main>\n`
     + foot();
 }
@@ -1056,15 +1061,26 @@ function main() {
     fs.rmSync(p, { recursive: true, force: true });
     fs.mkdirSync(p, { recursive: true });
   }
+  // 합치기 판정: 색인 기준(본문 650자·가격/설명)을 못 넘고, 보강 대기(b-queue)·서치콘솔 보호 목록에도 없으면 브랜드 표로 합칩니다.
+  MERGED = new Set();
+  all.forEach((r) => {
+    const st0 = status(r, today);
+    if (!noindexReason(r, st0) && plainLen(menuPage(r, all, today)) < MENU_MIN && !(GRACE.until >= today && GRACE.slugs.includes(r.slug)) && !PROTECT.slugs.includes(r.slug)) FORCED.add(r.slug);
+  });
+  all.forEach((r) => {
+    if (noindexReason(r, status(r, today)) && !BQUEUE.slugs.includes(r.slug) && !PROTECT.slugs.includes(r.slug)) MERGED.add(r.slug);
+  });
+  console.log('브랜드 표로 합친 메뉴 ' + MERGED.size + '개, 보강 대기(B) ' + all.filter((r) => BQUEUE.slugs.includes(r.slug)).length + '개');
   const urls = [];
   let noindexCount = 0;
   all.forEach((r) => {
+    if (MERGED.has(r.slug)) { noindexCount++; return; }
     let mp = menuPage(r, all, today);
     if (!noindexReason(r, status(r, today)) && plainLen(mp) < MENU_MIN && !(GRACE.until >= today && GRACE.slugs.includes(r.slug)) && !PROTECT.slugs.includes(r.slug)) { FORCED.add(r.slug); mp = menuPage(r, all, today); }
     if (PROTECT.slugs.includes(r.slug) && plainLen(mp) < MENU_MIN) console.log(`보강 필요(서치콘솔 노출 상위, 색인 유지): ${r.slug} ${plainLen(mp)}자`);
     fs.writeFileSync(path.join(ROOT, 'menu', r.slug + '.html'), mp);
     if (noindexReason(r, status(r, today))) { noindexCount++; return; }
-    urls.push({ loc: menuPath(r), lastmod: r.firstSeen, pri: status(r, today) === 'on' ? '0.7' : '0.4' });
+    urls.push({ loc: menuOwn(r), lastmod: r.firstSeen, pri: status(r, today) === 'on' ? '0.7' : '0.4' });
   });
 
   let hubNoindex = 0;
@@ -1207,6 +1223,7 @@ function main() {
   const newToday = all.filter((r) => r.firstSeen === today).length;
   const newWeek = all.filter((r) => r.firstSeen && ageOf(r) >= 0 && ageOf(r) <= 6).length;
   const freshBits = [newToday ? `오늘 올라온 메뉴 ${newToday}개` : '', newWeek ? `최근 7일간 등록된 메뉴 ${newWeek}개` : ''].filter(Boolean).join(' · ');
+  { const mm = {}; [...MERGED].forEach((sl) => { const rr = all.find((x) => x.slug === sl); if (rr) mm[sl] = href(menuPath(rr)); }); idx = replaceBlock(idx, 'merged', JSON.stringify(mm)); }
   idx = replaceBlock(idx, 'stamp', `마지막 업데이트 <time datetime="${esc(UPDATED)}">${esc(fmtDate(UPDATED))}</time>${LAST_CHECK && LAST_CHECK > UPDATED ? ` · 마지막 확인 <time datetime="${esc(LAST_CHECK)}">${esc(fmtDate(LAST_CHECK))}</time> 새 메뉴 없음` : ''}${freshBits ? ' · ' + freshBits : ''} · 판매·진행 중 메뉴 ${liveItems.length}개 · <a href="/updates">업데이트 내역</a> · <a href="/rss.xml">RSS 구독</a>`);
   const readsLinks = GUIDES.map((g) => `<li><a href="/guide/${g.slug}">${esc(g.title)}</a></li>`).concat(MONTHLY_LINKS(all, today)).concat([`<li><a href="${href(seasonPath('christmas'))}">크리스마스·연말 메뉴 모음</a></li>`, '<li><a href="/updates">날짜별 업데이트 내역</a></li>']);
   idx = replaceBlock(idx, 'seasons', seasonCardsHtml(all, today));
@@ -1226,7 +1243,7 @@ function main() {
   const idxLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: '푸디세이', alternateName: 'Foodyssey', url: SITE + '/' },
     { '@context': 'https://schema.org', '@type': 'Organization', name: '푸디세이', alternateName: 'Foodyssey', url: SITE + '/', logo: SITE + '/icon-512.png' },
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: '프랜차이즈 새 메뉴와 한정 메뉴', itemListElement: liveItems.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(r)), name: `${r.brand} ${r.name}` })) }
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: '프랜차이즈 새 메뉴와 한정 메뉴', itemListElement: liveItems.filter((r) => !MERGED.has(r.slug)).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(r)), name: `${r.brand} ${r.name}` })) }
   ];
   idx = replaceBlock(idx, 'jsonld', idxLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n'));
   fs.writeFileSync(idxFile, idx);
@@ -1236,11 +1253,17 @@ function main() {
   // 옛·줄임 주소 안내 페이지(data/url-aliases.json): 품질 점검·자동 격리 뒤에 만들어 실제 페이지가 중복으로 잡히지 않게 합니다.
   try {
     const al = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'url-aliases.json'), 'utf8')).menu || {};
+    [...MERGED].forEach((sl) => { const rr = all.find((x) => x.slug === sl); if (!rr) return;
+      const isIdx = (pp) => { try { return !/name="robots" content="noindex/.test(fs.readFileSync(path.join(ROOT, pp.slice(1) + '.html'), 'utf8')); } catch (e) { return false; } };
+      const cands = [brandPath(rr.brand)].concat(rr.cat ? [catPath(rr.cat)] : []).concat(['/']);
+      al[sl] = cands.find((c) => c === '/' || isIdx(c));
+    });
     Object.keys(al).forEach((from) => {
       const tp = al[from].startsWith('/') ? al[from] : '/menu/' + al[from];
       const to = 'https://foodyssey.co.kr' + href(tp);
-      if (!fs.existsSync(path.join(ROOT, tp.slice(1) + '.html'))) throw new Error('alias 대상 없음: ' + al[from]);
-      const real = fs.readFileSync(path.join(ROOT, tp.slice(1) + '.html'), 'utf8');
+      const tf = tp === '/' ? 'index.html' : tp.slice(1) + '.html';
+      if (!fs.existsSync(path.join(ROOT, tf))) throw new Error('alias 대상 없음: ' + al[from]);
+      const real = fs.readFileSync(path.join(ROOT, tf), 'utf8');
       fs.writeFileSync(path.join(ROOT, 'menu', from + '.html'), real.replace('<head>', `<head>
 <meta http-equiv="refresh" content="0; url=${to}">`));
     });
@@ -1264,6 +1287,14 @@ function main() {
     const lk = require('./lint-links').run(ROOT);
     console.log('링크 구조: 색인 대상 ' + lk.indexable + '쪽, 고아 ' + lk.orphans.length + '쪽, 설명 없는 링크 글자 ' + lk.weak.length + '곳');
     if (lk.orphans.length || lk.weak.length) { lk.orphans.slice(0, 20).forEach((x) => console.error(' - 고아 페이지: ' + x)); lk.weak.slice(0, 20).forEach((x) => console.error(' - 설명 없는 링크: ' + x)); console.error('링크 구조 위반'); process.exit(1); }
+    if (lk.sitemapBad.length || lk.chain.length) { lk.sitemapBad.slice(0, 20).forEach((x) => console.error(' - 사이트맵 위반: ' + x)); lk.chain.slice(0, 20).forEach((x) => console.error(' - 301 연쇄: ' + x)); console.error('사이트맵·이동 검사 위반'); process.exit(1); }
+    {
+      const bq = new Set((BQUEUE.slugs || []).map((x) => '/menu/' + x));
+      const nl = lk.noindexLinked.filter((x) => !bq.has(x));
+      const late = BQUEUE.deadline && today > BQUEUE.deadline;
+      console.log('사이트맵 URL 모두 200·index·자기 canonical, 이동 연쇄 0. 링크가 걸린 noindex 메뉴 ' + lk.noindexLinked.length + '쪽(보강 대기 ' + (lk.noindexLinked.length - nl.length) + ', 그 밖 ' + nl.length + ')');
+      if (nl.length || (late && lk.noindexLinked.length)) { (late ? lk.noindexLinked : nl).slice(0, 30).forEach((x) => console.error(' - 링크 걸린 noindex 메뉴: ' + x)); console.error('링크가 걸린 noindex 메뉴 페이지 위반'); process.exit(1); }
+    }
     const dup = require('./lint-dup').run(ROOT);
     console.log('중복 점검: ' + dup.checked + '쪽, 위반 ' + dup.bad.length + '쪽');
     if (dup.bad.length) { dup.bad.slice(0, 30).forEach((x) => console.error(' - ' + x.page + ': ' + x.errs.join(' / '))); console.error('같은 내용 중복 ' + dup.bad.length + '쪽'); process.exit(1); }
@@ -1310,7 +1341,7 @@ function releaseHold(all, today) {
     m.release[r.slug] = { date: d };
   });
   const hold = [];
-  live.forEach((r) => { const x = m.release[r.slug]; if (x && x.date > today) hold.push({ rel: 'menu/' + r.slug + '.html', url: menuPath(r), why: '하루 새 페이지 한도(' + DAILY_NEW_LIMIT + '쪽): ' + x.date + '에 색인 대상이 됩니다' }); });
+  live.forEach((r) => { const x = m.release[r.slug]; if (x && x.date > today) hold.push({ rel: 'menu/' + r.slug + '.html', url: menuOwn(r), why: '하루 새 페이지 한도(' + DAILY_NEW_LIMIT + '쪽): ' + x.date + '에 색인 대상이 됩니다' }); });
   fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
   fs.writeFileSync(f, JSON.stringify(m, null, 1) + '\n');
   return hold;
