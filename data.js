@@ -9,7 +9,7 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
   weekLabel: "2026년 12월 첫째 주",
 
   cats: [
@@ -43,6 +43,18 @@ window.FOODYSSEY = {
   },
 
   newItems: [
+    { cat: "chicken", brand: "BBQ", when: "12.4 출시 · 쏘이뿜", date: "2026-12-04",
+      items: [{ name: "쏘이뿜", tag: "신메뉴", desc: "간장치킨 신메뉴입니다. 마늘과 양파를 볶은 향미유에 간장을 가열하는 소이 로스팅 방식으로 만든 소스를 튀긴 치킨 표면에 붓으로 발라 냅니다. 가격은 기사에 나오지 않았습니다." }],
+      src: { label: "핀포인트뉴스", url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511063" },
+      note: "출시 기념으로 BBQ 앱에서 쏘이뿜을 주문하면 뿜치킹 모둠볼, 황금알치즈볼, 뿜치킹감자튀김, BBQ 소떡, 롱치즈스틱 쿠폰팩을 줍니다. 쿠폰 기간은 기사에 월이 적혀 있지 않아 따로 적지 않았습니다" },
+    { cat: "cafe", brand: "파스쿠찌", when: "12.3 발표 · 겨울 신제품 4종", date: "2026-12-03",
+      items: [{ name: "피치 우롱 밀크티", tag: "음료", desc: "티 전문 브랜드 티트라의 복숭아 향 우롱티에 우유를 더한 음료입니다." }, { name: "피넛 초코 그라니따", tag: "음료", desc: "솔티 피넛 젤라또에 초콜릿을 더했습니다." }, { name: "월넛 젤라또 카페라떼", tag: "음료", desc: "호두 베이스에 커피와 솔티 피넛 젤라또를 조합했습니다." }, { name: "밀크티 젤라또", tag: "디저트", desc: "홍차와 우유의 풍미를 담았습니다. 2027년 2월 말까지 시즌 한정으로 팝니다." }],
+      src: { label: "비욘드포스트", url: "https://www.beyondpost.co.kr/view.php?ud=20261203103429432546a9e4dd7f_30" },
+      note: "가격과 정확한 출시일은 기사에 나오지 않았습니다" },
+    { cat: "cafe", brand: "매머드커피", when: "11.30 출시 · 디저트 5종", date: "2026-11-30",
+      items: [{ name: "감자빵", tag: "디저트", desc: "감자 맛을 살린 간식 빵입니다." }, { name: "고구마빵", tag: "디저트", desc: "고구마 맛을 살린 간식 빵입니다." }, { name: "초코바게트", tag: "디저트", desc: "진한 초콜릿 풍미를 살렸습니다." }, { name: "우유 생크림 카스텔라", tag: "디저트", desc: "연말 미니 케이크 수요를 고려해 낸 제품입니다." }, { name: "초코 생크림 카스텔라", tag: "디저트", desc: "생크림 카스텔라 계열의 초코 맛입니다." }],
+      src: { label: "아시아경제", url: "https://view.asiae.co.kr/article/2026113013402751380" },
+      note: "가격은 기사에 나오지 않았습니다. 판매 여부는 매장마다 다릅니다. 매머드오더 앱에서 12월 2일까지 500원 할인을 했습니다" },
     { cat: "cafe", brand: "빽다방", when: "12.3 발표 · 미니언즈 초코바나나 3종", date: "2026-12-03",
       items: [{ name: "미니언즈 초코바나나라떼", tag: "음료" }, { name: "미니언즈 초코바나나쉐이크", tag: "음료" }, { name: "미니언즈 초코바나나 아이스크림", tag: "디저트" }],
       src: { label: "비욘드포스트", url: "https://www.beyondpost.co.kr/view.php?ud=2026120307574231046a9e4dd7f_30" },
@@ -136,20 +148,6 @@ window.FOODYSSEY = {
       src: { label: "서플(머니투데이)", url: "https://supple.kr/news/cmw94qpsy16tpal9pk95qhawt" },
       note: "짜조는 10개 기준이고, 모둠짜조는 가리비짜조와 고구마짜조를 5개씩 담았습니다. 소곱창전골은 우동사리가 들어갑니다" },
 
-    { cat: "chicken", brand: "bhc", when: "10.22 매장 판매 확대", date: "2026-10-22",
-      items: [{ name: "콰삭모짜킹", img: "https://home-img.bhc.co.kr/bhc/event/20260921_165637_7e8bb9bf.jpg", imgFrom: "bhc 공식 홈페이지 (이벤트 포스터)", tag: "신메뉴", desc: "이탈리안 요리사 샘킴과 만든 치킨입니다. 크리스피 크럼블 튀김옷 안에 순살치킨과 모짜렐라 치즈를 넣었고, 아라비아따딥과 그린올리브딥 중 소스 2종이 함께 나옵니다. 출시 한 달 만에 25만 개 넘게 팔렸다고 bhc가 밝혔습니다." }],
-      src: { label: "비즈트리뷴", url: "https://www.biztribune.co.kr/news/articleView.html?idxno=361661" },
-      note: "9월 24일 앱·쿠팡이츠 전용으로 나왔다가 10월 22일부터 전국 매장에서도 팝니다" },
-    { cat: "chicken", brand: "교촌치킨", when: "10.22 출시", date: "2026-10-22",
-      items: [
-        { name: "허니윙콤비", img: "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Wing%20Combo.png", tag: "신메뉴", price: "24,000원" },
-        { name: "허니옥수수윙콤비", img: "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Wing%20Combo.png", tag: "신메뉴", price: "25,000원" },
-        { name: "허니옥수수윙박스 (16·20조각)", img: "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Wing%20Box_20pcs.png", tag: "신메뉴", price: "23,000·24,000원", desc: "2024년 7월에 나온 허니옥수수 시리즈(옥수수를 활용한 단맛 치킨)를 날개 부위로 넓힌 메뉴입니다. 기존 한 마리·순살 메뉴에 허니옥수수윙콤비, 윙박스 2종(20조각·16조각), 싱글윙이 더해졌습니다. 교촌은 허니옥수수가 10~20대 소비자 비중이 높은 메뉴라고 설명했습니다." },
-        { name: "허니옥수수싱글윙", img: "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Corn%20Single.png", tag: "신메뉴", price: "8,500원" }
-      ],
-      src: { label: "비즈트리뷴", url: "https://www.biztribune.co.kr/news/articleView.html?idxno=361110" },
-      note: "가격은 교촌 홈페이지 권장소비자가격입니다" },
-
     { cat: "bakery", brand: "파리바게뜨", when: "11.17 출시 · 베리밤 신제품", date: "2026-11-17", season: "christmas",
       items: [{ name: "베리밤 딥초코", tag: "케이크", desc: "스위스산 초콜릿으로 만든 초코무스에 벨기에산 초코칩을 더하고 생딸기를 올린 케이크입니다. 딸기 시그니처 케이크 베리밤 시리즈 6종 중 하나입니다." }],
       src: { label: "위키트리", url: "https://www.wikitree.co.kr/articles/1175207" },
@@ -168,18 +166,6 @@ window.FOODYSSEY = {
       items: [{ name: "과즙담은 감귤한라봉", img: "https://www.ediya.com/files/menu/IMG_1795586230646.png", tag: "병음료", desc: "감귤과 한라봉 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "과즙담은 딸기", img: "https://www.ediya.com/files/menu/IMG_1795586339244.png", tag: "병음료", desc: "딸기 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "꿀배 캐모마일티", img: "https://www.ediya.com/files/menu/IMG_1795586463887.png", tag: "병음료" }, { name: "매실 그린티", img: "https://www.ediya.com/files/menu/IMG_1795586542479.png", tag: "병음료" }],
       src: { label: "아시아경제", url: "https://view.asiae.co.kr/article/2026112308094382387" } },
 
-    { cat: "cafe", brand: "이디야커피", when: "10.22 출시 · 푸드 9종", date: "2026-10-22",
-      items: [
-        { name: "와그작 생 초코파이", img: "https://www.ediya.com/files/menu/IMG_1792465407166.png", tag: "디저트" },
-        { name: "딸기 쏙쏙 모찌떡", tag: "디저트" },
-        { name: "말차초코 크림파운드", img: "https://www.ediya.com/files/menu/IMG_1792465705645.png", tag: "디저트" },
-        { name: "촉촉한 치즈 수플레", img: "https://www.ediya.com/files/menu/IMG_1792466041370.png", tag: "디저트", desc: "달걀흰자 거품을 넣어 부풀려 구운 수플레 디저트입니다. 이디야가 새로 개발한 디저트 4종 중 하나입니다." },
-        { name: "햄 치즈 스크램블 브리오슈", img: "https://www.ediya.com/files/menu/IMG_1792466490538.png", tag: "식사", desc: "버터와 달걀을 많이 넣어 만든 프랑스 빵 브리오슈로 만든 식사 대용 메뉴입니다. 새로 개발한 식사 대용 3종 중 하나입니다." },
-        { name: "콘치즈 토스트", img: "https://www.ediya.com/files/menu/IMG_1792466629165.png", tag: "식사" },
-        { name: "저당 콤비네이션 포켓피자", img: "https://www.ediya.com/files/menu/IMG_1792466815753.png", tag: "식사" },
-        { name: "스틱 츄러스 · 브리오슈 소금빵", tag: "리뉴얼", plain: true, desc: "기존에 팔던 메뉴의 맛과 상품성을 보완해 새로 내놓은 리뉴얼 메뉴입니다." }
-      ],
-      src: { label: "베타뉴스", url: "https://www.betanews.net/article/view/beta202610220164" } },
     { cat: "cafe", brand: "투썸플레이스", when: "10.30 출시 · 가나디 협업", date: "2026-10-30",
       items: [{ name: "투썸 X 가나디 초코 베리 케이크", tag: "디저트" }, { name: "치즈케이크 빵", tag: "디저트" }],
       src: { label: "세계일보", url: "https://www.segye.com/newsView/20261105504330" } },
@@ -202,16 +188,6 @@ window.FOODYSSEY = {
       ],
       src: { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261101021200030" },
       note: "스타벅스 앱에서 예약 주문한 뒤 지정한 날짜에 원하는 매장에서 받습니다" },
-    { cat: "cafe", brand: "스타벅스", when: "10.22 출시 · 크리스마스 시즌", date: "2026-10-22", season: "christmas",
-      items: [
-        { name: "토피 넛 라떼", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B128198%5D_20261118090620732.jpg", tag: "음료", desc: "겨울 스테디셀러 음료로, 크리스마스 시즌 음료로 10월 22일부터 다시 나옵니다." },
-        { name: "윈터 스카치 바닐라 라떼", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9200000006514%5D_20261118100737495.jpg", tag: "음료" },
-        { name: "클래식 뱅쇼 히비스커스 티", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9200000006555%5D_20261118101535282.jpg", tag: "음료", desc: "알코올이 들어가지 않은 논알코올 뱅쇼 음료입니다. 스타벅스 크리스마스 시즌 음료로 10월 22일부터 팝니다." },
-        { name: "누텔라 촉촉 생크림 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006895%5D_20261118084047398.jpg", tag: "디저트" },
-        { name: "루돌프 쿠키 치즈 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006893%5D_20261118083845290.jpg", tag: "디저트", desc: "루돌프·산타·트리를 모티브로 한 스타벅스 크리스마스 케이크 중 하나입니다. 10월 22일부터 팝니다." },
-        { name: "비프 멜트 바게트 샌드위치", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006885%5D_20261118084457001.jpg", tag: "식사" }
-      ],
-      src: { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261021030500030" } },
     { cat: "cafe", brand: "이디야커피", when: "11.10 출시 · 푸드 19종", date: "2026-11-10",
       items: [
         { name: "단호박 카스테라 인절미", tag: "신메뉴" },
@@ -355,6 +331,9 @@ window.FOODYSSEY = {
   ],
 
   limited: [
+    { kind: "메뉴", brand: "버거킹", title: "최자의 해장 와퍼", start: "2026-12-07", end: "2027-01-05", period: "12.7 ~ 2027.1.5",
+      desc: "래퍼 최자가 제안한 연말 해장 버거 콘셉트의 와퍼입니다. 직화 와퍼 패티 2장에 슬라이스 치즈 2장과 몬터레이잭 치즈, 스모키머스타드 소스, 치즈소스, 반숙 오버이지 에그를 더했습니다. 가격은 기사에 나오지 않았습니다.",
+      src: { label: "슬리스트", url: "https://www.slist.kr/news/articleView.html?idxno=787050" } },
     { kind: "메뉴", brand: "피자헛", title: "컴투스 제우스: 오만의 신 협업 세트 2종", price: "32,900원", start: "2026-12-02", open: "연말까지", period: "12.2 ~ 연말 · 소진 시 조기 종료",
       desc: "제우스 x 안창 스테이크 세트(안창 스테이크 슈프림 라지 피자, 리치 치즈 파스타, 코카콜라 1.25ℓ)와 제우스 x 콰트로 치즈 세트(콰트로 치즈 슈프림 라지 피자, 더블 미트치즈 감자, 코카콜라 1.25ℓ)입니다. 세트마다 게임 아이템 지류 쿠폰이 1장 들어 있고, 내년 1월 13일까지 등록합니다. 홈페이지, 앱, 배달의민족, 쿠팡이츠, 요기요에서 판매합니다. 두 세트 모두 32,900원입니다.",
       src: { label: "슬리스트", url: "https://www.slist.kr/news/articleView.html?idxno=786490" } },
