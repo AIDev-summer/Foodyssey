@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "note": "매일 아침 확인 목록: 종료가 공식/기사로 확인되면 data.js에 end를 넣어 같은 URL에서 판매 종료로 바꿉니다. 새 URL은 만들지 않습니다.",
  "ended": [
   {
@@ -8,21 +8,13 @@
    "url": "/brand/교촌치킨#m-교촌치킨-앱-블랙프라이데이-쿠폰",
    "end": "2026-12-02",
    "endLate": "",
-   "daysAgo": 4
+   "daysAgo": 5
   },
   {
    "brand": "롯데리아",
    "name": "리아 스낵 타임",
    "url": "/brand/롯데리아#m-롯데리아-리아-스낵-타임",
    "end": "2026-11-30",
-   "endLate": "",
-   "daysAgo": 6
-  },
-  {
-   "brand": "맘스터치",
-   "name": "주술회전 시부야 사변 협업 세트",
-   "url": "/brand/맘스터치#m-맘스터치-주술회전-시부야-사변-협업-세트",
-   "end": "2026-11-29",
    "endLate": "",
    "daysAgo": 7
   },
@@ -32,7 +24,7 @@
    "url": "/brand/파파존스#m-파파존스-kt-멤버십-방문-포장-50-할인",
    "end": "2026-11-30",
    "endLate": "",
-   "daysAgo": 6
+   "daysAgo": 7
   }
  ],
  "expectedPassed": [],
@@ -43,7 +35,7 @@
    "url": "/brand/kfc#m-kfc-둠스데이-상영회-추첨팩",
    "end": "2026-12-07",
    "endLate": "",
-   "daysLeft": 1
+   "daysLeft": 0
   },
   {
    "brand": "굽네",
@@ -51,7 +43,7 @@
    "url": "/brand/굽네#m-굽네-서울엄마-파기름떡볶이-치킨",
    "end": "2026-12-09",
    "endLate": "",
-   "daysLeft": 3
+   "daysLeft": 2
   }
  ],
  "noEnd": [
@@ -61,7 +53,7 @@
    "url": "/brand/롯데리아#m-롯데리아-k-준-포테이토",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 10
+   "startedDaysAgo": 11
   },
   {
    "brand": "맘스터치",
@@ -93,7 +85,7 @@
    "url": "/brand/버거킹#m-버거킹-오리지널스-브리티쉬-체다-에그",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 11
+   "startedDaysAgo": 12
   },
   {
    "brand": "버거킹",
@@ -101,7 +93,7 @@
    "url": "/brand/버거킹#m-버거킹-초콜릿-와퍼",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 17
+   "startedDaysAgo": 18
   },
   {
    "brand": "버거킹",
@@ -109,7 +101,7 @@
    "url": "/menu/버거킹-트러플-머쉬룸-시즌-5종",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 81
+   "startedDaysAgo": 82
   },
   {
    "brand": "빨라쪼",
@@ -125,7 +117,7 @@
    "url": "/brand/성심당#m-성심당-사과요거케익",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 29
+   "startedDaysAgo": 30
   },
   {
    "brand": "성심당",
@@ -133,7 +125,7 @@
    "url": "/brand/성심당#m-성심당-알밤롤",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 74
+   "startedDaysAgo": 75
   },
   {
    "brand": "성심당",
@@ -141,7 +133,7 @@
    "url": "/menu/성심당-알밤시루",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 74
+   "startedDaysAgo": 75
   },
   {
    "brand": "성심당",
@@ -149,7 +141,7 @@
    "url": "/brand/성심당#m-성심당-홍시롤",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 27
+   "startedDaysAgo": 28
   },
   {
    "brand": "성심당",
@@ -157,7 +149,7 @@
    "url": "/brand/성심당#m-성심당-홍시홍시",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 23
+   "startedDaysAgo": 24
   },
   {
    "brand": "쉐이크쉑",
@@ -165,7 +157,7 @@
    "url": "/menu/쉐이크쉑-쉑하우스-바비큐-4종",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 66
+   "startedDaysAgo": 67
   },
   {
    "brand": "컴포즈커피",
@@ -173,7 +165,7 @@
    "url": "/brand/컴포즈커피#m-컴포즈커피-스노우-민트초코-프라페",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 19
+   "startedDaysAgo": 20
   }
  ]
 }
