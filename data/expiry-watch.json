@@ -64,14 +64,6 @@
    "startedDaysAgo": 10
   },
   {
-   "brand": "롯데리아",
-   "name": "무신사 무진장 버거",
-   "url": "/brand/롯데리아#m-롯데리아-무신사-무진장-버거",
-   "end": "",
-   "endLate": "",
-   "startedDaysAgo": 16
-  },
-  {
    "brand": "맘스터치",
    "name": "햄치즈휠렛버거",
    "url": "/menu/맘스터치-햄치즈휠렛버거",
@@ -182,14 +174,6 @@
    "end": "",
    "endLate": "",
    "startedDaysAgo": 19
-  },
-  {
-   "brand": "피자헛",
-   "name": "컴투스 제우스: 오만의 신 협업 세트 2종",
-   "url": "/brand/피자헛#m-피자헛-컴투스-제우스-오만의-신-협업-세트-2종",
-   "end": "",
-   "endLate": "",
-   "startedDaysAgo": 4
   }
  ]
 }
