@@ -3000,6 +3000,35 @@
   "catName": "커피·디저트",
   "firstSeen": "2026-12-03"
  },
+ "배스킨라빈스-nici-하트-인형-사전예약": {
+  "kind": "event",
+  "brand": "배스킨라빈스",
+  "cat": "cafe",
+  "name": "NICI 하트 인형 사전예약",
+  "tag": "이벤트",
+  "price": "",
+  "img": "",
+  "imgFrom": "",
+  "start": "2026-12-03",
+  "end": "2026-12-09",
+  "endLate": "",
+  "open": "",
+  "period": "사전예약 12.3 ~ 12.9 · 본행사 12.16부터",
+  "desc": "독일 캐릭터 브랜드 니키(NICI)와 만든 하트곰, 하트양 인형 2종입니다. 해피오더, 배라앱, 당근, 카카오톡 선물하기와 예약하기에서 사전예약을 받고, 예약 상품은 12월 16일부터 20일까지 받습니다. 12월 16일부터 굿즈가 떨어질 때까지 판매하고, 크리스마스 케이크를 사면 인형을 할인된 가격에 살 수 있습니다. 인형 가격은 기사에 나오지 않았습니다.",
+  "specs": null,
+  "priceNote": "",
+  "lines": null,
+  "cups": null,
+  "src": {
+   "label": "이코노미사이언스",
+   "url": "https://www.e-science.co.kr/news/articleView.html?idxno=141392"
+  },
+  "season": "christmas",
+  "slugKey": "",
+  "slug": "배스킨라빈스-nici-하트-인형-사전예약",
+  "catName": "커피·디저트",
+  "firstSeen": "2026-12-08"
+ },
  "배스킨라빈스-도우와줘요-호빵맨": {
   "kind": "limited",
   "brand": "배스킨라빈스",
