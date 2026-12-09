@@ -45,8 +45,8 @@ window.FOODYSSEY = {
   newItems: [
     { cat: "pizza", brand: "도미노피자", when: "12.11 출시 · 라구 스테이크 피자", date: "2026-12-08",
       items: [{ name: "라구 스테이크 피자", tag: "신메뉴", price: "L 28,320원 · M 23,200원", desc: "토마토 라구 소스와 화이트 라구 소스를 조합하고 페퍼 스테이크 토핑을 올린 겨울 신제품입니다. 후추 향과 쫄깃한 식감을 살렸습니다." }],
-      src: { label: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612080914123103" },
-      note: "가격은 도미노피자 앱에서 기본 배달 20% 할인을 적용한 금액입니다 (글로벌이코노믹 기준)" },
+      src: { label: "글로벌이코노믹", url: "https://www.g-enews.com/article/Life-Culture/2026/12/202612081415318158a96f092d0c_1" },
+      note: "가격은 도미노피자 앱에서 기본 배달 20% 할인을 적용한 금액입니다" },
     { cat: "chicken", brand: "BBQ", when: "12.4 출시 · 쏘이뿜", date: "2026-12-04",
       items: [{ name: "쏘이뿜", tag: "신메뉴", desc: "간장치킨 신메뉴입니다. 마늘과 양파를 볶은 향미유에 간장을 가열하는 소이 로스팅 방식으로 만든 소스를 튀긴 치킨 표면에 붓으로 발라 냅니다. 가격은 기사에 나오지 않았습니다." }],
       src: { label: "핀포인트뉴스", url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511063" },
