@@ -362,7 +362,7 @@ const srcLabels = (list) => [...new Set(list.map((r) => r.src && r.src.label).fi
 const won = (n) => n.toLocaleString('en-US') + '원';
 
 function dataTable(list, today, caption) {
-  const live = list.filter((r) => status(r, today) === 'on' || MERGED.has(r.slug));
+  const live = list; // 합친 메뉴와 개별 페이지가 있는 메뉴를 모두 표에 올립니다(지난 메뉴는 이름 옆에 상태 표시).
   if (!live.length) return '';
   const dtHeads = ['메뉴', '구분', '출시·기간', '가격', '출처'];
   const rows = live.map((r) => trow([`<span id="m-${esc(r.slug)}"></span>${MERGED.has(r.slug) ? esc(r.name) : `<a href="${href(menuPath(r))}">${esc(r.name)}</a>`}${status(r, today) !== 'on' ? `<small> ${esc(statusLabel(r, status(r, today)))}</small>` : ''}${r.brandShow ? `<small> ${esc(r.brand)}</small>` : ''}`, esc(r.kind === 'new' ? r.tag : (r.kind === 'event' ? '이벤트' : '한정 메뉴')), esc(whenOf(r) || '-'), esc(r.price || '확인 안 됨'), r.src ? `<a href="${esc(r.src.url)}" target="_blank" rel="noopener nofollow">${esc(r.src.label)}</a>` : '-'], dtHeads)).join('');
