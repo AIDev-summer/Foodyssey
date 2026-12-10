@@ -855,17 +855,32 @@ function cakeRows(today) {
   const key = (r) => (r.st === 'open' ? '0' + (r.resEnd || '9999-99-99') : (r.st === 'pending' ? '1' : '2' + (r.resEnd || '')));
   return rows.sort((a, b) => key(a).localeCompare(key(b)));
 }
+function cakeMeta() {
+  let d = {};
+  try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cake-compare.json'), 'utf8')); } catch (e) {}
+  return { updated: d.updated || '', checked: d.checked || {} };
+}
+// 실제로 다시 확인한 날짜만 보여 줍니다: 전체 확인일 + 그 뒤에 따로 다시 확인한 브랜드.
+function cakeCheckText() {
+  const m = cakeMeta();
+  const later = Object.keys(m.checked).filter((k) => m.checked[k] > m.updated);
+  const days = [...new Set(later.map((k) => m.checked[k]))].sort();
+  const extra = days.map((dd) => later.filter((k) => m.checked[k] === dd).join('·') + ' ' + mdKo(dd) + ' 재확인').join(', ');
+  return fmtDate(m.updated) + (extra ? '(' + extra + ')' : '');
+}
 function cakePendingHtml(today) {
   const rows = cakeRows(today);
   const pend = rows.filter((r) => r.st === 'pending').map((r) => r.name);
   const got = rows.filter((r) => r.st === 'open' && !r.resEnd).map((r) => r.brand);
-  return `<p>${esc(fmtDate(today))} 기준으로 ${got.length ? esc(got.join('·')) + '는 이미 공식 발표가 나와 위 표에 있습니다(예약 마감일은 기사에 없습니다). ' : ''}${pend.length ? esc(pend.join(', ')) + '는 푸디세이가 기사로 확인한 이번 시즌 공식 사전예약 발표가 아직 없습니다. 발표되면 위 표에 추가하겠습니다.' : ''}</p>`;
+  const m = cakeMeta();
+  const pd = m.checked['이디야·컴포즈'] || m.updated || today;
+  const pn = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cake-compare.json'), 'utf8')).pendingNote || ''; } catch (e) { return ''; } })();
+  return `<p>${pend.length ? esc(fmtDate(pd)) + ' 기준으로 ' + esc(pend.join(', ')) + '는 푸디세이가 기사로 확인한 이번 시즌 공식 홀케이크 사전예약 발표가 없습니다.' + (pn ? ' ' + esc(pn) : '') + ' 발표되면 위 표에 추가하겠습니다. ' : ''}${got.length ? esc(got.join('·')) + '는 ' + esc(fmtDate(m.updated)) + '에 확인한 대로 이미 공식 발표가 나와 위 표에 있습니다(예약 마감일은 기사에 없습니다).' : ''}</p>`;
 }
 function cakeStampHtml(today) {
   let u = '';
   try { u = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cake-compare.json'), 'utf8')).updated || ''; } catch (e) {}
-  const d = [u, UPDATED].filter(Boolean).sort().pop() || today;
-  return `<p class="stamp">확인일 ${esc(fmtDate(d))} · 표와 일정 그래프는 푸디세이 메뉴 기록(data/cake-compare.json)에서 자동으로 만들어집니다 · 새 발표가 나오면 갱신합니다 · <a href="/updates">업데이트 내역</a></p>`;
+  return `<p class="stamp">확인일 ${esc(cakeCheckText() || fmtDate(u || today))} · 표와 일정 그래프는 푸디세이 메뉴 기록(data/cake-compare.json)에서 자동으로 만들어집니다 · 새 발표가 나오면 갱신합니다 · <a href="/updates">업데이트 내역</a></p>`;
 }
 // 가이드와 메뉴 기록이 다른 말을 하지 않게: 기록에 있는 케이크 한정 메뉴의 브랜드가 비교표에 없으면 빌드를 멈춥니다.
 function lintCakeGuide(all, today) {
@@ -953,7 +968,7 @@ function seasonCardsHtml(all, today) {
       if (!ds.length) return;
       const openBrands = new Set(c.items.filter((x) => dleft(x[1]) >= 0).map((x) => x[0].split(' ')[0])).size;
       main = `${openBrands}개 브랜드 · 가장 빠른 마감 <span class="nw">${esc(mdKo(ds[0]).replace('월 ', '/').replace('일', ''))}</span>`;
-      dd = dleft(ds[0]) <= 60 ? dtxt(dleft(ds[0])) : '';
+      dd = dleft(ds[0]) <= 60 ? ' ' : ''; // D-n은 브라우저에서만 계산해 채웁니다(정적 HTML에는 남은 일수를 넣지 않습니다)
       attr = ` data-dl="${esc(c.items.map((x) => x[1]).join(','))}" data-unit="${esc(openBrands + '개 ' + c.unit)}"`;
     } else if (c.type === 'guide') {
       const th = WINTER_THEMES.map(([label, re]) => ({ label, xs: all.filter((r) => re.test(r.name || '')) })).map((x) => Object.assign(x, { brands: new Set(x.xs.map((r) => r.brand)).size })).filter((x) => x.brands >= 2 && !WINTER_BASIC.includes(x.label)).sort((p, q) => q.brands - p.brands);
@@ -963,10 +978,10 @@ function seasonCardsHtml(all, today) {
       const r = all.find((x) => x.brand === c.brand && x.name.includes(c.name));
       if (!r || !r.end || dleft(r.end) < 0) return;
       main = `<span class="nw">${esc(mdKo(r.end).replace('월 ', '/').replace('일', ''))}</span>까지` + (r.cups ? ` · <span class="nw">${r.cups.total}잔</span>` : '');
-      dd = dtxt(dleft(r.end));
+      dd = ' ';
       attr = ` data-end="${esc(r.end)}"${r.cups ? ` data-tail="${esc(' · ' + r.cups.total + '잔')}"` : ''}`;
     }
-    out.push(`<a class="season-card tone-${esc(c.tone || 'green')}" href="${esc(c.href)}"${attr}><span class="sc-label">${esc(c.label)}</span><span class="sc-title">${esc(c.title)}</span><span class="sc-meta"><span class="sc-main">${main}</span>${dd ? `<span class="sc-d">${dd}</span>` : ''}</span></a>`);
+    out.push(`<a class="season-card tone-${esc(c.tone || 'green')}" href="${esc(c.href)}"${attr}><span class="sc-label">${esc(c.label)}</span><span class="sc-title">${esc(c.title)}</span><span class="sc-meta"><span class="sc-main">${main}</span>${dd ? `<span class="sc-d"></span>` : ''}</span></a>`);
   });
   return out.length ? `<nav class="season-cards" aria-label="지금 많이 찾는 시즌 정리">${out.join('')}</nav>` : '';
 }
@@ -984,16 +999,17 @@ function cakeUrgentHtml(today) {
   let rows = '';
   if (items.length) {
     const [b, d] = items[0];
-    rows += row('상태', `<span class="badge on">사전예약 진행 중</span>`);
-    rows += row('가장 급한 마감', `<span id="cu-first">${esc(b)} · <span class="nw">${esc(mdKo(d))}</span> · <span class="nw dday-t">${dtxt(dleft(d))}</span></span>`, true);
+    rows += row('상태', `<span id="cu-state" class="badge on">사전예약 진행 중</span>`);
+    rows += row('가장 급한 마감', `<span id="cu-first">${esc(b)} · <span class="nw">${esc(mdKo(d))} 마감</span></span>`, true);
     const nxt = items.slice(1, 3);
     if (nxt.length) rows += row('그다음 마감', `<span id="cu-next">${nxt.map((x) => `${esc(x[0])} · <span class="nw">${esc(mdKo(x[1]))}</span>`).join('<br>')}</span>`, true);
   } else {
     rows += row('상태', `<span class="badge off">사전예약 마감</span>`);
   }
   const srcDate = c.updated || UPDATED;
-  const script = `<script>(function(){var A=${JSON.stringify(c.items)};var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());var t=new Date(p+'T00:00:00Z');function dl(s){return Math.round((new Date(s+'T00:00:00Z')-t)/86400000)}function md(s){var a=s.split('-');return Number(a[1])+'월 '+Number(a[2])+'일'}var L=A.filter(function(x){return dl(x[1])>=0}).sort(function(a,b){return a[1]<b[1]?-1:1});var f=document.getElementById('cu-first'),n=document.getElementById('cu-next');if(!f||!L.length)return;var d=dl(L[0][1]);f.textContent=L[0][0]+' · '+md(L[0][1])+' · '+(d===0?'D-DAY':'D-'+d);if(n){n.innerHTML='';L.slice(1,3).forEach(function(x,i){if(i)n.appendChild(document.createElement('br'));n.appendChild(document.createTextNode(x[0]+' · '+md(x[1])))})}})();</script>`;
-  return `<div class="ans-wrap"><div class="answer-card" aria-label="한눈에 보는 답">${rows}<p class="ans-src">출처: 브랜드 공식 발표·언론 보도(표 아래 목록) · 기준일 <span class="nw">${esc(fmtDate(srcDate))}</span></p></div></div>${script}`;
+  const cakeChk = cakeCheckText();
+  const script = `<script>(function(){var A=${JSON.stringify(c.items)};var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());var t=new Date(p+'T00:00:00Z');function dl(s){return Math.round((new Date(s+'T00:00:00Z')-t)/86400000)}function md(s){var a=s.split('-');return Number(a[1])+'월 '+Number(a[2])+'일'}var L=A.filter(function(x){return dl(x[1])>=0}).sort(function(a,b){return a[1]<b[1]?-1:1});var f=document.getElementById('cu-first'),n=document.getElementById('cu-next');if(!f)return;if(!L.length){var sb=document.getElementById('cu-state');if(sb){sb.className='badge off';sb.textContent='사전예약 마감'}var rw=f.closest('.ans-row');if(rw)rw.remove();if(n){var rn=n.closest('.ans-row');if(rn)rn.remove()}return}var d=dl(L[0][1]);f.textContent=L[0][0]+' · '+md(L[0][1])+' 마감 · '+(d===0?'D-DAY':'D-'+d);if(n){n.innerHTML='';L.slice(1,3).forEach(function(x,i){if(i)n.appendChild(document.createElement('br'));n.appendChild(document.createTextNode(x[0]+' · '+md(x[1])))})}})();</script>`;
+  return `<div class="ans-wrap"><div class="answer-card" aria-label="한눈에 보는 답">${rows}<p class="ans-src">출처: 브랜드 공식 발표·언론 보도(표 아래 목록) · 기준일 <span class="nw">${esc(cakeChk)}</span></p></div></div>${script}`;
 }
 
 // ---------- 손으로 쓴 가이드의 구조화 데이터(BreadcrumbList + Article). datePublished는 처음 올린 날, dateModified는 GUIDES의 updated(실제 수정일) ----------
