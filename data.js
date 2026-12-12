@@ -9,7 +9,7 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-12-11",
+  updated: "2026-12-12",
   weekLabel: "2026년 12월 둘째 주",
 
   cats: [
@@ -161,9 +161,6 @@ window.FOODYSSEY = {
       items: [{ name: "과즙담은 감귤한라봉", img: "https://www.ediya.com/files/menu/IMG_1795586230646.png", tag: "병음료", desc: "감귤과 한라봉 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "과즙담은 딸기", img: "https://www.ediya.com/files/menu/IMG_1795586339244.png", tag: "병음료", desc: "딸기 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "꿀배 캐모마일티", img: "https://www.ediya.com/files/menu/IMG_1795586463887.png", tag: "병음료" }, { name: "매실 그린티", img: "https://www.ediya.com/files/menu/IMG_1795586542479.png", tag: "병음료" }],
       src: { label: "아시아경제", url: "https://view.asiae.co.kr/article/2026112308094382387" } },
 
-    { cat: "cafe", brand: "투썸플레이스", when: "10.30 출시 · 가나디 협업", date: "2026-10-30",
-      items: [{ name: "투썸 X 가나디 초코 베리 케이크", tag: "디저트" }, { name: "치즈케이크 빵", tag: "디저트" }],
-      src: { label: "세계일보", url: "https://www.segye.com/newsView/20261105504330" } },
     { cat: "cafe", brand: "스타벅스", when: "11.1 발표 · 홀케이크 4종", date: "2026-11-01", season: "christmas",
       items: [
         { name: "모찌 품은 바스크 치즈 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/09/%5B9300000006889%5D_20260909162756087.jpg", tag: "홀케이크" },
