@@ -9,8 +9,8 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-12-12",
-  weekLabel: "2026년 12월 둘째 주",
+  updated: "2026-12-14",
+  weekLabel: "2026년 12월 셋째 주",
 
   cats: [
     { id: "burger", name: "버거" },
@@ -43,6 +43,10 @@ window.FOODYSSEY = {
   },
 
   newItems: [
+    { cat: "burger", brand: "노브랜드버거", when: "12.8 출시 · 트리플 맥앤치즈 2종", date: "2026-12-08",
+      items: [{ name: "트리플 맥앤치즈", tag: "신메뉴", price: "5,700원", desc: "직화 패티에 맥앤치즈와 양파를 더한 버거입니다. 체다, 화이트치즈, 그라나파다노 세 가지 치즈를 씁니다. 세트는 7,700원입니다." }, { name: "트리플 맥앤치즈 베이컨", tag: "신메뉴", price: "6,500원", desc: "트리플 맥앤치즈에 베이컨을 더했습니다. 세트는 8,500원입니다." }],
+      src: { label: "핀포인트뉴스", url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512102" },
+      note: "판매 기간은 기사에 나오지 않았습니다. 15일까지 앱 쿠폰으로 사면 감자튀김과 음료를 무료로 세트업해 줍니다" },
     { cat: "pizza", brand: "도미노피자", when: "12.11 출시 · 라구 스테이크 피자", date: "2026-12-08",
       items: [{ name: "라구 스테이크 피자", tag: "신메뉴", desc: "토마토 라구 소스와 화이트 라구 소스를 조합하고 페퍼 스테이크 토핑을 올린 겨울 신제품입니다. 후추 향과 쫄깃한 식감을 살렸습니다." }],
       src: { label: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612080914123103" },
@@ -161,15 +165,6 @@ window.FOODYSSEY = {
       items: [{ name: "과즙담은 감귤한라봉", img: "https://www.ediya.com/files/menu/IMG_1795586230646.png", tag: "병음료", desc: "감귤과 한라봉 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "과즙담은 딸기", img: "https://www.ediya.com/files/menu/IMG_1795586339244.png", tag: "병음료", desc: "딸기 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "꿀배 캐모마일티", img: "https://www.ediya.com/files/menu/IMG_1795586463887.png", tag: "병음료" }, { name: "매실 그린티", img: "https://www.ediya.com/files/menu/IMG_1795586542479.png", tag: "병음료" }],
       src: { label: "아시아경제", url: "https://view.asiae.co.kr/article/2026112308094382387" } },
 
-    { cat: "cafe", brand: "스타벅스", when: "11.1 발표 · 홀케이크 4종", date: "2026-11-01", season: "christmas",
-      items: [
-        { name: "모찌 품은 바스크 치즈 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/09/%5B9300000006889%5D_20260909162756087.jpg", tag: "홀케이크" },
-        { name: "보늬밤 몽블랑 치즈 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/09/%5B9300000006891%5D_20260923141831744.jpg", tag: "홀케이크" },
-        { name: "진한 얼 그레이 카라멜 넛츠 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/09/%5B9300000006890%5D_20260909162044659.jpg", tag: "홀케이크" },
-        { name: "티라미수 크레이프 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/08/%5B9300000006880%5D_20260818090612678.jpg", tag: "홀케이크" }
-      ],
-      src: { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261101021200030" },
-      note: "스타벅스 앱에서 예약 주문한 뒤 지정한 날짜에 원하는 매장에서 받습니다" },
     { cat: "cafe", brand: "이디야커피", when: "11.10 출시 · 푸드 19종", date: "2026-11-10",
       items: [
         { name: "단호박 카스테라 인절미", tag: "신메뉴" },
@@ -277,6 +272,9 @@ window.FOODYSSEY = {
   ],
 
   limited: [
+    { kind: "메뉴", brand: "성심당", title: "홍시데니쉬", start: "2026-11-17", price: "3,700원", open: "종료일 미정", period: "11.17 출시 · 종료일 미정 · 본점 등",
+      desc: "홍시를 올린 데니쉬 빵입니다. 11월 17일부터 성심당 본점 등에서 팔았고, 가격은 1개 3,700원입니다. 판매 기간은 기사에 나오지 않았습니다.",
+      src: { label: "위키트리", url: "https://www.wikitree.co.kr/articles/1176263" } },
     { kind: "이벤트", brand: "푸라닭", title: "2026 핫 윈터 에디션 패키지와 1만 원 할인 쿠폰", start: "2026-12-08", end: "2026-12-31", period: "12.8 ~ 12.31 · 패키지·쿠폰 소진 시 조기 종료",
       desc: "크리스마스 시즌 한정 패키지입니다. 포장과 배달 주문 모두 가능하고, 패키지 옆면 QR코드로 푸라닭 치킨 앱 이벤트 페이지에 들어갑니다. 홍고추마요 뼈, 순살, 윙콤보, 쿼터레그(4조각) 주문 시 쓸 수 있는 1만 원 할인 쿠폰을 12월 31일까지 선착순으로 줍니다. 패키지는 준비 수량이 소진되면 끝납니다. 패키지 가격은 기사에 나오지 않았습니다.",
       src: { label: "리얼캐스트", url: "https://www.rcast.co.kr/news/articleView.html?idxno=32269" } },
