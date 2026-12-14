@@ -931,6 +931,62 @@
   "catName": "버거",
   "firstSeen": "2026-10-31"
  },
+ "노브랜드버거-트리플-맥앤치즈": {
+  "kind": "new",
+  "brand": "노브랜드버거",
+  "cat": "burger",
+  "name": "트리플 맥앤치즈",
+  "tag": "신메뉴",
+  "price": "5,700원",
+  "img": "",
+  "imgFrom": "",
+  "date": "2026-12-08",
+  "when": "12.8 출시 · 트리플 맥앤치즈 2종",
+  "note": "판매 기간은 기사에 나오지 않았습니다. 15일까지 앱 쿠폰으로 사면 감자튀김과 음료를 무료로 세트업해 줍니다",
+  "season": "",
+  "desc": "직화 패티에 맥앤치즈와 양파를 더한 버거입니다. 체다, 화이트치즈, 그라나파다노 세 가지 치즈를 씁니다. 세트는 7,700원입니다.",
+  "specs": null,
+  "priceNote": "",
+  "group": [
+   "트리플 맥앤치즈",
+   "트리플 맥앤치즈 베이컨"
+  ],
+  "src": {
+   "label": "핀포인트뉴스",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512102"
+  },
+  "slug": "노브랜드버거-트리플-맥앤치즈",
+  "catName": "버거",
+  "firstSeen": "2026-12-14"
+ },
+ "노브랜드버거-트리플-맥앤치즈-베이컨": {
+  "kind": "new",
+  "brand": "노브랜드버거",
+  "cat": "burger",
+  "name": "트리플 맥앤치즈 베이컨",
+  "tag": "신메뉴",
+  "price": "6,500원",
+  "img": "",
+  "imgFrom": "",
+  "date": "2026-12-08",
+  "when": "12.8 출시 · 트리플 맥앤치즈 2종",
+  "note": "판매 기간은 기사에 나오지 않았습니다. 15일까지 앱 쿠폰으로 사면 감자튀김과 음료를 무료로 세트업해 줍니다",
+  "season": "",
+  "desc": "트리플 맥앤치즈에 베이컨을 더했습니다. 세트는 8,500원입니다.",
+  "specs": null,
+  "priceNote": "",
+  "group": [
+   "트리플 맥앤치즈",
+   "트리플 맥앤치즈 베이컨"
+  ],
+  "src": {
+   "label": "핀포인트뉴스",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512102"
+  },
+  "slug": "노브랜드버거-트리플-맥앤치즈-베이컨",
+  "catName": "버거",
+  "firstSeen": "2026-12-14"
+ },
  "더벤티-겨울-시즌-음료-할인": {
   "kind": "event",
   "brand": "더벤티",
@@ -3704,6 +3760,35 @@
   "slug": "성심당-알밤시루",
   "catName": "베이커리",
   "firstSeen": "2026-10-31"
+ },
+ "성심당-홍시데니쉬": {
+  "kind": "limited",
+  "brand": "성심당",
+  "cat": "bakery",
+  "name": "홍시데니쉬",
+  "tag": "한정 메뉴",
+  "price": "3,700원",
+  "img": "",
+  "imgFrom": "",
+  "start": "2026-11-17",
+  "end": "",
+  "endLate": "",
+  "open": "종료일 미정",
+  "period": "11.17 출시 · 종료일 미정 · 본점 등",
+  "desc": "홍시를 올린 데니쉬 빵입니다. 11월 17일부터 성심당 본점 등에서 팔았고, 가격은 1개 3,700원입니다. 판매 기간은 기사에 나오지 않았습니다.",
+  "specs": null,
+  "priceNote": "",
+  "lines": null,
+  "cups": null,
+  "src": {
+   "label": "위키트리",
+   "url": "https://www.wikitree.co.kr/articles/1176263"
+  },
+  "season": "",
+  "slugKey": "",
+  "slug": "성심당-홍시데니쉬",
+  "catName": "베이커리",
+  "firstSeen": "2026-12-14"
  },
  "성심당-홍시롤": {
   "kind": "limited",
