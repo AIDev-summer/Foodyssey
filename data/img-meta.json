@@ -139,6 +139,13 @@
   "host": "gong-cha.co.kr",
   "official": "공차"
  },
+ "https://image.istarbucks.co.kr/upload/store/skuimg/2026/10/%5B9300000006951%5D_20261029153318408.jpg": {
+  "w": 300,
+  "h": 313,
+  "bytes": 8431,
+  "host": "image.istarbucks.co.kr",
+  "official": "스타벅스"
+ },
  "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006953%5D_20261104141344112.jpg": {
   "w": 300,
   "h": 313,
@@ -173,13 +180,6 @@
   "bytes": 237227,
   "host": "kfckorea.com",
   "official": "KFC"
- },
- "https://baskinrobbins.co.kr/upload/product/main/809dc44b38892cc9ea8c07202f3045f9.png": {
-  "w": 800,
-  "h": 800,
-  "bytes": 544567,
-  "host": "baskinrobbins.co.kr",
-  "official": "배스킨라빈스"
  },
  "https://mob-prd.burgerking.co.kr/images/menu/app/main/2026/10/13/e1a2a77f-d901-4b1e-aa0c-9aaa252663fb.png": {
   "w": 720,

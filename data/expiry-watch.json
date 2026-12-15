@@ -40,7 +40,7 @@
   {
    "brand": "롯데리아",
    "name": "무신사 무진장 버거",
-   "url": "/brand/롯데리아#m-롯데리아-무신사-무진장-버거",
+   "url": "/menu/롯데리아-무신사-무진장-버거",
    "end": "2026-12-16",
    "endLate": "",
    "daysLeft": 0
@@ -110,14 +110,6 @@
    "end": "",
    "endLate": "",
    "startedDaysAgo": null
-  },
-  {
-   "brand": "버거킹",
-   "name": "오리지널스 브리티쉬 체다 에그",
-   "url": "/brand/버거킹#m-버거킹-오리지널스-브리티쉬-체다-에그",
-   "end": "",
-   "endLate": "",
-   "startedDaysAgo": 21
   },
   {
    "brand": "버거킹",
