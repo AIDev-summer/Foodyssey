@@ -184,12 +184,28 @@
    "startedDaysAgo": 77
   },
   {
+   "brand": "청년다방",
+   "name": "아이언셰프 협업 월별 메뉴 · 12월 간이 귀가막힌 닭발 세트",
+   "url": "/brand/청년다방#m-청년다방-아이언셰프-협업-월별-메뉴-12월-간이-귀가막힌-닭발-세트",
+   "end": "",
+   "endLate": "",
+   "startedDaysAgo": 3
+  },
+  {
    "brand": "컴포즈커피",
    "name": "스노우 민트초코 프라페",
    "url": "/brand/컴포즈커피#m-컴포즈커피-스노우-민트초코-프라페",
    "end": "",
    "endLate": "",
    "startedDaysAgo": 30
+  },
+  {
+   "brand": "피자몰",
+   "name": "겨울 신메뉴 치지 크리미",
+   "url": "/brand/피자몰#m-피자몰-겨울-신메뉴-치지-크리미",
+   "end": "",
+   "endLate": "",
+   "startedDaysAgo": 7
   }
  ]
 }
