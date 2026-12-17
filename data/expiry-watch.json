@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "note": "매일 아침 확인 목록: 종료가 공식/기사로 확인되면 data.js에 end를 넣어 같은 URL에서 판매 종료로 바꿉니다. 새 URL은 만들지 않습니다.",
  "ended": [
   {
@@ -8,7 +8,7 @@
    "url": "/brand/롯데리아#m-롯데리아-무신사-무진장-버거",
    "end": "2026-12-16",
    "endLate": "",
-   "daysAgo": 1
+   "daysAgo": 2
   },
   {
    "brand": "배스킨라빈스",
@@ -16,7 +16,15 @@
    "url": "/brand/배스킨라빈스#m-배스킨라빈스-아이스크림-케이크-사전예약-최대-40-할인",
    "end": "2026-12-15",
    "endLate": "",
-   "daysAgo": 2
+   "daysAgo": 3
+  },
+  {
+   "brand": "파스쿠찌",
+   "name": "크리스마스 케이크 사전예약 할인",
+   "url": "/brand/파스쿠찌#m-파스쿠찌-크리스마스-케이크-사전예약-할인",
+   "end": "2026-12-17",
+   "endLate": "",
+   "daysAgo": 1
   }
  ],
  "expectedPassed": [],
@@ -27,7 +35,7 @@
    "url": "/brand/뚜레쥬르#m-뚜레쥬르-홀리데이-상품-앱-예약-최대-30-혜택",
    "end": "2026-12-22",
    "endLate": "",
-   "daysLeft": 5
+   "daysLeft": 4
   },
   {
    "brand": "투썸플레이스",
@@ -35,7 +43,7 @@
    "url": "/brand/투썸플레이스#m-투썸플레이스-홀리데이-케이크-사전예약-할인",
    "end": "2026-12-20",
    "endLate": "",
-   "daysLeft": 3
+   "daysLeft": 2
   },
   {
    "brand": "파리바게뜨",
@@ -43,15 +51,7 @@
    "url": "/brand/파리바게뜨#m-파리바게뜨-홀리데이-케이크-사전예약-최대-30-혜택",
    "end": "2026-12-19",
    "endLate": "",
-   "daysLeft": 2
-  },
-  {
-   "brand": "파스쿠찌",
-   "name": "크리스마스 케이크 사전예약 할인",
-   "url": "/brand/파스쿠찌#m-파스쿠찌-크리스마스-케이크-사전예약-할인",
-   "end": "2026-12-17",
-   "endLate": "",
-   "daysLeft": 0
+   "daysLeft": 1
   }
  ],
  "noEnd": [
@@ -61,7 +61,7 @@
    "url": "/brand/롯데리아#m-롯데리아-k-준-포테이토",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 21
+   "startedDaysAgo": 22
   },
   {
    "brand": "롯데리아",
@@ -69,7 +69,7 @@
    "url": "/brand/롯데리아#m-롯데리아-스노우치즈-양념감자-한정-패키지",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 6
+   "startedDaysAgo": 7
   },
   {
    "brand": "맘스터치",
@@ -101,7 +101,7 @@
    "url": "/brand/버거킹#m-버거킹-초콜릿-와퍼",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 28
+   "startedDaysAgo": 29
   },
   {
    "brand": "버거킹",
@@ -109,7 +109,7 @@
    "url": "/menu/버거킹-트러플-머쉬룸-시즌-5종",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 92
+   "startedDaysAgo": 93
   },
   {
    "brand": "빨라쪼",
@@ -125,7 +125,7 @@
    "url": "/brand/성심당#m-성심당-사과요거케익",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 40
+   "startedDaysAgo": 41
   },
   {
    "brand": "성심당",
@@ -133,7 +133,7 @@
    "url": "/brand/성심당#m-성심당-알밤롤",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 85
+   "startedDaysAgo": 86
   },
   {
    "brand": "성심당",
@@ -141,7 +141,7 @@
    "url": "/menu/성심당-알밤시루",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 85
+   "startedDaysAgo": 86
   },
   {
    "brand": "성심당",
@@ -149,7 +149,7 @@
    "url": "/brand/성심당#m-성심당-층층크레페",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 6
+   "startedDaysAgo": 7
   },
   {
    "brand": "성심당",
@@ -157,7 +157,7 @@
    "url": "/brand/성심당#m-성심당-홍시데니쉬",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 30
+   "startedDaysAgo": 31
   },
   {
    "brand": "성심당",
@@ -165,7 +165,7 @@
    "url": "/brand/성심당#m-성심당-홍시롤",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 38
+   "startedDaysAgo": 39
   },
   {
    "brand": "성심당",
@@ -173,7 +173,7 @@
    "url": "/brand/성심당#m-성심당-홍시홍시",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 34
+   "startedDaysAgo": 35
   },
   {
    "brand": "쉐이크쉑",
@@ -181,7 +181,7 @@
    "url": "/brand/쉐이크쉑#m-쉐이크쉑-쉑하우스-바비큐-4종",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 77
+   "startedDaysAgo": 78
   },
   {
    "brand": "청년다방",
@@ -189,7 +189,7 @@
    "url": "/brand/청년다방#m-청년다방-아이언셰프-협업-월별-메뉴-12월-간이-귀가막힌-닭발-세트",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 3
+   "startedDaysAgo": 4
   },
   {
    "brand": "컴포즈커피",
@@ -197,7 +197,7 @@
    "url": "/brand/컴포즈커피#m-컴포즈커피-스노우-민트초코-프라페",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 30
+   "startedDaysAgo": 31
   },
   {
    "brand": "피자몰",
@@ -205,7 +205,7 @@
    "url": "/brand/피자몰#m-피자몰-겨울-신메뉴-치지-크리미",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 7
+   "startedDaysAgo": 8
   }
  ]
 }
