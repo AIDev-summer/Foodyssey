@@ -104,13 +104,6 @@
   "host": "ediya.com",
   "official": "이디야커피"
  },
- "https://home-img.bhc.co.kr/bhc/product/20261021_132257_d08db35a.png": {
-  "w": 476,
-  "h": 416,
-  "bytes": 68390,
-  "host": "home-img.bhc.co.kr",
-  "official": "bhc치킨"
- },
  "https://www.gong-cha.co.kr/upload/product/083dcb12f5be7aeab2210b4c3fd7df73.png": {
   "w": 374,
   "h": 440,
@@ -201,6 +194,13 @@
   "bytes": 625760,
   "host": "mob-prd.burgerking.co.kr",
   "official": "버거킹"
+ },
+ "https://home-img.bhc.co.kr/bhc/product/20261021_132257_d08db35a.png": {
+  "w": 476,
+  "h": 416,
+  "bytes": 68390,
+  "host": "home-img.bhc.co.kr",
+  "official": "bhc치킨"
  },
  "https://home-img.bhc.co.kr/bhc/event/20260921_165637_7e8bb9bf.jpg": {
   "w": 780,
