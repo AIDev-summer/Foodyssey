@@ -9,7 +9,7 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   weekLabel: "2026년 12월 셋째 주",
 
   cats: [
@@ -206,10 +206,6 @@ window.FOODYSSEY = {
       ],
       src: { label: "테넌트뉴스", url: "https://tnnews.co.kr/archives/298901" },
       note: "리뉴얼 6종, 신규 13종입니다 · 가격은 기사에 나오지 않았습니다" },
-    { cat: "chicken", brand: "bhc", when: "11.5 발표", date: "2026-11-05",
-      items: [{ name: "양념킹", img: "https://home-img.bhc.co.kr/bhc/product/20261021_132257_d08db35a.png", tag: "신메뉴", desc: "조청을 넣은 양념치킨입니다. 달콤하면서 매콤한 양념을 썼고, 반반 메뉴도 있습니다." }],
-      src: { label: "라이센스뉴스", url: "https://www.lcnews.co.kr/news/articleView.html?idxno=210912" },
-      note: "가격은 기사에 나오지 않았습니다" },
     { cat: "cafe", brand: "빽다방", when: "11.7 발표", date: "2026-11-07",
       items: [{ name: "시그니처 딥크림라떼", tag: "음료", price: "3,800원", desc: "아이스 스몰은 3,200원입니다. 일부 매장을 뺀 전국 빽다방과 빽다방 빵연구소에서 팝니다." }],
       src: { label: "세계일보", url: "https://www.segye.com/newsView/20261107502295" } },
