@@ -41,5 +41,20 @@ function run(root) {
   });
   return hits.concat(haeyo).concat(btn);
 }
-module.exports = { run, BANNED };
+// 날짜 표기 버그 방지: 화면에 보이는 글에 '2026월'처럼 연도 뒤에 바로 '월'이 오면 실패합니다.
+function badDates(root) {
+  const fs2 = require('fs'), path2 = require('path'), bad = [];
+  const walk2 = (d) => fs2.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+    if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'scripts') return;
+    const p = path2.join(d, e.name);
+    if (e.isDirectory()) return walk2(p);
+    if (!e.name.endsWith('.html')) return;
+    const t = fs2.readFileSync(p, 'utf8').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
+    const m = t.match(/\d{4}월/);
+    if (m) bad.push(path2.relative(root, p) + ': "' + m[0] + '"');
+  });
+  walk2(root);
+  return bad;
+}
+module.exports = { run, BANNED, badDates };
 if (require.main === module) { const h = run(path.resolve(process.argv[2] || '.')); console.log('문체 점검: 경고 ' + h.length + '쪽'); h.forEach((x) => console.log(' ! ' + x)); }

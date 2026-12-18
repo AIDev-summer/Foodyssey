@@ -323,6 +323,8 @@ const SEASONS = {
 const mdKo = (s) => { if (!s) return ''; const [, m, d] = s.split('-').map(Number); return `${m}월 ${d}일`; };
 function natural(str) {
   let x = String(str || '');
+  // 연월(2026.12, 2027.3)이 월.일로 읽히지 않게 먼저 '2026년 12월'로 바꿉니다.
+  x = x.replace(/(\d{4})\.(\d{1,2})(?![.\d])/g, (m, y, mo) => `${y}년 ${Number(mo)}월`);
   x = x.replace(/(\d{1,2})\.(\d{1,2})(\([월화수목금토일]\))?/g, (m, a, b, w) => `${a}월 ${b}일${w || ''}`);
   x = x.replace(/(일(?:\([월화수목금토일]\))?)\s?~\s?(?=\d)/g, '$1 ~ ');
   x = x.replace(/^~\s?(.+)$/, '$1까지');
@@ -1300,6 +1302,7 @@ function main() {
     const hardRows = q.rows.filter((r) => r.hard.length && !r.noindex);
     console.log('품질 점검: 페이지 ' + q.rows.length + '개, 미달 ' + q.failCount + '개, 하위 20% ' + q.bottomCount + '개(총점 ≤ ' + q.cut + '), 출처 대조 ' + q.verifiedPages + '개');
     if (q.failCount) q.rows.filter((r) => r.fail).slice(0, 15).forEach((r) => console.warn(' ! 품질 미달 ' + r.total + '점 ' + r.url + ' — ' + r.hard.concat(r.notes).slice(0, 3).join(' / ')));
+    { const bd = require('./lint-style').badDates(ROOT); if (bd.length) { bd.slice(0, 20).forEach((x) => console.error(' - 날짜 표기 오류: ' + x)); console.error('날짜 표기 검사 실패(연도 뒤에 바로 월이 붙음)'); process.exit(1); } console.log('날짜 표기 검사 통과'); }
     try { const st = require('./lint-style').run(ROOT); console.log('문체 점검: 경고 ' + st.length + '쪽(상투 표현·긴 줄표, 빌드는 멈추지 않습니다)'); st.slice(0, 15).forEach((x) => console.warn(' ! ' + x)); } catch (e) { console.warn('문체 점검 건너뜀: ' + e.message); }
     const lk = require('./lint-links').run(ROOT);
     console.log('링크 구조: 색인 대상 ' + lk.indexable + '쪽, 고아 ' + lk.orphans.length + '쪽, 설명 없는 링크 글자 ' + lk.weak.length + '곳');
