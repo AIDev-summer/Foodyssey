@@ -371,6 +371,24 @@ function dataTable(list, today, caption) {
   return `<h2>${esc(caption)}</h2><div class="tbl"><table class="compare"><thead><tr><th>메뉴</th><th>구분</th><th>출시·기간</th><th>가격</th><th>출처</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+let BRAND_SEO = { enabled: [] };
+try { BRAND_SEO = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'brand-seo.json'), 'utf8')); } catch (e) {}
+// '○○ 신메뉴' 검색용 제목·설명·'이번 달 새로 나온 메뉴' 답 상자. 기사에 있는 값만 쓰고, 없으면 '기사에 없음'으로 적습니다.
+function brandNewSeo(list, today, b) {
+  const y = today.slice(0, 4), m = Number(today.slice(5, 7));
+  const dOf = (r) => r.date || r.start || r.firstSeen || '';
+  const items = list.filter((r) => r.kind !== 'event' && status(r, today) === 'on' && dOf(r)).sort((a, c) => dOf(c).localeCompare(dOf(a))).slice(0, 3);
+  const title = `${b} 신메뉴 ${y}년 ${m}월: 출시일·가격·언제까지 | 푸디세이`;
+  const h1 = `${b} 신메뉴 ${y}년 ${m}월: 출시일·가격·언제까지`;
+  if (!items.length) return { title, h1, desc: `${b} 신메뉴 ${y}년 ${m}월 소식과 출시일·가격·판매 기간을 기사 근거로 정리합니다.`, box: '' };
+  const thisMonth = dOf(items[0]).slice(0, 7) === today.slice(0, 7);
+  const rows = items.map((r) => trow([`<a href="${href(menuPath(r))}">${esc(r.name)}</a>`, esc(fmtDate(dOf(r))), esc(r.price || '기사에 없음'), esc(r.end ? `${mdKo(r.end)}까지` : '종료일은 기사에 없음')])).join('');
+  const box = `<h2>${thisMonth ? '이번 달 새로 나온 메뉴' : '최근 나온 메뉴'}</h2>${thisMonth ? '' : `<p>${m}월에 새로 나온 ${esc(b)} 메뉴는 아직 확인되지 않았습니다. 가장 최근 소식 3개입니다.</p>`}<div class="tbl"><table class="compare"><thead><tr><th>메뉴</th><th>출시일</th><th>가격</th><th>판매 기간</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const bits = items.map((r) => `${r.name}(${mdKo(dOf(r))})`);
+  let desc = '';
+  for (let n = bits.length; n >= 1 && !desc; n--) { const t = `${b} 신메뉴 ${y}년 ${m}월: ${bits.slice(0, n).join(', ')} 출시일·가격·판매 기간을 기사 근거로 정리했습니다.`; if (t.length <= 155) desc = t; }
+  return { title, h1, desc: desc || `${b} 신메뉴 ${y}년 ${m}월 출시일·가격·판매 기간을 기사 근거로 정리했습니다.`, box };
+}
 function brandSummary(list, today, brand) {
   const on = list.filter((r) => status(r, today) === 'on');
   const past = list.length - on.length;
@@ -803,7 +821,7 @@ function menuPage(r, all, today) {
   const jsonld = [cr.ld, page];
 
   return head({ title, desc, canonical: SITE + href(menuOwn(r)), jsonld, robots: noindexReason(r, st) ? 'noindex,follow' : '' })
-    + `<main><div class="wrap"><article>${cr.html}<p class="kicker">${esc(r.brand)} · ${esc(r.tag)}</p><h1>${menuH1(r, h1Suffix)}</h1>${answerCard(r, today)}${body}</article></div></main>\n`
+    + `<main><div class="wrap"><article>${cr.html}<p class="kicker">${esc(r.brand)} · ${esc(r.tag)}</p><h1>${menuH1(r, h1Suffix)}</h1>${answerCard(r, today)}${body}<p class="more brand-all"><a href="${href(brandPath(r.brand))}">${esc(r.brand)} 신메뉴 전체 보기</a></p></article></div></main>\n`
     + ddayScript() + foot();
 }
 // D-day와 마감 지남은 날마다 바뀌니 브라우저에서 한국 시간으로 다시 계산합니다.
@@ -821,12 +839,12 @@ function ddayScript() {
 }
 
 // ---------- 목록 페이지(브랜드, 업종) ----------
-function listPage({ title, h1, kicker, intro, pathName, crumbList, groups, extraHtml, extra, robots }) {
+function listPage({ title, h1, kicker, intro, pathName, crumbList, groups, extraHtml, extra, robots, descOverride }) {
   const cr = crumbs(crumbList);
   const flat = groups.flatMap((g) => g.items);
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: flat.filter((x) => !MERGED.has(x.r.slug)).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + href(menuPath(x.r)), name: `${x.r.brand} ${x.r.name}` })) };
   const body = groups.filter((g) => g.items.length).map((g) => `<h2>${esc(g.title)}</h2><ul class="cards">${g.items.map((x) => card(x.r, x.st)).join('')}</ul>`).join('');
-  const desc = `${intro} ${flat.filter((x) => x.st === 'on').slice(0, 6).map((x) => x.r.name).join(', ')}`.slice(0, 155);
+  const desc = descOverride || `${intro} ${flat.filter((x) => x.st === 'on').slice(0, 6).map((x) => x.r.name).join(', ')}`.slice(0, 155);
   return head({ title, desc, canonical: SITE + href(pathName), jsonld: ld.itemListElement.length ? [cr.ld, ld] : [cr.ld], robots })
     + `<main><div class="wrap"><article>${cr.html}<p class="kicker">${esc(kicker)}</p><h1>${esc(h1)}</h1><p>${esc(intro)}</p>${stampHtml()}${extraHtml || ''}${body}${extra || ''}${exploreHtml(pathName.startsWith('/cat/') ? pathName.slice(5) : '')}<p class="more"><a href="/">오늘의 새 메뉴·한정 메뉴 전체 보기 →</a></p></article></div></main>\n`
     + foot();
@@ -1101,18 +1119,32 @@ function main() {
     urls.push({ loc: menuOwn(r), lastmod: r.firstSeen, pri: status(r, today) === 'on' ? '0.7' : '0.4' });
   });
 
+  // 새로 생긴 색인 대상 메뉴 주소를 오늘 조사 기록에 한 줄로 남깁니다(PULSE가 아침에 색인 요청에 씁니다).
+  try {
+    const lf = path.join(ROOT, 'data', 'daily-log', today + '.md');
+    if (fs.existsSync(lf)) {
+      const cur = fs.readFileSync(lf, 'utf8');
+      if (!/new_urls:/.test(cur)) {
+        const nu = all.filter((r) => r.firstSeen === today && !MERGED.has(r.slug) && !noindexReason(r, status(r, today))).map((r) => href(menuOwn(r)));
+        const nl2 = cur.includes('\r\n') ? '\r\n' : '\n';
+        fs.writeFileSync(lf, cur.replace(/\s*$/, '') + nl2 + nl2 + 'new_urls: ' + (nu.length ? nu.join(', ') : '없음') + nl2);
+      }
+    }
+  } catch (e) { console.warn('new_urls 기록 건너뜀: ' + e.message); }
+
   let hubNoindex = 0;
   const brands = [...new Set(all.map((r) => r.brand))].sort((a, b) => a.localeCompare(b, 'ko'));
   brands.forEach((b) => {
     const list = all.filter((r) => r.brand === b);
     const cat = list.find((r) => r.cat);
+    const seo = BRAND_SEO.enabled.includes(b) ? brandNewSeo(list, today, b) : null;
     const mkBrand = (robots) => listPage({
-      title: `${b} ${Number(today.slice(5, 7))}월 신메뉴·한정 메뉴${b === '성심당' ? '(시루)' : ''} 언제까지? 가격 | 푸디세이`, h1: `${b} 신메뉴·한정 메뉴`, kicker: cat ? cat.catName : '브랜드',
+      title: seo ? seo.title : `${b} ${Number(today.slice(5, 7))}월 신메뉴·한정 메뉴${b === '성심당' ? '(시루)' : ''} 언제까지? 가격 | 푸디세이`, h1: seo ? seo.h1 : `${b} 신메뉴·한정 메뉴`, descOverride: seo ? seo.desc : '', kicker: cat ? cat.catName : '브랜드',
       intro: `${b}에서 최근 새로 나온 메뉴와 기간 한정 메뉴, 이벤트를 모았습니다. 매일 아침 기사를 확인해 업데이트합니다.`,
       pathName: brandPath(b),
       crumbList: [{ name: '홈', path: '/' }].concat(cat ? [{ name: cat.catName, path: catPath(cat.cat) }] : []).concat([{ name: b, path: brandPath(b) }]),
       groups: groupsFor(list, today),
-      extraHtml: storeFind(b, 'brand') + brandSummary(list, today, b) + dataTable(list, today, `${b} 메뉴 한눈에 보기`) + descList(list, today),
+      extraHtml: (seo ? seo.box : '') + storeFind(b, 'brand') + brandSummary(list, today, b) + dataTable(list, today, `${b} 메뉴 한눈에 보기`) + descList(list, today),
       extra: cat ? sameCatBrands(all, today, cat.cat, b, cat.catName) : '',
       robots
     });
