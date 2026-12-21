@@ -916,7 +916,7 @@ function cakeTableHtml(today) {
   const body = rows.map((r) => {
     const store = r.st === 'pending' ? '' : '<br>' + storeLink(r.brand, 'guide');
     const dl = r.st === 'ended' ? `<span class="badge off">종료</span> ${esc(r.deadline.replace(/ 종료/, ''))}` : `<b>${esc(r.deadline)}</b>`;
-    return `<tr${r.st === 'ended' ? ' class="row-ended"' : ''}><td data-label="브랜드">${esc(r.name)}${store}</td><td data-label="예약 마감">${dl}</td><td data-label="할인·혜택">${esc(r.benefit)}${r.how ? `<small>예약: ${esc(r.how)}</small>` : ''}</td><td data-label="수령 기간">${esc(r.pickup)}</td><td data-label="가격(기사 확인분)">${esc(r.price)}</td></tr>`;
+    return `<tr${r.st === 'ended' ? ' class="row-ended"' : ''} data-cake="${esc(r.name)}|${esc(r.resEnd || '')}|${r.st}"><td data-label="브랜드">${esc(r.name)}${store}</td><td data-label="예약 마감">${dl}</td><td data-label="할인·혜택">${esc(r.benefit)}${r.how ? `<small>예약: ${esc(r.how)}</small>` : ''}</td><td data-label="수령 기간">${esc(r.pickup)}</td><td data-label="가격(기사 확인분)">${esc(r.price)}</td></tr>`;
   }).join('\n');
   return `<div class="tbl"><table class="compare cake-table"><thead><tr><th>브랜드</th><th>예약 마감</th><th>할인·혜택</th><th>수령 기간</th><th>가격(기사 확인분)</th></tr></thead><tbody>\n${body}\n</tbody></table></div>`;
 }
@@ -933,27 +933,21 @@ function cakeChartHtml(today) {
   return `<figure class="cc" aria-label="크리스마스 케이크 사전예약·수령 일정(${esc(fmtDate(today))} 기준, 예약이 남은 브랜드만)"><div class="cc-legend"><span><i class="cc-res"></i>예약 기간</span><span><i class="cc-pick"></i>수령 기간</span><span><i class="cc-today"></i>오늘</span></div><div class="cc-axis"><span class="cc-spacer"></span><div class="cc-ticks">${ticks}</div></div>${lines}<figcaption>예약이 남은 ${rows.length}곳만 보여 줍니다.${noEnd.length ? ` 예약 마감일이 기사에 없는 ${esc(noEnd.join('·'))}은 그래프에서 뺐고 아래 표에 적었습니다.` : ''} 날짜는 브랜드 공식 발표와 언론 보도에서 확인한 값이며 아래 표와 같은 데이터입니다. 예약 시작일을 알 수 없는 곳은 가장 이른 확인일부터 그렸습니다.</figcaption></figure>`;
 }
 function christmasCompareTable(list, today) {
-  const cc = cakeRows(today || new Date().toISOString().slice(0, 10)).filter((r) => r.st === 'open');
-  const brands = [...new Set(list.map((r) => r.brand))];
-  const rows = brands.map((b) => {
-    const cakeItems = list.filter((r) => r.brand === b && r.kind === 'new' && /케이크/.test(r.tag || ''));
-    if (!cakeItems.length) return null;
-    const prices = [...new Set(cakeItems.filter((r) => r.price).map((r) => r.price))];
-    const events = list.filter((r) => r.brand === b && r.kind === 'event' && r.end && /케이크/.test(r.name || '')).sort((a, c) => a.end.localeCompare(c.end));
-    const mine = cc.filter((x) => x.brand === b);
-    const priced = mine.find((x) => x.priceShort);
-    return {
-      brand: b, count: cakeItems.length,
-      price: prices.length ? prices.join(', ') : (priced ? priced.priceShort : '가격 미공개'),
-      deadline: mine.length ? `${fmtDate(mine[0].resEnd)} (${short(mine[0].resEnd)}) · 예약 마감` : (events.length ? `${fmtDate(events[0].end)} (${short(events[0].end)})` : '-')
-    };
-  }).filter(Boolean);
-  if (!rows.length) return '';
+  // 가이드 표와 같은 데이터(data/cake-compare.json)에서 '상품군' 단위 행으로 만듭니다. 마감이 지난 행은 '예약 종료'로 아래에 둡니다.
+  const cc = cakeRows(today || new Date().toISOString().slice(0, 10)).filter((r) => r.st !== 'pending');
+  if (!cc.length) return '';
+  const cnt = (b, newYear) => list.filter((r) => r.brand === b && r.kind === 'new' && /케이크/.test(r.tag || '') && /럭키|새해/.test(r.name || '') === newYear).length;
+  const rows = cc.map((r) => {
+    const n = cnt(r.brand, /럭키|새해/.test(r.name));
+    const kinds = n && !/노엘|럭키|세트/.test(r.name) ? `${n}종` : '-';
+    const dl = r.st === 'ended' ? `<span class="badge off">예약 종료</span> ${esc(r.resEnd ? fmtDate(r.resEnd) + ' (' + short(r.resEnd) + ')' : r.deadline)}`
+      : (r.resEnd ? `${esc(fmtDate(r.resEnd))} (${esc(short(r.resEnd))}) · 예약 마감` : esc(r.deadline));
+    const price = r.priceShort || (r.price && r.price !== '기사에 없음' ? r.price : '가격 미공개');
+    return `<tr${r.st === 'ended' ? ' class="row-ended"' : ''} data-cake="${esc(r.name)}|${esc(r.resEnd || '')}|${r.st}"><td data-label="브랜드·상품군">${esc(r.label || r.name)}<br>${storeLink(r.brand, 'season')}</td><td data-label="케이크 종류">${esc(kinds)}</td><td data-label="가격">${esc(price)}</td><td data-label="사전예약 마감">${dl}</td></tr>`;
+  }).join('');
   return `<h2>브랜드별 케이크 가격·사전예약 마감일 비교</h2>`
-    + `<p class="table-note">가격·마감일은 기사나 브랜드 공식 홈페이지에서 확인한 것만 적었습니다. 확인되지 않은 가격은 "가격 미공개"로 표시합니다.</p>`
-    + `<table class="compare"><thead><tr><th>브랜드</th><th>케이크 종류</th><th>가격</th><th>사전예약 마감</th></tr></thead><tbody>`
-    + rows.map((r) => `<tr><td data-label="브랜드">${esc(r.brand)}<br>${storeLink(r.brand, 'season')}</td><td data-label="케이크 종류">${r.count}종</td><td data-label="가격">${esc(r.price)}</td><td data-label="사전예약 마감">${esc(r.deadline)}</td></tr>`).join('')
-    + `</tbody></table>`;
+    + `<p class="table-note">가격·마감일은 기사나 브랜드 공식 홈페이지에서 확인한 것만 적었습니다. 확인되지 않은 가격은 "가격 미공개"로 표시하고, 크리스마스 케이크와 새해 케이크처럼 상품군이 다르면 행을 나눴습니다. 가이드의 비교표와 같은 데이터로 만들었습니다.</p>`
+    + `<table class="compare"><thead><tr><th>브랜드·상품군</th><th>케이크 종류</th><th>가격</th><th>사전예약 마감</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function sameCatBrands(all, today, catId, brand, catName) {
   const bs = [...new Set(all.filter((r) => r.cat === catId && r.brand !== brand && status(r, today) === 'on').map((r) => r.brand))];
@@ -1319,6 +1313,18 @@ function main() {
 <meta http-equiv="refresh" content="0; url=${to}">`));
     });
   } catch (e) { if (/alias 대상/.test(e.message)) throw e; }
+  // 시즌 표와 가이드 표가 같은 데이터인지 확인: 같은 행의 마감일·상태가 다르면 빌드를 멈춥니다.
+  try {
+    const grab = (f) => { try { return [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/data-cake="([^"]*)"/g)].map((m) => m[1]); } catch (e) { return null; } };
+    const g = grab('guide/christmas-cake-preorder.html'), se = grab('season/christmas.html');
+    if (g && se) {
+      const gs = new Set(g);
+      const diff = se.filter((x) => !gs.has(x));
+      const ended = (arr) => arr.filter((x) => x.endsWith('|ended')).length;
+      if (diff.length) throw new Error('케이크 비교: 시즌 표와 가이드 표의 마감일·상태가 달라요: ' + diff.join(' / '));
+      console.log('케이크 비교 시즌 표 ' + se.length + '행 = 가이드 표(' + g.length + '행)와 마감일·상태 일치');
+    }
+  } catch (e) { if (/케이크 비교/.test(e.message)) { console.error(e.message); process.exit(1); } }
   versionAssets();
   const lintRes = require('./lint-jsonld').lint(ROOT, { analytics: true });
   if (lintRes.errs.length) {
