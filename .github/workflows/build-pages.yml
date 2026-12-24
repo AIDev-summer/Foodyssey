@@ -54,6 +54,8 @@ jobs:
                   print('::error file=%s::워크플로 YAML이 깨졌어요: %s' % (f, str(e).replace('\n', ' ')[:300]))
           sys.exit(1 if bad else 0)
           PY
+      - name: data.js 점검(사람이 main에 직접 커밋해도 국내 출처·구조를 확인하고, 실패하면 배포 중단)
+        run: node scripts/check-data.js
       - name: JSON-LD 린트 자체 테스트
         run: node scripts/test-lint-jsonld.js
       - name: 페이지 만들기(끝에 JSON-LD 린트가 돌고, 진짜 오류면 산출물을 올리지 않아요)
