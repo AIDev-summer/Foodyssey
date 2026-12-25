@@ -74,6 +74,7 @@ jobs:
               [ -n "$changed" ] && reason="data.js 말고 다른 파일도 바뀌었어요: $changed"
             fi
             if [ -z "$reason" ]; then node scripts/check-data.js >/tmp/c1.log 2>&1 || reason="data.js 점검 실패: $(tail -4 /tmp/c1.log | tr '\n' ' ')"; fi
+            if [ -z "$reason" ]; then node scripts/check-research.js --gate >/tmp/c0.log 2>&1 || reason="[조사 부족] $(tail -2 /tmp/c0.log | tr '\n' ' ')"; fi
             if [ -z "$reason" ]; then node scripts/verify-sources.js --changed origin/main --out /tmp/sc.json >/tmp/c2.log 2>&1 || reason="출처 대조 불일치: $(grep ' - ' /tmp/c2.log | head -4 | tr '\n' ' ')"; fi
             if [ -z "$reason" ]; then node scripts/build.js >/tmp/c3.log 2>&1 || reason="빌드·린트·가치 게이트 실패: $(grep -E ' - |실패' /tmp/c3.log | head -4 | tr '\n' ' ')"; fi
             git merge --abort 2>/dev/null || true

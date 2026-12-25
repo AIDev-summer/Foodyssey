@@ -16,7 +16,22 @@ function check(text) {
   return { searches, brands, problems };
 }
 module.exports = { check, MIN_SEARCH, MIN_BRANDS };
-if (require.main === module) {
+// 병합 관문(PULSE 12/25): 조사 기록이 '본문 확인 기사 0건'인데 후보 파일에 국내 기사가 3건 이상이면 병합을 보류합니다. 후보가 0~2건이면 정상입니다.
+function gate(d) {
+  const f = path.join(__dirname, '..', 'data', 'daily-log', d + '.md');
+  if (!fs.existsSync(f)) return { ok: true, msg: d + ': 조사 기록 없음(관문 통과)' };
+  const t = fs.readFileSync(f, 'utf8');
+  const zero = t.split(/\r?\n/).some((l) => /본문|원문/.test(l) && /(확인|열어)/.test(l) && /(^|[^\d])0\s*건/.test(l));
+  let n = 0; try { n = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'research', `candidates-${d}.json`), 'utf8')).candidates.length; } catch (e) { return { ok: true, msg: d + ': 후보 파일 없음(관문 통과)' }; }
+  if (zero && n >= 3) return { ok: false, msg: `${d}: 본문 확인 기사 0건인데 후보 파일에 국내 기사 ${n}건이 있어요. 후보 기사 원문을 열어 확인한 뒤 다시 올려 주세요.` };
+  return { ok: true, msg: `${d}: 관문 통과(본문 확인 0건 ${zero ? '예' : '아니오'}, 후보 ${n}건)` };
+}
+module.exports.gate = gate;
+if (require.main === module && process.argv.includes('--gate')) {
+  const d = process.argv.find((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)) || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const r = gate(d); console.log(r.msg); process.exit(r.ok ? 0 : 1);
+}
+if (require.main === module && !process.argv.includes('--gate')) {
   const d = process.argv[2] || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
   const f = path.join(__dirname, '..', 'data', 'daily-log', d + '.md');
   if (!fs.existsSync(f)) { console.log(d + ': 조사 기록 없음'); process.exit(0); }
