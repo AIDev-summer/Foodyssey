@@ -187,7 +187,9 @@ let UPDATED = '';
 let CATS = [];
 // 마지막 확인일: data/daily-log의 가장 최근 기록 날짜. 새 메뉴가 없는 날에도 매일 확인했다는 사실을 보여 줍니다.
 const LAST_CHECK = (() => { try { return fs.readdirSync(path.join(ROOT, 'data', 'daily-log')).map((f) => (f.match(/^(\d{4}-\d{2}-\d{2})\.md$/) || [])[1]).filter(Boolean).sort().pop() || ''; } catch (e) { return ''; } })();
-const stampHtml = () => UPDATED ? `<p class="stamp">마지막 업데이트 <time datetime="${esc(UPDATED)}">${esc(fmtDate(UPDATED))}</time>${LAST_CHECK && LAST_CHECK > UPDATED ? ` · 마지막 확인 <time datetime="${esc(LAST_CHECK)}">${esc(fmtDate(LAST_CHECK))}</time> 새 메뉴 없음` : ''} · 매일 아침 기사를 확인합니다 · <a href="/updates">업데이트 내역</a></p>` : '';
+// 마지막 확인은 항상 표시합니다(업데이트와 같은 날이면 날짜만, 더 늦으면 '새 메뉴 없음'을 덧붙입니다).
+const checkBit = () => { const d = LAST_CHECK || UPDATED; return d ? ` · 마지막 확인 <time datetime="${esc(d)}">${esc(fmtDate(d))}</time>${LAST_CHECK > UPDATED ? ' 새 메뉴 없음' : ''}` : ''; };
+const stampHtml = () => UPDATED ? `<p class="stamp">마지막 업데이트 <time datetime="${esc(UPDATED)}">${esc(fmtDate(UPDATED))}</time>${checkBit()} · 매일 아침 기사를 확인합니다 · <a href="/updates">업데이트 내역</a></p>` : '';
 // 다음 페이지로 이어지는 링크 모음(업종·시즌·업데이트 내역)
 // 월별 모음(/new/YYYY-MM): 신메뉴 출시월·한정 항목의 시작/종료월 중 하나라도 걸리는 달을 모읍니다.
 function monthsOf(all, today) {
@@ -1269,7 +1271,7 @@ function main() {
   const newWeek = all.filter((r) => r.firstSeen && ageOf(r) >= 0 && ageOf(r) <= 6).length;
   const freshBits = [newToday ? `오늘 올라온 메뉴 ${newToday}개` : '', newWeek ? `최근 7일간 등록된 메뉴 ${newWeek}개` : ''].filter(Boolean).join(' · ');
   { const mm = {}; [...MERGED].forEach((sl) => { const rr = all.find((x) => x.slug === sl); if (rr) mm[sl] = href(menuPath(rr)); }); idx = replaceBlock(idx, 'merged', JSON.stringify(mm)); }
-  idx = replaceBlock(idx, 'stamp', `마지막 업데이트 <time datetime="${esc(UPDATED)}">${esc(fmtDate(UPDATED))}</time>${LAST_CHECK && LAST_CHECK > UPDATED ? ` · 마지막 확인 <time datetime="${esc(LAST_CHECK)}">${esc(fmtDate(LAST_CHECK))}</time> 새 메뉴 없음` : ''}${freshBits ? ' · ' + freshBits : ''} · 판매·진행 중 메뉴 ${liveItems.length}개 · <a href="/updates">업데이트 내역</a> · <a href="/rss.xml">RSS 구독</a>`);
+  idx = replaceBlock(idx, 'stamp', `마지막 업데이트 <time datetime="${esc(UPDATED)}">${esc(fmtDate(UPDATED))}</time>${checkBit()}${freshBits ? ' · ' + freshBits : ''} · 판매·진행 중 메뉴 ${liveItems.length}개 · <a href="/updates">업데이트 내역</a> · <a href="/rss.xml">RSS 구독</a>`);
   const readsLinks = GUIDES.map((g) => `<li><a href="/guide/${g.slug}">${esc(g.title)}</a></li>`).concat(MONTHLY_LINKS(all, today)).concat([`<li><a href="${href(seasonPath('christmas'))}">크리스마스·연말 메뉴 모음</a></li>`, '<li><a href="/updates">날짜별 업데이트 내역</a></li>']);
   idx = replaceBlock(idx, 'seasons', seasonCardsHtml(all, today));
   writeExpiryWatch(all, today);
