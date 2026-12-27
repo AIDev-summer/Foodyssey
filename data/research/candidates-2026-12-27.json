@@ -7,14 +7,6 @@
  "candidates": [
   {
    "brand": "스타벅스",
-   "title": "[오늘의식탁]롯데웰푸드ㆍCJ프레시웨이ㆍ아워홈ㆍ스타벅스ㆍ하림ㆍ남양유업ㆍ더본코리아",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE56ZVpkNUNzSmtNN0tKZlNwcjVDSlQ2ZFc2ZHk4YzRqa0NYZEl6c3ZBN0RGeVNiTlJGN1pLUXJPWWx1eHdfZGFMcnVVZ1NYYTNfampvWUVSWDZmZjA4M25OeW55R1VlQkx3bTBjbUMyUURBcEU?oc=5",
-   "source": "대한경제",
-   "sourceUrl": "https://m.dnews.co.kr",
-   "published": "2026-12-24 10:13 KST"
-  },
-  {
-   "brand": "스타벅스",
    "title": "두쫀쿠부터 과일모찌까지…유통가 강타한 올해 SNS 인기 디저트",
    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoTmc1RmQxWVRrRXI2XzAzMUFmS3lvWk5FVHFuVlMtQzNxZ3Nwd1lrUi1lU1pocXgySVBNUVdjZllNdnk2UURyNWZ3Y3M5dw?oc=5",
    "source": "전자신문",
@@ -60,14 +52,6 @@
    "source": "세계일보",
    "sourceUrl": "https://m.segye.com",
    "published": "2026-12-26 07:00 KST"
-  },
-  {
-   "brand": "맥도날드",
-   "title": "맥도날드, 카리나 앞세워 연말 공략…행운버거 28일 출시",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5uN1ZCT3VyTnQ2STdTSi1JUWhSM0dTOGpiZklOQ0JUOVoxemVxVmVkXzBwcmUzZzROX2tBeDZ0NUFwSE9CdmtQZTVOZ09uVXR6ekM1R3lRWkpnZXloQmFzZVl1aENUTFRLRllXMzc4RDY4UQ?oc=5",
-   "source": "코리아데일리",
-   "sourceUrl": "https://www.ikoreadaily.co.kr",
-   "published": "2026-12-24 10:30 KST"
   },
   {
    "brand": "버거킹",
@@ -167,22 +151,6 @@
   },
   {
    "brand": "메가MGC커피",
-   "title": "메가MGC커피, 음료 이어 간식도 흥행... 컵어묵탕 65만개·호떡 베이글 25만개 판매",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE83Mlk1WENvUDBOaUxKQlNSNjF4TXZFMlBKdGQ2MXBwZVpUNndRbWRtTXk3VVp4Y0xZVUYwNGVHek9tczhuOVpLMENvTHp4MTI4cS02Z05XUmJLSDBJMG00dU9rV0xKTWJxZUE?oc=5",
-   "source": "금강일보",
-   "sourceUrl": "https://www.ggilbo.com",
-   "published": "2026-12-24 10:45 KST"
-  },
-  {
-   "brand": "메가MGC커피",
-   "title": "\"어묵탕 먹으러 카페 간다\" 메가MGC커피, 겨울 간식 인기",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1wUTdrVTIyM3ZhNU1jX3RVVkVpekREc2R4MzdiVllrdTdENkZSNzE3SmUwb0lZSmMtY2hUTnJfa2xGUXdnQkZrbXRNMVlsaHFYZGcyTlIwa3k5U2NVWXluZNIBeEFVX3lxTFB6Z0tBUUoyZXBwSUN6UjZPS2NqVGphY3VUZ0RtRm9TTnRiMEpRNjNTQjI0ZEh3NDhVSzdUd1k5eDdWWC1wRElMZWlLTk5tei1uUU1RcVNRWHlQdGdqUzJlTnVMZU55dGVtRUZRRXBTZXFkNkVUaU5CcA?oc=5",
-   "source": "뉴시스",
-   "sourceUrl": "https://www.newsis.com",
-   "published": "2026-12-24 10:30 KST"
-  },
-  {
-   "brand": "메가MGC커피",
    "title": "어묵 먹으러 카페 간다…메가커피 컵어묵탕 3주 만에 65만개 '불티'",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0xTUN1NWxCNGRqVGJjV0hyVUFSOUFPM0tNcTAxWEltS25qNG9NYVRzalk5a2UxRkZPcGRDTGNFTkp4SHNMY3d3SlVVTQ?oc=5",
    "source": "아이뉴스24",
@@ -191,27 +159,19 @@
   },
   {
    "brand": "메가MGC커피",
-   "title": "“카페서 어묵탕도 먹어요”…메가커피, 3주 만에 65만개 팔렸다",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5aVFJwZmc4ZWhTdDhNR1d2LWdBbm9XTjFtZ2JhTnVaTWZaMWRzV1JsT1BocFZEWFdZRTZyVUNiZW1iSEJWeEF5QnVwbTVTU1Z3NFBF0gFTQVVfeXFMTlpUUnBmZzhlaFN0OE1HV3YtZ0Fub1dOMW1nYmFOdVpNZloxZHNXUmxPUGhwVkRYV1lFNnJVQ2JlbWJIQlZ4QXlCdXBtNVNTVnc0UEU?oc=5",
-   "source": "서울경제",
-   "sourceUrl": "https://m.sedaily.com",
-   "published": "2026-12-24 10:28 KST"
-  },
-  {
-   "brand": "메가MGC커피",
-   "title": "메가MGC커피, 겨울 간식 컵어묵탕·호떡모찌 베이글 인기",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAwZFVCWmgyVWttd1hiVndlcGk3QVVBdjllU0Qxc1BsaHpuN0Z3dThKODJmNFhDUlhQdWtUY28wTlh5WHhiMzZwMVoyNDNTcVhvMkp5Skw1Wll2SVFLVEpLRFNrRXdDa3cxUEllVlN3?oc=5",
-   "source": "뉴스인사이드",
-   "sourceUrl": "https://www.newsinside.kr",
-   "published": "2026-12-24 10:39 KST"
-  },
-  {
-   "brand": "컴포즈커피",
    "title": "3800원 생딸기주스부터 16만원대 호텔 뷔페까지…연말연시 '딸기 전쟁'",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aZFZuN1habUdXZmZDVVltTnIzZl9sOFB0VVlTY3dJdGNFcWtaTTlqSnF5YmhJSjc0OUJwcG92RWZGNHRuM0ZHVnJ0V3VDSDZLNlRsbnpZSmFUWmdPSXhiY9IBeEFVX3lxTE9yV293UVdLREdhdjhKSFR1QXZXdlZpM2h2R09vVmNjUjBpLWZ1dHVHZW1abGtZTXRZYW5IQXpfUXRRZGlxM0JrSWxHc1Ztc3NlMl81VEltS1RvODhiaWdYNldBQ2ZpOU9BaXNnRm5Xb2MyUEtfb2pTZw?oc=5",
    "source": "뉴시스",
    "sourceUrl": "https://www.newsis.com",
    "published": "2026-12-25 14:00 KST"
+  },
+  {
+   "brand": "메가MGC커피",
+   "title": "[ 2026년 12월 25일(금) 프랜차이즈 뉴스 ] : 네이버 블로그",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZUxTTHFpazFER2RsbG9UblpZc2Jqd2RRTGtlekZpTkVoNmVGeWNiMXJ6RTR2SU12Q2ZrVGdzSG5mRFp2cERDU01nbHRWOXBxYzlQT0VXUDJqT0g2OFZLbzVWRlFBX0RRazV4Q2tjZ3lUbF9JUlVMVHoyTGtLeWxveUVYODhTbUo5M0hXOExn?oc=5",
+   "source": "Naver Blog",
+   "sourceUrl": "https://blog.naver.com",
+   "published": "2026-12-24 20:44 KST"
   },
   {
    "brand": "할리스",
@@ -236,14 +196,6 @@
    "source": "뉴스탭",
    "sourceUrl": "https://www.newstap.co.kr",
    "published": "2026-12-24 12:48 KST"
-  },
-  {
-   "brand": "던킨",
-   "title": "던킨, ‘스윗 딜리버리’로 아동복지시설 5곳에 2400만 원 상당 온정 전달",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9UYmFEYmItWGsyZG9fRU5haks3ZllYV21tRDlPbHFhWGI2cHNhVFhaaUd1TnZWZXJDUmN2eXQtNDBWSF9ycGNfb1dJNlRWQURDeEtUMkgwMThrNmlSd29VaWd1azF2czl2dVp6LV9ITQ?oc=5",
-   "source": "식품음료신문",
-   "sourceUrl": "https://www.thinkfood.co.kr",
-   "published": "2026-12-24 10:15 KST"
   },
   {
    "brand": "배스킨라빈스",
@@ -273,7 +225,7 @@
    "brand": "뚜레쥬르",
    "title": "성심당 ‘딸기시루’ vs 뚜레쥬르 ‘곰인형’…연말 케이크 대세는[이 집! 지금, 이 맛]",
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdlFTZXg5NmdsZ3lWQWdSbFdJMy1RU1A0X04tMi1wUEY5N0p0bmhXb1o2VVh6cF9odEFQVGhtdGNvYjlHMDhIRUpxa01XbUxwQ2ZBOXFuMF9oREpDVmRyNWZoeTRybGZTcy1hWVg3YTRYVG85R2tTbDFMNjlNYkpwRg?oc=5",
-   "source": "m.edaily.co.kr",
+   "source": "이데일리",
    "sourceUrl": "https://www.edaily.co.kr",
    "published": "2026-12-27 08:30 KST"
   },
@@ -303,14 +255,6 @@
   },
   {
    "brand": "bhc",
-   "title": "아웃백이 전한 따뜻한 한 끼…14년째 이어온 나눔의 약속",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92eDZySG51dTFBVm9xLTlod2x1bi1CRWlDZElLTUlWNjVSSEN1VFRySTBjeVNLYXZ2REs5YUs5aTJlU0lOR1VYdW11X2pseG5pZnlWVmFOMXJDRUNIU29EeUl4SUE3d1BBel84Y0FUUGHSAXRBVV95cUxQektxdGxjODdQb1J5UjRud0VtRXZFWmcyLTFEajZSOGdRRjkzRmdVTWZsQWhSUFdRSDg2Y2VjSW9xczJwWFZaV19BT3RXSzJxU29Pb183RUtYN3FaTFYtSm80ZE5SSGNDTkRxM0lpVVQxcG1mUw?oc=5",
-   "source": "더페어",
-   "sourceUrl": "https://www.thefairnews.co.kr",
-   "published": "2026-12-24 09:40 KST"
-  },
-  {
-   "brand": "bhc",
    "title": "굽네, 연말 홈파티 ‘파떡치&갈비천왕 순살 피자’ 제안...할인은 덤",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1HT3Q1aU1VdU1oVl9LVlZsQ3hHNk1uamRRbU9LZGxYekgtWEg5b0VjbFNxallyNmZIT0FMVmtxeFl3ZldrejZ6UHpNZTRubEpyUXhSd2s4ZWZEaVFDeThQMHo3Zw?oc=5",
    "source": "조세금융신문",
@@ -324,30 +268,6 @@
    "source": "브런치",
    "sourceUrl": "https://brunch.co.kr",
    "published": "2026-12-25 03:00 KST"
-  },
-  {
-   "brand": "푸라닭",
-   "title": "움버거앤윙스, 신메뉴 '버거 타코마요'·사이드 4종 출시",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCV0pEX0NPdElUMXNyeFZTY0dhUXprOTRjTE5mNHYxMFFaQXhzQUlBb1JRS0tPaTJ4ek9kaG0teGF1Y3pDU0JVZmlRM3ZqT2pudlhyeTF3N3hBb2pI?oc=5",
-   "source": "뉴스핌",
-   "sourceUrl": "https://www.newspim.com",
-   "published": "2026-12-24 10:00 KST"
-  },
-  {
-   "brand": "푸라닭",
-   "title": "[ 2026년 12월 25일(금) 프랜차이즈 뉴스 ] : 네이버 블로그",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZUxTTHFpazFER2RsbG9UblpZc2Jqd2RRTGtlekZpTkVoNmVGeWNiMXJ6RTR2SU12Q2ZrVGdzSG5mRFp2cERDU01nbHRWOXBxYzlQT0VXUDJqT0g2OFZLbzVWRlFBX0RRazV4Q2tjZ3lUbF9JUlVMVHoyTGtLeWxveUVYODhTbUo5M0hXOExn?oc=5",
-   "source": "Naver Blog",
-   "sourceUrl": "https://blog.naver.com",
-   "published": "2026-12-24 20:44 KST"
-  },
-  {
-   "brand": "도미노피자",
-   "title": "한국도미노피자, 피자 주문이 환아 치료비로…17년째 이어온 희망 나눔",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAxS21RUXFLVndkY19oREZfZ0dydzVyXzhiWFFUSVd3V0N6c2Zldi1QZlZxQmxBYjlmVXlFQWpadW1UU1dpOWdQaTI3anNPekt6cy12am9vdklBajhFVE5nUUJhLW9VSTg2QUNTbnp4QQ?oc=5",
-   "source": "이코노미사이언스",
-   "sourceUrl": "https://www.e-science.co.kr",
-   "published": "2026-12-24 10:33 KST"
   },
   {
    "brand": "피자헛",
@@ -375,7 +295,7 @@
   }
  ],
  "dropped": {
-  "overseas": 20,
+  "overseas": 22,
   "old": 0
  }
 }
