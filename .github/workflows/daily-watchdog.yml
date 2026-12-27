@@ -49,7 +49,7 @@ jobs:
           CNT=$(gh pr list --repo "$REPO" --state all --head "$BR" --json number --jq 'length')
           echo "오늘($TODAY) $BR PR 수: $CNT"
           if [ "$CNT" != "0" ]; then echo "정상: 오늘자 PR이 있어요"; exit 0; fi
-          TITLE="[워치독] $TODAY 자동 업데이트 PR 없음 (변경 없음 또는 실행 누락)"
+          TITLE="[누락] $TODAY Routine 미실행: 자동 업데이트 PR 없음 (새 메뉴가 없던 날이면 조사 기록 확인 후 닫기)"
           EXIST=$(gh issue list --repo "$REPO" --state all --search "$TODAY 자동 업데이트 PR 없음 in:title" --json number --jq 'length')
           if [ "$EXIST" != "0" ]; then echo "이미 이슈가 있어요"; exit 0; fi
           BODY="09:25 KST까지 $BR 브랜치 PR이 없어요. 새 메뉴가 없는 날이면 정상이고, 클라우드 Routine(trig_01R68RGLwDB1ZKpkKaJ1kdJv)이 실행되지 않았다면 claude.ai/code/routines에서 확인하고 Run now를 눌러 주세요. 푸디세이 관리자도 이 알림을 보고 수동으로 오늘분을 처리해요."
