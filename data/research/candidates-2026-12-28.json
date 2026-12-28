@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-28",
+ "days": 3,
+ "brands": 35,
+ "searched": 35,
+ "failed": [],
+ "candidates": [
+  {
+   "brand": "스타벅스",
+   "title": "일회성 고객을 단골로...연말 특수에 자사 플랫폼 키우는 유통가",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE02NVBXNEl1NGFFaGZIcEZpa0FMLVNPNUNRWWkzTktaNnhCZUZUdnBvaTVnYnNOVWRNTWstLXhIYmU3VGhxSlIxSlhIZnNSb05DYUNKRlR3NVNYMkg1ZDBsX1psY3RwZlhXWWc?oc=5",
+   "source": "월요신문",
+   "sourceUrl": "https://www.wolyo.co.kr",
+   "published": "2026-12-27 12:08 KST"
+  },
+  {
+   "brand": "스타벅스",
+   "title": "두쫀쿠부터 과일모찌까지…유통가 강타한 올해 SNS 인기 디저트",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoTmc1RmQxWVRrRXI2XzAzMUFmS3lvWk5FVHFuVlMtQzNxZ3Nwd1lrUi1lU1pocXgySVBNUVdjZllNdnk2UURyNWZ3Y3M5dw?oc=5",
+   "source": "전자신문",
+   "sourceUrl": "https://www.etnews.com",
+   "published": "2026-12-26 09:09 KST"
+  },
+  {
+   "brand": "맥도날드",
+   "title": "한 달 놓치면 또 1년 기다려야…180만개 불티난 '이 햄버거' [권용훈의 트렌드워치]",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9NaXZrZ1VhT2V2ckIzM3RHdHNSWE1PTEdBa2Z2WWl3MmVhNDVPZ0l5ejZ2eHZoQjB5NmNqRHljeHBsZXBzbkZhYVdRWDk0aTdnNUlrN093ZW1SZw?oc=5",
+   "source": "한국경제",
+   "sourceUrl": "https://www.hankyung.com",
+   "published": "2026-12-26 12:00 KST"
+  },
+  {
+   "brand": "맥도날드",
+   "title": "햄버거 하나 먹으면 100원 기부…맥도날드 ‘행운버거’ 28일 출시",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44TzMxa3diMFM0QkpSS2d0Y2N4b2k0b3NaN1ZUeG9kZF9mRmZEcEZvYzRCUFhIc3lOdUpnWXg0Zjhvc1k2X0hvV2RJdVhMeGNNc2FCeGl3?oc=5",
+   "source": "매일경제",
+   "sourceUrl": "https://www.mk.co.kr",
+   "published": "2026-12-25 14:29 KST"
+  },
+  {
+   "brand": "맥도날드",
+   "title": "단종됐던 버거, 다시 팔았더니 300만개…와퍼 제치고 재구매 1위",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9adjhuUXlGajBDYkk3blFKcFNZSXBVY0k0VHFHUlpRUGNVeUVhUUpKX3RhSE5JdkE0RHEzdVlGbXNrVWgxZnFrN1hTMllwUWNo?oc=5",
+   "source": "세계일보",
+   "sourceUrl": "https://m.segye.com",
+   "published": "2026-12-26 07:00 KST"
+  },
+  {
+   "brand": "버거킹",
+   "title": "[유통 다이어리] BKR 이동형, 이웃과 '동행 경영' 확대",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1OR25EVjRWVDRGdmxWcUpiLXpVbmNVMUE0bk1fOURIUEhyOXFGdEV4YTh0WXdxSGk5ZlJjRkowNzZfdjRKSE1nR1JQTG5JSEd0NFJoM1AxRGJTMUR6VHFyc1BFeVFEeC1zN2hjUXBJdVo?oc=5",
+   "source": "신아일보",
+   "sourceUrl": "https://www.shinailbo.co.kr",
+   "published": "2026-12-28 08:55 KST"
+  },
+  {
+   "brand": "롯데리아",
+   "title": "무신사는 여기서 이런 콜라보를 해버려",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB0Q2lVWGRkQmxjSHZUTFVwT3ZQTDRSTkcyNlR4Z2hjelhOR1FDdGJKMlE2SDF0akhjc1g1SUQtcm9FdnVSbWZoVzdxVWcyVkE?oc=5",
+   "source": "아이보스",
+   "sourceUrl": "https://www.i-boss.co.kr",
+   "published": "2026-12-25 11:19 KST"
+  },
+  {
+   "brand": "맘스터치",
+   "title": "맘스터치, 시장통닭 감성 살린 ‘옛날통닭’…오븐구이도 선보여",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHVjd4dlR3V0Y3TWRjb1RiUHV2c3BYbW42LUJicjM5QWhSdFhuQThKbkhicFAxZy12Mmt0ZVY2SVFrSmpJMTJRWFl1b1RNVVNCdXRlZnVDdFE1YXlob2lhcktGaEg2d3hhTVY1ZzIwbGY?oc=5",
+   "source": "신아일보",
+   "sourceUrl": "https://www.shinailbo.co.kr",
+   "published": "2026-12-27 14:10 KST"
+  },
+  {
+   "brand": "맘스터치",
+   "title": "맘스터치, '옛날통닭' 출시…골목상권 흔드는 대형 프랜차이즈",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90R3hQN0pyZ2JaLU1YZDZSV1Y2b2JZZ2loM2VUQXhVSkd1MnlhVUtGMzJfRDdtbHlSMVVsVjBLUEx2SHc3dHFoMERMYzdxTlEyTDlRVGFSczhBdlVQZHFGdVk2U2ZKejB6?oc=5",
+   "source": "동행일보",
+   "sourceUrl": "https://www.dhilbo.co.kr",
+   "published": "2026-12-25 11:03 KST"
+  },
+  {
+   "brand": "맘스터치",
+   "title": "[ 2026년 12월 28일(월) 프랜차이즈 뉴스 ] : 네이버 블로그",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcjR1cVhSZGloMGpLbW5xbjYxSEwzRGJEaHhDUTRKM3lWTkpGMnMzNmN1Q0FRYXFfWE9UT0tqLXZmRFNYaDIwWGxvMGZJM1hpeGNIazhhQXRiLTAxN05yT3VZcW5FVElVa2djb1VvdVBKMHZERDlnTk8xaG5YR1RpT3I1N3YxSm05NzVwQ29R?oc=5",
+   "source": "Naver Blog",
+   "sourceUrl": "https://blog.naver.com",
+   "published": "2026-12-28 04:59 KST"
+  },
+  {
+   "brand": "투썸플레이스",
+   "title": "겨울 비수기 옛말…식음료업계, 아이스 디저트 경쟁",
+   "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQTmFMYXE3c0tlUTd1Zkgtb3U4S3hSWmFJX3AxSkFZQUN0M3p5QVIzZUdUcWtPRGRXWkFGLWRmYlRqWkRKVmhIcXViUjZVb3JQaTF0anpaMjR2bFNBZ25KT0wwUVRCYlgtNTVtaUxhaHpaeGpIYmxDMGVtaWtVeGc0N3VSSV9CeV9odzU5UElVNlpyQ0NvZUZOTF85RXhDbGVMaGVsaVFQUkZoUW9FQkQ3OUZZM3k3aW1yemtjc1J1bzh5Yl9BblZMTnFLbl9jRFVkZm1MZGhBLVkya0FyZjNfX1EwWl9lZ3ZOUDAzVU9BdkI3ZXFoVFlXZ3JGX1p1LWJtbU1RMGs4RlprSVM3SFZuUDJ5dWFWbWRMSFFPUHlVdU9RNzg?oc=5",
+   "source": "데일리안",
+   "sourceUrl": "https://www.dailian.co.kr",
+   "published": "2026-12-26 08:00 KST"
+  },
+  {
+   "brand": "투썸플레이스",
+   "title": "두쫀쿠·과일찹쌀떡 이어 머랭롤까지 '디저트 열풍'[다사다난 식품업계③]",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hTEdrQ01KX0hhcGRoWWtTOXBiV1psOHlOWnRUOEZuQjdSOHZtc2pWMDlveklxLVhXMVlxLXhGT0N4WEV0STFTRXpFbWhESGxQQTRSRFhSb0hOeHU5X0ZHNNIBeEFVX3lxTE9oZlZXWUVCQ2dKbkdkRnhuN1pJMkhOOFQweDNCdGYwYTJzNDR0Z0FiNmN0M29pVThaYm5vS2pfWVZlUlNDTnBjV19vWS1oa05LcFZCam9aU0JHa0gxZ3pCMk5ZRnZxbTJObGtHajl4STNEbEdWRUwwNg?oc=5",
+   "source": "뉴시스",
+   "sourceUrl": "https://www.newsis.com",
+   "published": "2026-12-25 12:00 KST"
+  },
+  {
+   "brand": "메가MGC커피",
+   "title": "메가MGC커피, 컵어묵탕 65만 개·호떡모찌 베이글 25만 개 돌파",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkOTZtN0JOd0hYOXhXOFkxVGlRa0JFUk9zbXJXMXRPc1B1bUhsX05GVUgwX3BsYkR3QjdXajNlTzJBSXBUbzg3bnZWQ205ak5ITlpjWUVqRGVrYlRTOVBvNldBcTZiTTBvbG1seQ?oc=5",
+   "source": "나눔경제뉴스",
+   "sourceUrl": "https://www.nanumy.co.kr",
+   "published": "2026-12-27 21:44 KST"
+  },
+  {
+   "brand": "메가MGC커피",
+   "title": "커피는 카페에서만?…빵집·편의점의 '맛있는 반전' [박상경의 영수증 리뷰]",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oSkZOZzJVVUJOcU4zRklzOGRseHRvcExpRC00NHZPOVBwUnp4N0VmV29UYWhLOGFsaXh4b1g2SGpqbHhaTjlIbzBrdnFzOFQtVHNBY3BnM0dMZw?oc=5",
+   "source": "한국경제",
+   "sourceUrl": "https://www.hankyung.com",
+   "published": "2026-12-27 12:00 KST"
+  },
+  {
+   "brand": "메가MGC커피",
+   "title": "3800원 생딸기주스부터 16만원대 호텔 뷔페까지…연말연시 '딸기 전쟁'",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aZFZuN1habUdXZmZDVVltTnIzZl9sOFB0VVlTY3dJdGNFcWtaTTlqSnF5YmhJSjc0OUJwcG92RWZGNHRuM0ZHVnJ0V3VDSDZLNlRsbnpZSmFUWmdPSXhiY9IBeEFVX3lxTE9yV293UVdLREdhdjhKSFR1QXZXdlZpM2h2R09vVmNjUjBpLWZ1dHVHZW1abGtZTXRZYW5IQXpfUXRRZGlxM0JrSWxHc1Ztc3NlMl81VEltS1RvODhiaWdYNldBQ2ZpOU9BaXNnRm5Xb2MyUEtfb2pTZw?oc=5",
+   "source": "뉴시스",
+   "sourceUrl": "https://www.newsis.com",
+   "published": "2026-12-25 14:00 KST"
+  },
+  {
+   "brand": "빽다방",
+   "title": "19화 미니언즈가 초코바나나를 들고 빽다방에 온 이유",
+   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFA0Z0ZaQzdTUlhNQ2JMYUlVSVZzT0t1WEtKcGI0eVpjN0xrc3Z3SWp6QjlnT2JIUGNTQWtvMjB4ODR6UnFpTHc?oc=5",
+   "source": "브런치",
+   "sourceUrl": "https://brunch.co.kr",
+   "published": "2026-12-27 14:02 KST"
+  },
+  {
+   "brand": "할리스",
+   "title": "겨울 제철 맞은 '딸기'…맛도 건강도 챙겨볼까",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBOSm80MVRHeVVZeUlYeEJncVdrQ0VENjlYYTZrUzdRTmFYWjNMclo5bTUxZzdqVERCNW1EZDlwME5pSmFhaGFMbVZOWDBHMUJJTDlNbUlzTlc0dFFUNFhSNW5QRHNDVFhhU3BZdQ?oc=5",
+   "source": "매경헬스",
+   "sourceUrl": "https://www.mkhealth.co.kr",
+   "published": "2026-12-26 10:00 KST"
+  },
+  {
+   "brand": "배스킨라빈스",
+   "title": "생마차, 실비 파김치 닭도리탕 출시…식사·안주 메뉴 강화 : 네이버 블로그",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQX0w4aVdaUzhnWG5ZNGdoTllGUV9YdXdvejhZcFNITTFrUENQaG5HOWs2MDBDb0duM2JQZWI0RzU4Yld4QWcxNS13blAtM3NVWE4tREpNbEVaakN2allMckVzZnYzSkVhZXFVU1BpeEVreGNwbkw3REFzb1d6a3FfS3FJbGZCSFhUbGFYVmln?oc=5",
+   "source": "Naver Blog",
+   "sourceUrl": "https://blog.naver.com",
+   "published": "2026-12-25 17:46 KST"
+  },
+  {
+   "brand": "배스킨라빈스",
+   "title": "쿠우쿠우, 연말 고객 의견 수렴 이벤트 진행…식사권 등 120명 경품",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBQWXpRQXBvaWtjWkV2Rkl5dnhFenhmSFVnU2o4VGJNV24yUjJiYXdHbXV4LVAwel9PSzZIcE9IUVdwdjlxV0VOUmpMZUVJZnJKVUs3WjR6QlVVOHhGMTdXbV9RZFA5QTJvSF81R0o3VE5Fd1dzZVN4X204c1NUZw?oc=5",
+   "source": "블로그",
+   "sourceUrl": "https://m.blog.naver.com",
+   "published": "2026-12-25 18:33 KST"
+  },
+  {
+   "brand": "뚜레쥬르",
+   "title": "“오픈런 딸기시루 vs 예약 1위 곰돌이”…연말 케이크 승자는?[이 집! 지금, 이 맛]",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdlFTZXg5NmdsZ3lWQWdSbFdJMy1RU1A0X04tMi1wUEY5N0p0bmhXb1o2VVh6cF9odEFQVGhtdGNvYjlHMDhIRUpxa01XbUxwQ2ZBOXFuMF9oREpDVmRyNWZoeTRybGZTcy1hWVg3YTRYVG85R2tTbDFMNjlNYkpwRg?oc=5",
+   "source": "이데일리",
+   "sourceUrl": "https://www.edaily.co.kr",
+   "published": "2026-12-27 08:30 KST"
+  },
+  {
+   "brand": "교촌치킨",
+   "title": "중량 이어 영양성분까지…치킨업계 잇단 표시 의무화에 ‘난감’",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTXpRTVgzTmcyYy00OFdsdWRXYWxKcVpwSW9hQzdJaGhnZXhxa08tUmRDU2VIVHc5NUlORy1ZTzlPSVg1ZDY2ak9SNWlLTjhiYWx0RVNoVVZaVnEyT0xlRjFINkhJdTNjSll5R3BYaUZlSjhpV0ZtWHdKaTI3b1VVeQ?oc=5",
+   "source": "이데일리",
+   "sourceUrl": "https://www.edaily.co.kr",
+   "published": "2026-12-27 15:20 KST"
+  },
+  {
+   "brand": "굽네치킨",
+   "title": "굽네, 연말 홈파티 메뉴 제안…치킨·피자 세트 3000원 할인",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wNnRFVHEtd2ttOThqRkphaThQRWRmT1NKYjZJUDdneE0tR0pxV2o3UDVfUHRTbUJrM0N5N0swM3ViZVhPOFozNWtaXzRyWGdYb0VCMnhRMmNNOVpQamZ3RDlTLURrZ2lPMHdFaEhPV2g?oc=5",
+   "source": "신아일보",
+   "sourceUrl": "https://www.shinailbo.co.kr",
+   "published": "2026-12-25 10:10 KST"
+  }
+ ],
+ "dropped": {
+  "overseas": 14,
+  "old": 0
+ }
+}
