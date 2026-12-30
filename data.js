@@ -9,8 +9,8 @@
 // - start: 기사에 시작·출시일이 나온 한정 항목의 시작일(YYYY-MM-DD). 판매 기간 계산 가이드(/guide/limited-menu-duration)에 쓰입니다. 기사에 없으면 넣지 않습니다.
 // - pop: 검색량 배수(최근 3일 / 지난 4주). 한정 탭 인기순 정렬에 씁니다. 없으면 마감순으로 뒤에 놓입니다.
 window.FOODYSSEY = {
-  updated: "2026-12-26",
-  weekLabel: "2026년 12월 넷째 주",
+  updated: "2026-12-30",
+  weekLabel: "2026년 12월 다섯째 주",
 
   cats: [
     { id: "burger", name: "버거" },
@@ -169,18 +169,6 @@ window.FOODYSSEY = {
       items: [{ name: "패딩 베어", tag: "디저트", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", desc: "패딩을 입은 곰돌이 모양 무스 케이크입니다. 진한 초코크림과 초코볼, 베리 무스를 넣었습니다." }, { name: "스트로베리 썰매", tag: "디저트", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", desc: "생딸기를 가득 싣고 달리는 모양의 케이크입니다." }, { name: "윈터 스노우맨", tag: "디저트", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", desc: "눈사람 모양 무스 케이크입니다." }, { name: "윈터 딥 쇼콜라", tag: "디저트", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", desc: "진한 가나슈와 데블스푸드 시트에 로투스 스프레드와 비스코프 크럼블을 더했습니다." }, { name: "윈터 레드 베리", tag: "디저트", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", desc: "초코·라즈베리 무스를 2단으로 쌓고 붉은 글라사주를 입혔습니다." }],
       src: { label: "스포츠월드", url: "https://www.sportsworldi.com/newsView/20261120507372" },
       note: "스트로베리 요거트 트리, 브라우니 루돌프, 화이트 스노우 생크림과 크초생까지 모두 9종입니다. 사전예약은 11월 19일부터 투썸하트 앱에서 받습니다" },
-    { cat: "cafe", brand: "투썸플레이스", when: "11.13 출시", date: "2026-11-13",
-      items: [{ name: "크림탑 스초생(크초생)", tag: "디저트", desc: "대표 케이크 스초생의 새 라인업입니다. 11월 13일부터 전국 매장에서 팝니다." }],
-      src: { label: "인더뉴스", url: "https://www.inthenews.co.kr/news/article.html?no=94376" } },
-    { cat: "cafe", brand: "할리스", when: "11.11 발표 · 겨울 5종", date: "2026-11-11",
-      items: [{ name: "블랙 티라미수 라떼", img: "https://admin.hollys.co.kr/upload/menu/etc/menuEtc_202611040434286050.png", tag: "음료" }, { name: "군고구마 크림 라떼", tag: "음료" }, { name: "레드 시나몬 뱅쇼", tag: "음료" }, { name: "시그니처 당근 케이크", img: "https://admin.hollys.co.kr/upload/menu/etc/menuEtc_202611100813397890.png", tag: "디저트" }, { name: "클래식 쇼콜라 타르트", img: "https://admin.hollys.co.kr/upload/menu/etc/menuEtc_202611100813222630.png", tag: "디저트" }],
-      src: { label: "인더뉴스", url: "https://www.inthenews.co.kr/news/article.html?no=94376" } },
-    { cat: "cafe", brand: "더벤티", when: "11.11 발표", date: "2026-11-11",
-      items: [{ name: "미드나잇 퍼플 뱅쇼", img: "https://www.theventi.co.kr/new/upload/menu_new/2039262055_tns8al5K_20261110182216.png", tag: "음료" }, { name: "번트 흑임자 크림 라떼", img: "https://www.theventi.co.kr/new/upload/menu_new/2039262055_yZbUa3nK_20261110181921.png", tag: "음료" }, { name: "번트 흑임자 슈페너", img: "https://www.theventi.co.kr/new/upload/menu_new/2039262055_K4siJq6k_20261110175729.png", tag: "음료" }],
-      src: { label: "인더뉴스", url: "https://www.inthenews.co.kr/news/article.html?no=94376" } },
-    { cat: "cafe", brand: "커피앳웍스", when: "11.11 발표", date: "2026-11-11",
-      items: [{ name: "솔티드 크림 카라멜 라떼", tag: "음료" }, { name: "시나몬 플랫화이트", tag: "음료" }, { name: "핑크 레몬 진저티", tag: "음료" }],
-      src: { label: "인더뉴스", url: "https://www.inthenews.co.kr/news/article.html?no=94376" } },
     { cat: "chicken", brand: "교촌치킨", when: "11.23 발표", date: "2026-11-23",
       items: [{ name: "소이파닭편육", tag: "사이드", desc: "닭 연골, 무뼈닭발, 가슴살, 닭껍질 같은 특수부위에 파채와 특제 소이소스를 더했습니다. 매장, 배달, 포장으로 팔고 은하수 막걸리를 취급하는 매장에서도 판매합니다." }],
       src: { label: "뉴스1", url: "https://www.news1.kr/industry/distribution/6362434" },
@@ -189,20 +177,6 @@ window.FOODYSSEY = {
       items: [{ name: "씨앗호떡 라떼", img: "https://paikdabang.com/wp-content/uploads/2026/11/%EC%94%A8%EC%95%97%ED%98%B8%EB%96%A1%EB%9D%BC%EB%96%BC-ICED-450x588.png", imgFrom: "빽다방 공식 홈페이지", tag: "음료" }, { name: "씨앗호떡 빽스치노", img: "https://paikdabang.com/wp-content/uploads/2026/11/%EC%94%A8%EC%95%97%ED%98%B8%EB%96%A1%EB%B9%BD%EC%8A%A4%EC%B9%98%EB%85%B8-%EB%B2%A0%EC%9D%B4%EC%A7%81-450x588.png", imgFrom: "빽다방 공식 홈페이지 (베이직)", tag: "음료" }, { name: "씨앗호떡 아이스크림", img: "https://paikdabang.com/wp-content/uploads/2026/11/%EC%94%A8%EC%95%97%ED%98%B8%EB%96%A1-%EC%9A%94%EA%B1%B0%ED%8A%B8%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC-450x588.png", imgFrom: "빽다방 공식 홈페이지 (요거트아이스크림)", tag: "디저트" }],
       src: { label: "뉴스1", url: "https://www.news1.kr/industry/distribution/6360349" },
       note: "씨앗호떡의 달콤하고 고소한 맛을 살리고 씨앗과 견과류 토핑을 더했습니다. 라떼, 빽스치노, 아이스크림 3종이며 정확한 제품명과 가격은 기사에 나오지 않았습니다." },
-    { cat: "chicken", brand: "또봉이통닭", when: "11.9 발표", date: "2026-11-09",
-      items: [
-        { name: "가리비짜조", tag: "사이드", price: "9,000원" },
-        { name: "고구마짜조", tag: "사이드", price: "6,000원" },
-        { name: "모둠짜조", tag: "사이드", price: "8,000원" },
-        { name: "소곱창전골", tag: "신메뉴", price: "21,000원" }
-      ],
-      src: { label: "서플(머니투데이)", url: "https://supple.kr/news/cmw94qpsy16tpal9pk95qhawt" },
-      note: "짜조는 10개 기준이고, 모둠짜조는 가리비짜조와 고구마짜조를 5개씩 담았습니다. 소곱창전골은 우동사리가 들어갑니다" },
-
-    { cat: "bakery", brand: "파리바게뜨", when: "11.17 출시 · 베리밤 신제품", date: "2026-11-17", season: "christmas",
-      items: [{ name: "베리밤 딥초코", tag: "케이크", desc: "스위스산 초콜릿으로 만든 초코무스에 벨기에산 초코칩을 더하고 생딸기를 올린 케이크입니다. 딸기 시그니처 케이크 베리밤 시리즈 6종 중 하나입니다." }],
-      src: { label: "위키트리", url: "https://www.wikitree.co.kr/articles/1175207" },
-      note: "가격과 판매 기간은 기사에 나오지 않았습니다" },
     { cat: "bakery", brand: "파리바게뜨", when: "11.27 출시", date: "2026-11-27",
       items: [{ name: "미국에서 온 블랙초코 케이크", tag: "케이크", desc: "미국 파리바게뜨에서 선보인 핼러윈 초코 케이크를 국내에 맞게 다시 만든 제품입니다." }],
       src: { label: "머니투데이", url: "https://www.mt.co.kr/amp/living/2026/11/27/2026112716193361439" },
@@ -217,83 +191,16 @@ window.FOODYSSEY = {
       items: [{ name: "과즙담은 감귤한라봉", img: "https://www.ediya.com/files/menu/IMG_1795586230646.png", tag: "병음료", desc: "감귤과 한라봉 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "과즙담은 딸기", img: "https://www.ediya.com/files/menu/IMG_1795586339244.png", tag: "병음료", desc: "딸기 과즙에 비타민C를 더한 과즙 음료입니다." }, { name: "꿀배 캐모마일티", img: "https://www.ediya.com/files/menu/IMG_1795586463887.png", tag: "병음료" }, { name: "매실 그린티", img: "https://www.ediya.com/files/menu/IMG_1795586542479.png", tag: "병음료" }],
       src: { label: "아시아경제", url: "https://view.asiae.co.kr/article/2026112308094382387" } },
 
-    { cat: "cafe", brand: "이디야커피", when: "11.10 출시 · 푸드 19종", date: "2026-11-10",
-      items: [
-        { name: "단호박 카스테라 인절미", tag: "신메뉴" },
-        { name: "크림 퐁듀 김치볶음밥", tag: "식사" },
-        { name: "피자 오픈핫도그", tag: "식사" },
-        { name: "로스티드 포크 포카치아 샌드위치", tag: "식사" },
-        { name: "고단백 저당 베이글", tag: "저당" },
-        { name: "저당 떠먹는 티라미수", tag: "저당" },
-        { name: "소떡소떡 · 순대강정 · 떡강정 · 밥김말이", tag: "분식", plain: true },
-        { name: "허니카라멜 브리오슈 브레드", tag: "리뉴얼", desc: "달걀과 버터 함량을 높여 가장자리까지 부드럽게 고쳤습니다. 초코·고구마 브리오슈 브레드도 같이 나왔습니다." }
-      ],
-      src: { label: "테넌트뉴스", url: "https://tnnews.co.kr/archives/298901" },
-      note: "리뉴얼 6종, 신규 13종입니다 · 가격은 기사에 나오지 않았습니다" },
-    { cat: "cafe", brand: "매머드커피", when: "11.10 출시 · 딸기 겨울 4종", date: "2026-11-10",
-      items: [
-        { name: "딸기 피치 우롱 밀크티", tag: "음료", desc: "지난 여름에 인기였던 피치 우롱 밀크티에 딸기를 더한 겨울 버전입니다." },
-        { name: "딸기 리치티", tag: "음료" },
-        { name: "딸기 리치 젤리티", tag: "음료", desc: "딸기 리치티에 비타민 젤리를 넣은 음료입니다." },
-        { name: "딸기 주스", tag: "음료" }
-      ],
-      src: { label: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202611091621213427" },
-      note: "11월 10~11일 매머드오더 앱에서 신메뉴 4종 10% 할인 쿠폰을 줍니다 · 가격은 기사에 나오지 않았습니다" },
-    { cat: "cafe", brand: "커피빈", when: "11.12 출시 · 겨울 시즌 3종", date: "2026-11-12",
-      items: [
-        { name: "구운밤 우롱티 라떼", tag: "음료", desc: "구운 밤의 은은한 단맛과 우롱티의 구수한 향을 합친 라떼입니다. 따뜻한 음료와 아이스 음료로 주문할 수 있습니다." },
-        { name: "진저브레드 라떼", tag: "음료", desc: "진저브레드 쿠키 같은 달콤하고 스파이시한 맛에 에스프레소를 더했습니다. 진저브레드맨 모양 버터 쿠키가 토핑으로 올라갑니다." },
-        { name: "퓨어 드림 레드뱅쇼", tag: "음료", desc: "퓨어 드림 티에 뱅쇼 베이스를 더하고 오렌지와 사과를 곁들인 무알콜 음료입니다. 겨울 한정 메뉴 '퓨어 드림 티'도 다시 나옵니다." }
-      ],
-      src: { label: "이코노미스트", url: "https://economist.co.kr/article/view/ecn202611100058" },
-      note: "가격과 판매 기간은 기사에 나오지 않았습니다" },
-    { cat: "chicken", brand: "60계치킨", when: "11.11 출시", date: "2026-11-11",
-      items: [{ name: "크크크 골드", tag: "신메뉴", desc: "기존 '크크크치킨'을 업그레이드한 신메뉴입니다." }],
-      src: { label: "서플(머니투데이)", url: "https://supple.kr/news/cmwbwrki7fcnnal9pli3atxh8" },
-      note: "가격은 기사에 나오지 않았습니다" },
-    { cat: "cafe", brand: "컴포즈커피", when: "11.17 발표 · 옐로우 홀리데이 4종", date: "2026-11-17",
-      items: [
-        { name: "뱅쇼", tag: "음료", price: "3,900원", desc: "과일의 새콤달콤한 맛에 시나몬 향을 더한 음료입니다. 사전 판매 때 가장 높은 고객 선호도를 기록했고, 11월 30일까지는 3,600원에 살 수 있습니다." },
-        { name: "토피넛 라떼", tag: "음료", price: "3,500원", desc: "볶은 견과류와 캐러멜, 버터의 풍미를 조합한 논커피 음료입니다. 11월 30일까지는 3,300원에 살 수 있습니다." },
-        { name: "토피넛 카페라떼", tag: "음료", price: "4,000원", desc: "에스프레소에 토피넛의 달콤하고 고소한 맛을 더했습니다. 11월 30일까지는 3,800원에 살 수 있습니다." },
-        { name: "고구마무스 케이크 스무디", tag: "음료", price: "4,500원", desc: "고구마 케이크의 맛을 음료로 만들었습니다. 11월 30일까지는 4,300원에 살 수 있습니다." }
-      ],
-      src: { label: "금강일보", url: "https://www.ggilbo.com/news/articleView.html?idxno=1193823" },
-      note: "옐로우 홀리데이 음료 4종은 11월 30일까지 할인합니다. 매장 계산대·키오스크·컴포즈커피 앱오더 주문에만 적용되고 배달 플랫폼과 패스오더 주문은 제외입니다" },
-    { cat: "cafe", brand: "공차", when: "11.17 발표 · 해리포터 4종", date: "2026-11-17",
-      items: [
-        { name: "그리핀도르 딸기 밀크티", img: "https://www.gong-cha.co.kr/upload/product/083dcb12f5be7aeab2210b4c3fd7df73.png", tag: "음료" },
-        { name: "슬리데린 그린 밀크티", img: "https://www.gong-cha.co.kr/upload/product/fcdc5b98bd9d233b0eaed1782280bb8a.png", tag: "음료" },
-        { name: "레번클로 캐모마일티", img: "https://www.gong-cha.co.kr/upload/product/93071a58f3df8cbeb9e5aa60b7da36c4.png", tag: "음료" },
-        { name: "후플푸프 망고&페어티", img: "https://www.gong-cha.co.kr/upload/product/3e158d762a60f1bec823a5bd203548ae.png", tag: "음료" }
-      ],
-      src: { label: "스마트비즈(네이트)", url: "https://news.nate.com/view/20261117n31032" },
-      note: "해리포터 시리즈 협업입니다. 포장 주문 시 기숙사 디자인 컵홀더를 주고, 18일부터 키링 등 굿즈를 선보입니다 · 가격은 기사에 나오지 않았습니다" },
     { cat: "cafe", brand: "우지커피", when: "11.18 출시 · 겨울 에스프레소 6종", date: "2026-11-18",
       items: [{ name: "에스프레소 음료", tag: "음료", desc: "총 6종입니다. 기본 에스프레소와 크림, 크럼블, 과일 그라니따 등을 활용한 에스프레소 음료입니다. 티라미수 같은 디저트도 함께 선보일 예정입니다." }],
       src: { label: "뉴스1(네이버)", url: "https://n.news.naver.com/article/353/0000057201" },
       note: "가격은 기사에 나오지 않았습니다" },
-    { cat: "chicken", brand: "푸라닭", when: "11.11 발표 · 쿼터레그 3종", date: "2026-11-11",
-      items: [
-        { name: "홍고추마요", tag: "신메뉴" },
-        { name: "고추마요", tag: "신메뉴", desc: "청고추와 마요네즈를 섞은 소스에 할라피뇨 토핑을 올렸습니다." },
-        { name: "블랙알리오", tag: "신메뉴", desc: "특제 간장소스와 마늘 칩을 더했습니다." }
-      ],
-      src: { label: "위키트리", url: "https://www.wikitree.co.kr/articles/1173653" },
-      note: "국내산 닭다리살과 허벅지살로 만든 통닭다리 메뉴 '쿼터레그'의 신메뉴입니다. 오븐에 먼저 구운 뒤 튀깁니다 · 가격과 판매 기간은 기사에 나오지 않았습니다" },
-    { cat: "cafe", brand: "스타벅스", when: "11.15 발표 · 크리스마스 케이크 예약 5종", date: "2026-11-15", season: "christmas",
-      items: [
-        { name: "조선델리 위시 스노우맨 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/10/%5B9300000006951%5D_20261029153318408.jpg", tag: "홀케이크", desc: "마스카포네 크림과 레드벨벳 시트로 만든 케이크입니다." },
-        { name: "트리 베어리 오너먼트 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006953%5D_20261104141344112.jpg", tag: "홀케이크", desc: "사면 한정판 트리 베어리스타 오너먼트 키링을 줍니다." },
-        { name: "헬로키티 굴뚝쿠헨", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006954%5D_20261104141834643.jpg", tag: "홀케이크", desc: "산타 모자를 쓴 헬로키티 디자인입니다." },
-        { name: "스노우 딸기 치즈 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/11/%5B9300000006952%5D_20261104081103469.jpg", tag: "홀케이크", desc: "딸기 콩포트를 곁들인 바스크 치즈 케이크이고, 케이크 서버를 줍니다." },
-        { name: "딸기 촉촉 초콜릿 생크림 케이크", img: "https://image.istarbucks.co.kr/upload/store/skuimg/2026/10/%5B9300000006287%5D_20261029162310671.jpg", tag: "홀케이크", desc: "시그니처 케이크를 홀케이크로 파는 제품입니다." }
-      ],
-      src: { label: "서울신문", url: "https://m.seoul.co.kr/news/newsView.php?id=20261115500032" },
-      note: "사이렌 오더로 12월 11일까지 예약하고, 12월 19~27일에 지정한 매장에서 받습니다. 리워드 회원은 26일까지 예약하면 10% 할인합니다 · 가격은 기사에 나오지 않았습니다" }
   ],
 
   limited: [
+    { kind: "메뉴", brand: "맘스터치", title: "2027 무도키즈 운수대통 세트 3종", end: "2027-02-22", period: "~2027.2.22 · 굿즈 소진 시 조기 종료",
+      desc: "무한도전과 두 번째로 협업한 세트 3종입니다. 신분상승은 나의 모토 세트는 대박 잭치즈싸이버거에 미니 파우치와 자막 키링이 들어갑니다. 오늘의 출세길 기록 세트는 대박 잭치즈스매쉬버거에 메모보드와 마그넷이 들어가고, 비프버거를 파는 전국 1,000여 개 매장에서만 팝니다. 출세길 찰칵! 왕의 인증샷 세트는 맘스양념빅싸이순살에 미니 프레임 카메라가 들어갑니다. 세트를 사면 미니 스티커 3종 중 1종을 무작위로 줍니다. 가격은 기사에 나오지 않았습니다.",
+      src: { label: "아시아경제", url: "https://view.asiae.co.kr/article/2026122908195398753" } },
     { kind: "메뉴", brand: "롯데리아", title: "리아 불고기 레드 · 리아 두툼새우 한정 재출시", start: "2026-12-17", open: "한정 재출시 · 종료일 미정", period: "12.17 재출시 · 한정 · 종료일 미정",
       desc: "시즌 누적 300만 개 넘게 팔린 두 버거가 돌아왔습니다. 리아 불고기 레드는 청양고추 추출물을 더하고 감자채전 토핑을 두껍고 바삭하게 고쳤고, 패티를 두 장 넣은 더블 레드도 있습니다. 리아 두툼새우는 두꺼운 새우 패티에 홀스래디시 소스를 곁들입니다. 신메뉴 리아 두툼새우 매콤갈릭토마토는 토마토소스에 마늘을 더했습니다. 가격은 기사에 나오지 않았습니다.",
       src: { label: "뉴스1", url: "https://www.news1.kr/industry/distribution/6389706" } },
@@ -336,9 +243,6 @@ window.FOODYSSEY = {
     { kind: "메뉴", brand: "메가MGC커피", title: "엠지씨 빡! 깨먹 케이크 세트", price: "25,900원", priceSrc: { label: "머니투데이", url: "https://www.mt.co.kr/living/2026/12/02/2026120209033727473" }, open: "한정 수량", period: "12.2 사전예약 · 12.9 판매 · 한정 수량",
       desc: "케이크를 깨뜨리는 전용 망치와 키캡을 함께 주는 연말 한정 홀케이크 세트입니다. 12월 2일 앱에서 사전예약을 시작하고, 12월 9일부터 매장 수령과 전국 매장 현장 판매를 합니다. 가격은 2만5,900원이고(머니투데이), 사전예약 종료일은 기사에 나오지 않았습니다. 케이크 윗면에 'ANGER(분노)' 문구를 새긴 버튼 모양 초콜릿을 올렸고, 맛은 커피 크림에 블랙 쿠키를 더했습니다. 케이크를 부순 모습을 SNS에 공유하면 추첨으로 대한항공 기프트카드를 주는 행사도 있습니다.",
       src: { label: "싱글리스트", url: "https://www.slist.kr/news/articleView.html?idxno=786421" } },
-    { kind: "이벤트", brand: "투썸플레이스", title: "홀리데이 케이크 사전예약 할인", img: "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3024527675_20261118182258_7458504688.jpg", imgFrom: "투썸플레이스 보도자료 사진(뉴스와이어 배포, 홀리데이 케이크 단체 컷)", start: "2026-11-19", end: "2026-12-20", period: "11.19 ~ 12.20 · 투썸하트 앱", season: "christmas",
-      desc: "12종을 대상으로 모든 회원에게 10~15% 할인 쿠폰을 줍니다. 제휴 카드 할인과 기프트카드 페이백도 있습니다. 예약한 홀케이크는 12월 18일부터 31일까지 지정한 매장에서 찾아갑니다.",
-      src: { label: "스포츠월드", url: "https://www.sportsworldi.com/newsView/20261120507372" } },
     { kind: "메뉴", brand: "롯데리아", title: "K-준 포테이토", start: "2026-11-26", open: "30만 개 한정 · 소진 시 종료", period: "11.26 출시 · 종료일 미정 · 30만 개 한정",
       desc: "청년농부 3명이 키운 국산 감자로 만든 사이드 메뉴입니다. 케이준 시즈닝으로 매콤하고 짭짤한 맛을 냈습니다. 30만 개 한정으로 판매합니다. 가격은 기사에 나오지 않았습니다.",
       src: { label: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202611260950577512" } },
@@ -349,9 +253,6 @@ window.FOODYSSEY = {
     { kind: "메뉴", brand: "버거킹", title: "오리지널스 브리티쉬 체다 에그", start: "2026-11-25", end: "2027-05-25", price: "단품 10,900원 · 세트 13,100원", priceSrc: { label: "에너지경제", url: "https://www.ekn.kr/web/view.php?key=20261125029174555" }, period: "11.25 출시 · 2027.5.25까지 한정 판매",
       desc: "영국식 브런치에서 영감을 받은 버거입니다. 150g 직화 패티에 오버이지 달걀, 베이컨, 체다 치즈를 더했습니다. 가격은 단품 10,900원, 세트 13,100원이고, 내년 5월 25일까지 한정 판매합니다(뉴시스·에너지경제 11월 25일 기사).",
       src: { label: "뉴스1", url: "https://www.news1.kr/industry/distribution/6364978" } },
-    { kind: "메뉴", brand: "롯데리아", title: "무신사 무진장 버거", start: "2026-11-20", end: "2026-12-16", period: "11.20 ~ 12.16 · 15만 팩 한정 · 소진 시 조기 종료",
-      desc: "무신사와 협업한 한정판 버거 2종입니다. 소고기 패티 2장을 넣은 스모키 더블비프와 소고기·통다리치킨 패티를 넣은 스모키 치킨비프가 있습니다. 버거와 양념감자, 치즈스틱, 음료로 구성한 무신사 무진장 팩은 15만 개 한정입니다. 구매자 전원에게 무신사머니 포인트 교환권과 무신사 오프라인 매장 10% 할인 쿠폰을 줍니다. 11월 21일부터 22일까지 서울 성수동 무신사 메가스토어 앞에서 버거 트럭을 운영하고 수험표를 가져온 수험생 1천 명에게 쿠폰팩을 줍니다. 무신사 공식 안내에 따르면 판매 기간은 12월 16일까지이며, 소진 시 일찍 끝납니다.",
-      src: { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261120036600030" } },
     { kind: "메뉴", brand: "버거킹", title: "초콜릿 와퍼", start: "2026-11-19", price: "9,800원", open: "수량 소진 시 당일 종료", period: "11.19 출시 · 성수 플래그십 한정 · 매일 11시부터 한정 수량",
       desc: "초콜릿 빵 사이에 브라우니 패티를 넣고 토마토와 양파는 젤리로, 양상추와 피클은 초콜릿으로 표현한 디저트 와퍼입니다. 누텔라와 크림치즈 무스, 라즈베리 소스를 더했습니다. 서울 성수동 플래그십 매장 ‘플레임그라운드’에서만 팔고, 준비한 수량이 떨어지면 그날 판매를 마칩니다.",
       src: { label: "스마트비즈(네이트)", url: "https://news.nate.com/view/20261117n31032" } },
@@ -363,27 +264,12 @@ window.FOODYSSEY = {
       src: { label: "서플(머니투데이)", url: "https://supple.kr/news/cmwbwrki7fcnnal9pli3atxh8" } },
 
 
-    { kind: "이벤트", brand: "파스쿠찌", title: "크리스마스 케이크 사전예약 할인", start: "2026-10-29", season: "christmas", end: "2026-12-17", period: "~ 12.17(목)",
-      desc: "해피오더앱에서 사전예약하면 예약 시기에 따라 할인해 줍니다. 11월 8일까지 최대 40%(일반 시즌 케이크 40%, 스와로브스키 협업 크리스탈 스완은 30%), 9일부터 22일까지 30%, 이후 일반 사전예약 기간에는 25%입니다. 11월 9일부터 카카오 예약하기, 23일부터 땡겨요·배달의민족에서도 예약할 수 있습니다.",
-      src: { label: "전자신문", url: "https://www.etnews.com/20261029000139" } },
-
     { kind: "메뉴", brand: "KFC", title: "둠 시리즈 5종", img: "https://www.kfckorea.com/nas/event/2026/11/04/FEg1AFCdSdFV.png", imgFrom: "KFC 공식 홈페이지 (어벤져스: 둠스데이 콜라보 포스터)", start: "2026-11-10", end: "2027-01-04", period: "11.10 출시 · ~ 2027.1.4(월)",
       desc: "영화 '어벤져스: 둠스데이'와 협업한 한정 메뉴입니다. 버거 2종(둠징거, 둠트리플다운)과 스낵 3종(둠프라이, 둠에그타르트, 둠너겟)이고, 닥터 둠을 떠올리게 하는 초록색과 검은색을 입혔습니다. 둠징거는 검은색 브리오슈 번에 할라피뇨와 청양고추 맛 초록 소스, 레드와인 풍미 바비큐 소스를 넣습니다. 둠트리플다운은 빵 대신 징거 필렛 2장과 다리살 필렛 1장을 겹쳤습니다. 일부 특수 매장을 뺀 전국 매장에서 팔고, 17일부터 서울 건대입구역점이 닥터 둠 테마 매장이 됩니다.",
       src: { label: "프라임경제(네이트)", url: "https://m.news.nate.com/view/20261110n25926" } },
     { kind: "메뉴", brand: "크리스피크림", title: "렛츠 겟 메리 도넛 5종", price: "3,500~3,800원", end: "2026-12-29", period: "~ 12.29 한정 판매",
       desc: "5종을 삼각형으로 모으면 크리스마스 케이크 모양이 되는 한정 도넛입니다. 크리스마스 트리(피스타치오 크림), 어리둥절 크림산타(토피넛 크림과 우유크림), 까망이 초코루돌프(헤이즐넛과 다크초콜릿), 해피마롱 스노우맨(공주밤 필링), 펑키애플 오너먼트(애플시나몬 필링)입니다. 가격은 단품 기준입니다.",
       src: { label: "세계일보", url: "https://www.segye.com/newsView/20261114502710" } },
-    { kind: "이벤트", brand: "배스킨라빈스", title: "아이스크림 케이크 사전예약 최대 30% 할인", slugKey: "아이스크림 케이크 사전예약 최대 40% 할인", start: "2026-11-11", season: "christmas", end: "2026-12-15", period: "일반 사전예약 11.19 ~ 12.15 · 최대 40% 슈퍼 얼리버드는 11.18 종료",
-      desc: "슈퍼 얼리버드(최대 40%)는 11월 18일에 끝났고, 19일부터 12월 15일까지 일반 사전예약이 최대 30% 혜택으로 이어집니다. 해피오더·배스킨라빈스 앱·카카오톡 예약하기·선물하기에서 받고, 땡겨요와 배달의민족은 채널별 혜택입니다. 12월 21일부터 25일까지 지정한 매장에서 받습니다.",
-      src: { label: "배스킨라빈스 보도자료(공식)", url: "https://www.baskinrobbins.co.kr/information-center/press/view.php?seq=1494" } },
-    { kind: "이벤트", brand: "파리바게뜨", title: "홀리데이 케이크 사전예약 최대 30% 혜택", start: "2026-11-11", end: "2026-12-19", season: "christmas", period: "11.11 ~ 12.19",
-      desc: "2026 홀리데이 케이크 사전예약에 최대 30% 혜택을 줍니다. 딸기 시그니처 케이크 '베리밤'을 6종으로 늘렸고, 신제품 '베리밤 와르르'와 '베리밤 파티', 트리 모양 '기적같은 오늘'·'위싱트리'가 나옵니다.",
-      src: { label: "프라임경제(네이트)", url: "https://m.news.nate.com/view/20261110n25926" } },
-
-    { kind: "이벤트", brand: "뚜레쥬르", title: "홀리데이 상품 앱 예약 최대 30% 혜택", start: "2026-11-11", end: "2026-12-22", season: "christmas", period: "~ 12.22(화)",
-      desc: "공식 앱으로 홀리데이 상품 35종을 미리 주문하면 최대 30% 혜택을 줍니다. 11월 17일까지 예약한 사람에게는 추첨으로 한정판 굿즈를 줬습니다(마감).",
-      src: { label: "한국경제", url: "https://www.hankyung.com/article/202611123157g" } },
-    
     { kind: "메뉴", brand: "배스킨라빈스", title: "도우와줘요 호빵맨", img: "https://baskinrobbins.co.kr/upload/product/main/809dc44b38892cc9ea8c07202f3045f9.png", imgFrom: "배스킨라빈스 공식 홈페이지 (이달의 맛 사진)", price: "싱글레귤러 4,300원", priceSrc: { label: "배스킨라빈스 공식 홈페이지", url: "https://baskinrobbins.co.kr/menu/view.php?seq=1192" }, open: "11월 이달의 맛", period: "10.30 발표 · 종료일 미정",
       desc: "호빵맨과 함께 만든 11월 이달의 맛입니다. 이름은 호빵맨의 대표 대사 ‘도와줘요 호빵맨!’에 쿠키도우의 ‘도우’를 합쳐 지었습니다. 호빵맨과 친구들 캐릭터를 쓴 아이스크림 케이크 2종과, 호빵맨 캐릭터를 입힌 리유저블 컵에 담은 음료(아이스 아메리카노, 납작복숭아 아이스티)도 함께 나옵니다. 종료일은 기사에 나오지 않았습니다. 호빵맨은 어려움에 처한 이들을 돕는 영웅 캐릭터이고, 이번 협업은 호빵맨과 친구들 캐릭터를 활용한 제품을 내는 방식입니다. 공식 홈페이지 기준 맛은 크림치즈와 모카번 아이스크림에 메이플시럽 리본과 쿠키 도우 볼을 더한 구성입니다. 가격은 콘·컵 싱글레귤러(115g) 4,300원, 싱글킹(145g) 5,100원, 더블주니어(150g) 5,600원, 더블레귤러(230g) 7,900원이고 핸드팩은 파인트 10,600원, 쿼터 19,900원, 패밀리 27,900원, 하프갤론 33,900원입니다. 싱글레귤러 1회 제공량 115g은 253kcal, 당류 25g, 단백질 4g이고 알레르기 성분은 우유·계란·대두·밀입니다.",
       src: { label: "주간한국", url: "https://weekly.hankooki.com/news/articleView.html?idxno=7191453" } },
