@@ -1,41 +1,14 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "note": "매일 아침 확인 목록: 종료가 공식/기사로 확인되면 data.js에 end를 넣어 같은 URL에서 판매 종료로 바꿉니다. 새 URL은 만들지 않습니다.",
  "ended": [
-  {
-   "brand": "맘스터치",
-   "name": "블루 아카이브 4차 협업 세트 3종",
-   "url": "/brand/맘스터치#m-맘스터치-블루-아카이브-4차-협업-세트-3종",
-   "end": "2026-12-27",
-   "endLate": "",
-   "daysAgo": 4
-  },
-  {
-   "brand": "크리스피크림",
-   "name": "렛츠 겟 메리 도넛 5종",
-   "url": "/brand/크리스피크림#m-크리스피크림-렛츠-겟-메리-도넛-5종",
-   "end": "2026-12-29",
-   "endLate": "",
-   "daysAgo": 2
-  }
- ],
- "expectedPassed": [],
- "endingSoon": [
   {
    "brand": "60계치킨",
    "name": "크크크 골드 리뷰 이벤트",
    "url": "/brand/60계치킨#m-60계치킨-크크크-골드-리뷰-이벤트",
    "end": "2026-12-31",
    "endLate": "",
-   "daysLeft": 0
-  },
-  {
-   "brand": "KFC",
-   "name": "둠 시리즈 5종",
-   "url": "/brand/kfc#m-kfc-둠-시리즈-5종",
-   "end": "2027-01-04",
-   "endLate": "",
-   "daysLeft": 4
+   "daysAgo": 1
   },
   {
    "brand": "도미노피자",
@@ -43,23 +16,15 @@
    "url": "/brand/도미노피자#m-도미노피자-레몬-버터-더블-살시챠-피자",
    "end": "2026-12-31",
    "endLate": "",
-   "daysLeft": 0
+   "daysAgo": 1
   },
   {
-   "brand": "버거킹",
-   "name": "블랙 트러플치즈 버거",
-   "url": "/brand/버거킹#m-버거킹-블랙-트러플치즈-버거",
-   "end": "2027-01-05",
+   "brand": "맘스터치",
+   "name": "블루 아카이브 4차 협업 세트 3종",
+   "url": "/brand/맘스터치#m-맘스터치-블루-아카이브-4차-협업-세트-3종",
+   "end": "2026-12-27",
    "endLate": "",
-   "daysLeft": 5
-  },
-  {
-   "brand": "버거킹",
-   "name": "최자의 해장 와퍼",
-   "url": "/brand/버거킹#m-버거킹-최자의-해장-와퍼",
-   "end": "2027-01-05",
-   "endLate": "",
-   "daysLeft": 5
+   "daysAgo": 5
   },
   {
    "brand": "스타벅스",
@@ -67,7 +32,15 @@
    "url": "/brand/스타벅스#m-스타벅스-겨울-e-프리퀀시",
    "end": "2026-12-31",
    "endLate": "",
-   "daysLeft": 0
+   "daysAgo": 1
+  },
+  {
+   "brand": "크리스피크림",
+   "name": "렛츠 겟 메리 도넛 5종",
+   "url": "/brand/크리스피크림#m-크리스피크림-렛츠-겟-메리-도넛-5종",
+   "end": "2026-12-29",
+   "endLate": "",
+   "daysAgo": 3
   },
   {
    "brand": "푸라닭",
@@ -75,7 +48,7 @@
    "url": "/brand/푸라닭#m-푸라닭-2026-핫-윈터-에디션-패키지와-1만-원-할인-쿠폰",
    "end": "2026-12-31",
    "endLate": "",
-   "daysLeft": 0
+   "daysAgo": 1
   },
   {
    "brand": "피자헛",
@@ -83,7 +56,7 @@
    "url": "/brand/피자헛#m-피자헛-산타의-선물-크리스마스-세트-2종",
    "end": "2026-12-31",
    "endLate": "",
-   "daysLeft": 0
+   "daysAgo": 1
   },
   {
    "brand": "피자헛",
@@ -91,7 +64,34 @@
    "url": "/brand/피자헛#m-피자헛-컴투스-제우스-오만의-신-협업-세트-2종",
    "end": "2026-12-31",
    "endLate": "",
-   "daysLeft": 0
+   "daysAgo": 1
+  }
+ ],
+ "expectedPassed": [],
+ "endingSoon": [
+  {
+   "brand": "KFC",
+   "name": "둠 시리즈 5종",
+   "url": "/brand/kfc#m-kfc-둠-시리즈-5종",
+   "end": "2027-01-04",
+   "endLate": "",
+   "daysLeft": 3
+  },
+  {
+   "brand": "버거킹",
+   "name": "블랙 트러플치즈 버거",
+   "url": "/brand/버거킹#m-버거킹-블랙-트러플치즈-버거",
+   "end": "2027-01-05",
+   "endLate": "",
+   "daysLeft": 4
+  },
+  {
+   "brand": "버거킹",
+   "name": "최자의 해장 와퍼",
+   "url": "/brand/버거킹#m-버거킹-최자의-해장-와퍼",
+   "end": "2027-01-05",
+   "endLate": "",
+   "daysLeft": 4
   }
  ],
  "noEnd": [
@@ -101,7 +101,7 @@
    "url": "/brand/롯데리아#m-롯데리아-k-준-포테이토",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 35
+   "startedDaysAgo": 36
   },
   {
    "brand": "롯데리아",
@@ -109,7 +109,7 @@
    "url": "/brand/롯데리아#m-롯데리아-리아-불고기-레드-리아-두툼새우-한정-재출시",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 14
+   "startedDaysAgo": 15
   },
   {
    "brand": "롯데리아",
@@ -117,7 +117,7 @@
    "url": "/brand/롯데리아#m-롯데리아-스노우치즈-양념감자-한정-패키지",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 20
+   "startedDaysAgo": 21
   },
   {
    "brand": "맘스터치",
@@ -133,7 +133,7 @@
    "url": "/brand/맥도날드#m-맥도날드-행운버거-골드-골드-스페셜-연말연시-한정",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 3
+   "startedDaysAgo": 4
   },
   {
    "brand": "메가MGC커피",
@@ -157,7 +157,7 @@
    "url": "/brand/버거킹#m-버거킹-초콜릿-와퍼",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 42
+   "startedDaysAgo": 43
   },
   {
    "brand": "버거킹",
@@ -165,7 +165,7 @@
    "url": "/menu/버거킹-트러플-머쉬룸-시즌-5종",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 106
+   "startedDaysAgo": 107
   },
   {
    "brand": "빨라쪼",
@@ -181,7 +181,7 @@
    "url": "/brand/성심당#m-성심당-사과요거케익",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 54
+   "startedDaysAgo": 55
   },
   {
    "brand": "성심당",
@@ -189,7 +189,7 @@
    "url": "/brand/성심당#m-성심당-알밤롤",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 99
+   "startedDaysAgo": 100
   },
   {
    "brand": "성심당",
@@ -197,7 +197,7 @@
    "url": "/menu/성심당-알밤시루",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 99
+   "startedDaysAgo": 100
   },
   {
    "brand": "성심당",
@@ -205,7 +205,7 @@
    "url": "/brand/성심당#m-성심당-층층크레페",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 20
+   "startedDaysAgo": 21
   },
   {
    "brand": "성심당",
@@ -213,7 +213,7 @@
    "url": "/brand/성심당#m-성심당-홍시데니쉬",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 44
+   "startedDaysAgo": 45
   },
   {
    "brand": "성심당",
@@ -221,7 +221,7 @@
    "url": "/brand/성심당#m-성심당-홍시롤",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 52
+   "startedDaysAgo": 53
   },
   {
    "brand": "성심당",
@@ -229,7 +229,7 @@
    "url": "/brand/성심당#m-성심당-홍시홍시",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 48
+   "startedDaysAgo": 49
   },
   {
    "brand": "쉐이크쉑",
@@ -237,7 +237,7 @@
    "url": "/brand/쉐이크쉑#m-쉐이크쉑-쉑하우스-바비큐-4종",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 91
+   "startedDaysAgo": 92
   },
   {
    "brand": "청년다방",
@@ -245,7 +245,7 @@
    "url": "/brand/청년다방#m-청년다방-아이언셰프-협업-월별-메뉴-12월-간이-귀가막힌-닭발-세트",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 17
+   "startedDaysAgo": 18
   },
   {
    "brand": "컴포즈커피",
@@ -253,7 +253,7 @@
    "url": "/brand/컴포즈커피#m-컴포즈커피-스노우-민트초코-프라페",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 44
+   "startedDaysAgo": 45
   },
   {
    "brand": "피자몰",
@@ -261,7 +261,7 @@
    "url": "/brand/피자몰#m-피자몰-겨울-신메뉴-치지-크리미",
    "end": "",
    "endLate": "",
-   "startedDaysAgo": 21
+   "startedDaysAgo": 22
   }
  ]
 }
